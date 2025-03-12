@@ -102,15 +102,23 @@ mail IN  A   192.168.1.4
 
 Faites le bilan de la validation : 
 - Quelles commandes avez-vous utilisées? 
-<br>Une fois les fichers named.conf et l1-2.zone testés et créés dans notre répertoire de travail, voici la comande pour lancer le docker : 
-`docker run \
+<br>- Une fois les fichers named.conf et l1-2.zone testés et créés dans notre répertoire de travail, voici la comande pour lancer le docker : 
+```docker run \
 		-d \
         --name=dns \
         -p 53:53/udp \
         -p 53:53/tcp \
         --mount type=bind,source=/home/dns/dns/named.conf,target=/etc/bind/named.conf \
         --mount type=bind,source=/home/dns/dns/l1-2.zone,target=/etc/bind/l1-2.zone \
-        internetsystemsconsortium/bind9:9.18`
+        internetsystemsconsortium/bind9:9.18```
+- Ensuite on vérifie si tout va bien :
+![image](https://github.com/user-attachments/assets/16fc9fdd-1ecc-4b79-8266-ed8c6082d52d)
+on peut voir que le container tourne
+- Puis on test dig google et www.l1-2.ephec-ti.be
+![image](https://github.com/user-attachments/assets/8ce39994-adc4-4120-9bbe-56024880e9da)
+![image](https://github.com/user-attachments/assets/c7a81ffa-8e5a-494f-b1d1-7fb2f802b306)
+on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zone.
+
 - Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
 - Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
