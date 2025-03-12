@@ -103,14 +103,17 @@ mail IN  A   192.168.1.4
 Faites le bilan de la validation : 
 - Quelles commandes avez-vous utilisées? 
 <br>- Une fois les fichers named.conf et l1-2.zone testés et créés dans notre répertoire de travail, voici la comande pour lancer le docker : 
-```docker run \
+```
+docker run \
 		-d \
         --name=dns \
         -p 53:53/udp \
         -p 53:53/tcp \
         --mount type=bind,source=/home/dns/dns/named.conf,target=/etc/bind/named.conf \
         --mount type=bind,source=/home/dns/dns/l1-2.zone,target=/etc/bind/l1-2.zone \
-        internetsystemsconsortium/bind9:9.18```
+        internetsystemsconsortium/bind9:9.18
+```
+
 - Ensuite on vérifie si tout va bien :
 ![image](https://github.com/user-attachments/assets/16fc9fdd-1ecc-4b79-8266-ed8c6082d52d)
 on peut voir que le container tourne
