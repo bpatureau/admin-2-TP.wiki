@@ -44,8 +44,7 @@ Quelle structure allez-vous donner au repository et au wiki ?
 - on peut maintenant tester 
 ![image](https://github.com/user-attachments/assets/f4e48892-f471-4ad6-879c-b0ac459ff975)
 - puisque nous n'avons pas configuré de zones DNS pour ce serveur Bind, il ne sait pas comment résoudre les noms de domaine. En conséquence, la réponse de dig est une erreur
-
-Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez vos observations et vos conclusions.  
+  
 ### 1.2.2. Configuration du mode autoritaire 
 
 - Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
