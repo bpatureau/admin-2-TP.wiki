@@ -102,6 +102,15 @@ mail IN  A   192.168.1.4
 
 Faites le bilan de la validation : 
 - Quelles commandes avez-vous utilisées? 
+<br>Une fois les fichers named.conf et l1-2.zone testés et créés dans notre répertoire de travail, voici la comande pour lancer le docker : 
+`docker run \
+		-d \
+        --name=dns \
+        -p 53:53/udp \
+        -p 53:53/tcp \
+        --mount type=bind,source=/home/dns/dns/named.conf,target=/etc/bind/named.conf \
+        --mount type=bind,source=/home/dns/dns/l1-2.zone,target=/etc/bind/l1-2.zone \
+        internetsystemsconsortium/bind9:9.18`
 - Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
 - Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
