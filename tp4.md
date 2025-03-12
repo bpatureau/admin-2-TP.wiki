@@ -13,7 +13,7 @@ Pour pouvoir disposer d'un DNS public, il faut avant tout disposer d'un **nom de
 
 **Organisation du VPS**
 
-Sur mon VPS (maxime) nous avons un user nommé dns. C'est ici que nous configurerons notre dns.
+Sur mon VPS (maxime) nous avons fait un user nommé dns qui est dans le group `docker`. C'est ici que nous configurerons notre dns.
 ![image](https://github.com/user-attachments/assets/a00bd349-998b-4716-9a64-a033c0d32959)
 
 Quelle sera votre hiérarchie de répertoires?  
