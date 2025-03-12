@@ -47,7 +47,9 @@ Quelle structure allez-vous donner au repository et au wiki ?
   
 ### 1.2.2. Configuration du mode autoritaire 
 
-- Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre? 
+- Pour chacune des trois fonctionnalités listées plus haut, quelle(s) instruction(s) permet sa mise en oeuvre?
+![image](https://github.com/user-attachments/assets/b0746958-34cb-4ea4-b26a-8f6300230fee)
+ 
 - Pourquoi interdit-on la récursion ? 
 - Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?  
 
