@@ -54,7 +54,7 @@ Quelle structure allez-vous donner au repository et au wiki ?
 Car c'est un serveur autoritaire son rôle est donc de répondre uniquement aux requêtes concernant ses propres zones.
 
 - Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?  
-
+Ce n'est pas obligatoire mais ça peut être utile donc autant le faire pour ainsi bénéficier d'une résolution nom -> ip. 
 
 Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.  
 
