@@ -120,9 +120,8 @@ on peut voir que le container tourne
 - Puis on test dig google et www.l1-2.ephec-ti.be
 ![image](https://github.com/user-attachments/assets/8ce39994-adc4-4120-9bbe-56024880e9da)
 ![image](https://github.com/user-attachments/assets/c7a81ffa-8e5a-494f-b1d1-7fb2f802b306)
-on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zone.
+on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zone. Donc notre serveur DNS fait son travail correctement.
 
-- Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
 - Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
 
