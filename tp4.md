@@ -58,6 +58,45 @@ Ce n'est pas obligatoire mais ça peut être utile donc autant le faire pour ain
 
 Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.  
 
+- named.conf :
+
+options {
+	directory "/var/cache/bind";
+	// version statement for security to avoid hacking known weaknesses
+	// if the real version number is revealed
+	version "not currently available";
+	allow-query { any; };
+	allow-query-cache { none; };
+	recursion no;
+};
+
+zone "l1-2.ephec-ti.be." {
+	type master;
+	file "/etc/bind/l1-2.zone";
+	allow-transfer {
+		none;
+	};
+};
+
+- l1-2.zone :
+
+$TTL 86400
+@   IN  SOA ns1.l1-2.ephec-ti.be. admin.l1-2.ephec-ti.be. (
+        2024031201  ; Numero de serie (YYYYMMDDXX)
+        3600        ; Rafraichissement 
+        1800        ; Reessai 
+        1209600     ; Expiration 
+        86400       ; Valeur par défaut du TTL négatif
+)
+
+; Les NS
+@   IN  NS  ns1.l1-2.ephec-ti.be.
+
+; Les A 
+ns1 IN  A   192.168.1.1
+www IN  A   192.168.1.3
+mail IN  A   192.168.1.4
+
 Faites le bilan de la validation : 
 - Quelles commandes avez-vous utilisées? 
 - Quels résultats avez-vous obtenus, et quelles conclusions pouvez-vous en tirer sur le fonctionnement de votre serveur DNS ?  
