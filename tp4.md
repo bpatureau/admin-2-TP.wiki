@@ -36,6 +36,7 @@ Quelle structure allez-vous donner au repository et au wiki ?
 ### 1.2.1 Premier test du container
 
 ![image](https://github.com/user-attachments/assets/09bef8ad-9963-49da-8bd4-81aba8d3fbfe)
+![image](https://github.com/user-attachments/assets/2867b66c-4670-4617-a123-9d0977142fce)
 
 Qu'observez-vous comme comportement pré-défini dans ce serveur Bind?  Indiquez vos observations et vos conclusions.  
 ### 1.2.2. Configuration du mode autoritaire 
