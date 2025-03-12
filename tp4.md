@@ -26,8 +26,8 @@ Quelle sera votre hiérarchie de répertoires?
 Quelle structure allez-vous donner au repository et au wiki ?  
 
 **Méthode de configuration**
-
-Quelle procédure de gestion des configurations votre groupe a-t'il choisi ? 
+- Notre nom de domaine est donc : `l1-2.ephec-ti.be`
+<br>Quelle procédure de gestion des configurations votre groupe a-t'il choisi ? 
 ### Nom de domaine 
 
 / 
