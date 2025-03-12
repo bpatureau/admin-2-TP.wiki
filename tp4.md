@@ -127,6 +127,8 @@ on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zo
 
 - Documentez votre Dockerfile. 
 - Comment avez-vous validé votre image ? 
+![image](https://github.com/user-attachments/assets/625ce56d-9fb1-4211-8bdd-b5d139456a5c)
+
 ## 1.3. Délégation de la zone
 
 - Indiquez ici les deux Resource Records à transférer à la zone parente
