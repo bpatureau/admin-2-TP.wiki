@@ -51,6 +51,8 @@ Quelle structure allez-vous donner au repository et au wiki ?
 ![image](https://github.com/user-attachments/assets/ac0568ab-afda-42e8-ad59-30629e4f69a9)
 
 - Pourquoi interdit-on la récursion ? 
+Car c'est un serveur autoritaire son rôle est donc de répondre uniquement aux requêtes concernant ses propres zones.
+
 - Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?  
 
 
