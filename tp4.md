@@ -127,15 +127,16 @@ on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zo
 
 - Documentez votre Dockerfile. 
 ![image](https://github.com/user-attachments/assets/5a6c687c-1db9-4b8c-95f2-4d701fdd83a4)
-> FROM : se base sur une image bind
-> ADD : on ajoute les 2 fichiers de configs (`named.conf` et `l1-2.zone`) aux bons endroits 
-> CMD : on fais en sorte que le bind utilise bien nos fichiers de configs
+> - FROM : se base sur une image bind
+> - ADD : on ajoute les 2 fichiers de configs (`named.conf` et `l1-2.zone`) aux bons endroits 
+> - CMD : on fais en sorte que le bind utilise bien nos fichiers de configs
 
 - Comment avez-vous validé votre image ? 
+- tout d'abord on build une image sur base de notre Dockerfile
 ![image](https://github.com/user-attachments/assets/625ce56d-9fb1-4211-8bdd-b5d139456a5c)
-Galères : 
+- Galères : 
 ![image](https://github.com/user-attachments/assets/6c2a2af7-b6d1-401b-85b9-65fe419e95cd)
-- le conteneur démarrais mais s'arrêtais aussi tôt, après de longues recherche et tests : le problème vient du fait que l'image de base définit déjà un ENTRYPOINT ce qui provoque l'erreur « extra command line arguments ». Il faut donc overide l'ENTYPOINT pour que le notre soit pris en compte.
+- le conteneur démarrait mais s'arrêtait aussi tôt, après de longues recherche et tests : le problème vient du fait que l'image de base définit déjà un ENTRYPOINT ce qui provoque l'erreur « extra command line arguments ». Il faut donc overide l'ENTYPOINT pour que le notre soit pris en compte.
 ![image](https://github.com/user-attachments/assets/bfe0cf6a-9682-410d-89b6-ca1e3417f311)
 
 
