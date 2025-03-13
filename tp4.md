@@ -129,7 +129,10 @@ on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zo
 - Comment avez-vous validé votre image ? 
 ![image](https://github.com/user-attachments/assets/625ce56d-9fb1-4211-8bdd-b5d139456a5c)
 Galères : 
-![image](https://github.com/user-attachments/assets/6076312a-1d47-4a75-9d7c-623370f7931a)
+![image](https://github.com/user-attachments/assets/6c2a2af7-b6d1-401b-85b9-65fe419e95cd)
+- le conteneur démarrais mais s'arrêtais aussi tôt, après de longues recherche et tests : le problème vient du fait que l'image de base définit déjà un ENTRYPOINT ce qui provoque l'erreur « extra command line arguments ». Il faut donc overide l'ENTYPOINT pour que le notre soit pris en compte.
+![image](https://github.com/user-attachments/assets/bfe0cf6a-9682-410d-89b6-ca1e3417f311)
+
 
 ## 1.3. Délégation de la zone
 
