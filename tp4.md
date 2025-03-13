@@ -156,8 +156,8 @@ on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zo
 ## 1.3. Délégation de la zone
 
 - Indiquez ici les deux Resource Records à transférer à la zone parente
-`l1-2    IN    NS    ns.l1-2.ephec-ti.be.` 
-`ns.l1-2 IN    A     54.36.180.26`
+- `l1-2    IN    NS    ns.l1-2.ephec-ti.be.` 
+- `ns.l1-2 IN    A     54.36.180.26`
 - Montrez via des screenshots que la délégation fonctionne.  
 
 ## 1.4. Validation du serveur autoritaire
