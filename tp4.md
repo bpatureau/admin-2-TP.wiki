@@ -138,17 +138,17 @@ on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zo
 ![image](https://github.com/user-attachments/assets/bfe0cf6a-9682-410d-89b6-ca1e3417f311)
 - on build une image sur base de notre Dockerfile
 ![image](https://github.com/user-attachments/assets/625ce56d-9fb1-4211-8bdd-b5d139456a5c)
-- on lance un conteneur sur base de l'image avec ´docker run -d --name dns -p 53:53/udp -p 53:53/tcp l1-2-dns
-´
+- on lance un conteneur sur base de l'image avec `docker run -d --name dns -p 53:53/udp -p 53:53/tcp l1-2-dns
+`
 - puis on teste dig pour voir si ça fonctionne
 ![image](https://github.com/user-attachments/assets/c7a81ffa-8e5a-494f-b1d1-7fb2f802b306)
 - ça marche. Voici une liste non exaustive de commandes qui nous ont été utiles :
-> docker ps 
-> docker ps -a 
-> docker logs 
-> docker rm 
-> docker rmi
-> ...
+> - docker ps 
+> - docker ps -a 
+> - docker logs 
+> - docker rm 
+> - docker rmi
+> - ...
  
 
 
