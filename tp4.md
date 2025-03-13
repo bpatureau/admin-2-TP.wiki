@@ -126,6 +126,11 @@ on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zo
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
 
 - Documentez votre Dockerfile. 
+![image](https://github.com/user-attachments/assets/5a6c687c-1db9-4b8c-95f2-4d701fdd83a4)
+- FROM : se base sur une image bind
+- ADD : on ajoute les 2 fichiers de configs (`named.conf` et `l1-2.zone`) aux bons endroits 
+- CMD : on fais en sorte que le bind utilise bien nos fichiers de configs
+
 - Comment avez-vous validé votre image ? 
 ![image](https://github.com/user-attachments/assets/625ce56d-9fb1-4211-8bdd-b5d139456a5c)
 Galères : 
