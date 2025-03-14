@@ -160,6 +160,7 @@ on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zo
 - `ns.l1-2 IN    A     54.36.180.26`
 - Montrez via des screenshots que la délégation fonctionne.  
 ![image](https://github.com/user-attachments/assets/1eddbc48-857f-4f8f-b133-33fe0f7ae1f0)
+- on reçoit bien le RR NS et le Glue Record
 
 ## 1.4. Validation du serveur autoritaire
 
