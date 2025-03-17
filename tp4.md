@@ -140,9 +140,6 @@ on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zo
 `
 - puis on teste dig pour voir si ça fonctionne
 ![image](https://github.com/user-attachments/assets/c7a81ffa-8e5a-494f-b1d1-7fb2f802b306)
-- ça marchen maitenant on teste le ping :
-![image](https://github.com/user-attachments/assets/bf567dec-5a0d-425f-8a0e-9f042290f552)
-- ça ping bien
 - Voici une liste non exaustive de commandes qui nous ont été utiles :
 > - docker ps 
 > - docker ps -a 
@@ -161,7 +158,9 @@ on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zo
 - `ns.l1-2 IN    A     54.36.180.26`
 - Montrez via des screenshots que la délégation fonctionne.  
 ![image](https://github.com/user-attachments/assets/1eddbc48-857f-4f8f-b133-33fe0f7ae1f0)
-- on reçoit bien le RR NS et le Glue Record
+- on reçoit bien le RR NS et le Glue Record on peut maintenant tester le ping :
+![image](https://github.com/user-attachments/assets/bf567dec-5a0d-425f-8a0e-9f042290f552)
+- ça ping bien
 
 ## 1.4. Validation du serveur autoritaire
 
