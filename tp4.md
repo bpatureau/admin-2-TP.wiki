@@ -95,9 +95,7 @@ $TTL 86400
 @   IN  NS  ns1.l1-2.ephec-ti.be.
 
 ; Les A 
-ns1 IN  A   192.168.1.1
-www IN  A   192.168.1.3
-mail IN  A   192.168.1.4
+www IN  A   54.36.181.70
 ```
 
 Faites le bilan de la validation : 
