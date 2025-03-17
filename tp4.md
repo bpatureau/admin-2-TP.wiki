@@ -84,7 +84,7 @@ zone "l1-2.ephec-ti.be." {
 ```
 $TTL 86400
 @   IN  SOA ns1.l1-2.ephec-ti.be. admin.l1-2.ephec-ti.be. (
-        2024031201  ; Numero de serie (YYYYMMDDXX)
+        2024031204  ; Numero de serie (YYYYMMDDXX)
         3600        ; Rafraichissement 
         1800        ; Reessai 
         1209600     ; Expiration 
