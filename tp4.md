@@ -142,7 +142,10 @@ on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zo
 `
 - puis on teste dig pour voir si ça fonctionne
 ![image](https://github.com/user-attachments/assets/c7a81ffa-8e5a-494f-b1d1-7fb2f802b306)
-- ça marche. Voici une liste non exaustive de commandes qui nous ont été utiles :
+- ça marchen maitenant on teste le ping :
+![image](https://github.com/user-attachments/assets/bf567dec-5a0d-425f-8a0e-9f042290f552)
+- ça ping bien
+- Voici une liste non exaustive de commandes qui nous ont été utiles :
 > - docker ps 
 > - docker ps -a 
 > - docker logs 
