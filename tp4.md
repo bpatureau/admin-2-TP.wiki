@@ -57,8 +57,8 @@ Car c'est un serveur autoritaire son rôle est donc de répondre uniquement aux 
 Ce n'est pas obligatoire mais ça peut être utile donc autant le faire pour ainsi bénéficier d'une résolution nom -> ip. 
 
 Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.  
-[Liens vers le named.conf](https://github.com/bpatureau/admin-2-TP/blob/master/named.conf)
-- named.conf [liens vers le repo](https://github.com/bpatureau/admin-2-TP/blob/master/named.conf) :
+
+- named.conf [(liens vers le repo)](https://github.com/bpatureau/admin-2-TP/blob/master/named.conf) :
 ```
 options {
 	directory "/var/cache/bind";
@@ -79,7 +79,7 @@ zone "l1-2.ephec-ti.be." {
 };
 ```
 
-- l1-2.zone [liens vers le repo](https://github.com/bpatureau/admin-2-TP/blob/master/l1-2.zone) :
+- l1-2.zone [(liens vers le repo)](https://github.com/bpatureau/admin-2-TP/blob/master/l1-2.zone) :
 
 ```
 $TTL 86400
