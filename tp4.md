@@ -173,7 +173,7 @@ on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zo
 
 <br> j'ai donc adapté le fichier zone et remplacé tout les "ns1" par "ns" pour que ça match avec ce qui est renseigné dans la zone parente.
 ![image](https://github.com/user-attachments/assets/5b3df1d9-4069-45a3-920c-70fc9f8bf1b4)
-
+<br> ça n'a rien changé donc le problème vient probablement de la manière dont est configuré la délégation au niveau de la zone parente. 
 
 - Expliquez avec vos mots ce que signifie chaque test
 - Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications. 
