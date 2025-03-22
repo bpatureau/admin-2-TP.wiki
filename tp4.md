@@ -244,12 +244,12 @@ dans l'idéale c'est la zone parente qui devrait gèrer les glue record, mais da
   
 - Les instructions Bind qui permettent de contrôler si un résolveur effectue une validation DNSSEC sont :
 1) dnssec-validation :
-auto : Activation automatique de la validation DNSSEC (valeur par défaut).
-yes : Activation explicite de la validation DNSSEC.
-no : Désactivation de la validation DNSSEC.
+<br>auto : Activation automatique de la validation DNSSEC (valeur par défaut).
+<br>yes : Activation explicite de la validation DNSSEC.
+<br>no : Désactivation de la validation DNSSEC.
 
 2) dnssec-enable (ancienne méthode) :
-yes : Active la validation DNSSEC.
-no : Désactive la validation DNSSEC.
+<br>yes : Active la validation DNSSEC.
+<br>no : Désactive la validation DNSSEC.
 
 > La directive dnssec-validation est la méthode recommandée dans les versions récentes de Bind9.
