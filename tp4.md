@@ -217,8 +217,15 @@ dans l'idéale c'est la zone parente qui devrait gèrer les glue record, mais da
 <br>`l1-2.ephec-ti.be. IN DS 51503 13 2 889C5B1CED7C76318B8A0AC06CC9C90171B68FEEFBE59BF0D786C085830A6DC4`
 
 ## 2.3. Tester la sécurisation d'une zone DNS
+- `https://dnssec-analyzer.verisignlabs.com/`
+<br> ![image](https://github.com/user-attachments/assets/dc9f8224-c59e-4ee1-a4db-8892e17a19df)
+- `https://dnsviz.net`
+<br> ![image](https://github.com/user-attachments/assets/5f0a1765-e46c-4d74-bb37-f7cb47159c16)
+> effectivement, les seules erreurs sont liées au fait qu'on à pas de record DS dans la zone parente
+- `dig +dnssec www.l1-2.ephec-ti.be A`
+<br> ![image](https://github.com/user-attachments/assets/a0c4e8a6-968b-4968-8b2a-9bcfabe6b761)
+> on on reçoit bien les records RRSIG et A mais par contre pas de flag ad ce qui est normal car dans le cadre de ce tp nous n'avont pas configuré de record DS dans la zone parente
 
- - Documentez et commentez ici les résultats obtenus en validant votre configuration avec les trois outils mentionnés. 
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
 
 - Quelle(s) instruction(s) Bind permettent de contrôler si un résolveur effectue une validation DNSSEC ou non?  
