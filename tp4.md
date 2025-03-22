@@ -191,6 +191,7 @@ on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zo
 dans l'idéale c'est la zone parente qui devrait gèrer les glue record, mais dans notre cas on va laisser ça comme ca.
 
 - 5) Erreur:Les NS peuvent être résolus : c'est aussi un problème lié au fait que c'est la zone enfant qui gère les glue record au lieu de la zone parente
+![image](https://github.com/user-attachments/assets/911c7d55-1690-44a4-ac69-3f27de439068)
 
 # 2.  Sécurisation DNSSEC
 
