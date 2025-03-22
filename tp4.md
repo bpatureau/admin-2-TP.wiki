@@ -12,7 +12,8 @@
 <br>![image](https://github.com/user-attachments/assets/da853b93-f842-448f-ad30-e97f29a4694e)
 
 **Votre repository Github et son Wiki**
-
+- repo : https://github.com/bpatureau/admin-2-TP
+- wiki : https://github.com/bpatureau/admin-2-TP/wiki
 **Méthode de configuration**
 - Notre nom de domaine est donc : `l1-2.ephec-ti.be`
 
