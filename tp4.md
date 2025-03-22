@@ -172,12 +172,23 @@ on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zo
 ![image](https://github.com/user-attachments/assets/c80f1df8-0167-4007-a80d-20e741d0f5c5)
 <br> ça manques de disversité dans les adresses ip des serveurs dns pour la résilience, dans notre cas cette erreur est normale étant donné qu'on à qu'un seul serveur dns.
 
-- 1) : Problème de cohérence avec le glue record parent et la zone enfant
+- 2) Problème de cohérence avec le glue record parent et la zone enfant
 ![image](https://github.com/user-attachments/assets/e543f6b1-fb22-43a2-8753-08cce3c5d4e0)
 
 <br> j'ai donc adapté le fichier zone et remplacé tout les "ns1" par "ns" pour que ça match avec ce qui est renseigné dans la zone parente.
 ![image](https://github.com/user-attachments/assets/5b3df1d9-4069-45a3-920c-70fc9f8bf1b4)
 <br> ça n'a rien changé donc le problème vient probablement de la manière dont est configuré la délégation au niveau de la zone parente. 
+
+- 3) Cela veut dire que le DNSSEC est activé mais qu'il y a un problème de configuration, ce qui est normal étant donné que je n'ai encore rien fait een terme de DNSSEC
+![image](https://github.com/user-attachments/assets/574e3cc9-2d01-463b-8820-b0be1c1a4aca)
+
+- 4) 
+![image](https://github.com/user-attachments/assets/265d6dcd-ae9f-4b35-8d8a-34859d04983c)
+
+<br> Nombre minimal de NS : il faudrait avoir plusieurs NS pour la redondance, dans notre cas on ne va pas le faire.
+<br> Présence des enregistrements de la colle de la zone parente dans la zone : étant donné qu'on à déjà spécifié l'ip du ns dans la zone parente, cette ligne ne sert à rien :
+![image](https://github.com/user-attachments/assets/1964a6af-bc6b-497a-a7ed-a5518528235a)
+
 
 - Expliquez avec vos mots ce que signifie chaque test
 - Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications. 
