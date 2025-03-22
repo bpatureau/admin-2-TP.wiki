@@ -235,9 +235,9 @@ dans l'idéale c'est la zone parente qui devrait gèrer les glue record, mais da
 
 - Pour l'avant dernier point, non on ne peut pas voir le record DS pour la zone parente étant donné que l'on ne la pas configué
 
-- `delv`
-<br> ![image](https://github.com/user-attachments/assets/0b822d10-4ab7-43e2-8640-94197b778359)
-
+- `delv l1-2.ephec-ti.be`
+<br> ![image](https://github.com/user-attachments/assets/bc2adf96-1abe-41e9-a95c-0c43cb8dd530)
+> toutes ces erreurs sont liées au fait qu'on à pas pu valider la chaîne de confiance à cause du manque de record DS dans la zone parente
 
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
 
