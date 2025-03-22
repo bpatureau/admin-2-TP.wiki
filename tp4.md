@@ -208,7 +208,12 @@ dans l'idéale c'est la zone parente qui devrait gèrer les glue record, mais da
 
 ## 2.2. Validation de la clé publique via la zone parente
 
-- Documentez la procédure de création du record DS
+- ### Documentez la procédure de création du record DS
+1) Localiser la KSK : `/var/cache/bind/Kl1-2.ephec-ti.be.+013+51503.key`
+2) Créez le Record DS au départ de la clé KSK : `dnssec-dsfromkey -2 Kl1-2.ephec-ti.be.+013+51503.key`
+<br>![image](https://github.com/user-attachments/assets/5d0c538f-2e94-4038-8904-f2940dd8df60)
+
+
 - Reproduisez ici votre record DS. 
 
 ## 2.3. Tester la sécurisation d'une zone DNS
