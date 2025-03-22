@@ -186,16 +186,12 @@ on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zo
 ![image](https://github.com/user-attachments/assets/265d6dcd-ae9f-4b35-8d8a-34859d04983c)
 
 <br> Nombre minimal de NS : il faudrait avoir plusieurs NS pour la redondance, dans notre cas on ne va pas le faire.
-<br> Présence des enregistrements de la colle de la zone parente dans la zone : étant donné qu'on à déjà spécifié l'ip du ns dans la zone parente, cette ligne ne sert à rien :
+<br> Présence des enregistrements de la colle de la zone parente dans la zone : cette erreur est liée à cette enregistrement dans la zone enfant :
 ![image](https://github.com/user-attachments/assets/1964a6af-bc6b-497a-a7ed-a5518528235a)
+dans l'idéale c'est la zone parente qui devrait gèrer les glue record, mais dans notre cas on va laisser ça comme ca.
 
+- 5) Erreur:Les NS peuvent être résolus : c'est aussi un problème lié au fait que c'est la zone enfant qui gère les glue record au lieu de la zone parente
 
-- Expliquez avec vos mots ce que signifie chaque test
-- Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications. 
-
-## 1.5. Pour aller plus loin [facultatif]
-
-Si vous avez mis en place un des bonus proposés, documentez votre travail ici. 
 # 2.  Sécurisation DNSSEC
 
 ## 2.1. Génération des clés et signature de la zone
