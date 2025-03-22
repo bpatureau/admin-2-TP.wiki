@@ -214,7 +214,7 @@ dans l'idéale c'est la zone parente qui devrait gèrer les glue record, mais da
 <br>![image](https://github.com/user-attachments/assets/5d0c538f-2e94-4038-8904-f2940dd8df60)
 
 - Reproduisez ici votre record DS. 
-`l1-2.ephec-ti.be. IN DS 51503 13 2 889C5B1CED7C76318B8A0AC06CC9C90171B68FEEFBE59BF0D786C085830A6DC4`
+<br>`l1-2.ephec-ti.be. IN DS 51503 13 2 889C5B1CED7C76318B8A0AC06CC9C90171B68FEEFBE59BF0D786C085830A6DC4`
 
 ## 2.3. Tester la sécurisation d'une zone DNS
 
