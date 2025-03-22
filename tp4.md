@@ -168,6 +168,9 @@ on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zo
 
 - Indiquez le screenshot avec l'état de validation Zonemaster
 ![image](https://github.com/user-attachments/assets/b5f545cc-c237-4836-bfba-d8f2ec6fda0e)
+- 1) : Problème de cohérence avec le glue record parent et la zone enfant
+![image](https://github.com/user-attachments/assets/e543f6b1-fb22-43a2-8753-08cce3c5d4e0)
+<br> j'ai donc adapté le fichier zone et remplacé tout les "ns1" par "ns" pour que ça match avec ce qui est renseigné dans la zone parente.
 
 - Expliquez avec vos mots ce que signifie chaque test
 - Faites le bilan de cette validation sur votre zone : quels sont les points d'amélioration ?  Si vous pouvez les réalisez, documentez les changements réalisés et montrez bien les screenshots du test de validation Zonemaster avant et après les modifications. 
