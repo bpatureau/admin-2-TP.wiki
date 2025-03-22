@@ -168,6 +168,10 @@ on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zo
 
 - Indiquez le screenshot avec l'état de validation Zonemaster
 ![image](https://github.com/user-attachments/assets/b5f545cc-c237-4836-bfba-d8f2ec6fda0e)
+- 1) Diversité des adresses ip des serveurs dns
+![image](https://github.com/user-attachments/assets/c80f1df8-0167-4007-a80d-20e741d0f5c5)
+<br> ça manques de disversité dans les adresses ip des serveurs dns pour la résilience, dans notre cas cette erreur est normale étant donné qu'on à qu'un seul serveur dns.
+
 - 1) : Problème de cohérence avec le glue record parent et la zone enfant
 ![image](https://github.com/user-attachments/assets/e543f6b1-fb22-43a2-8753-08cce3c5d4e0)
 
