@@ -14,11 +14,11 @@
 **Votre repository Github et son Wiki**
 - repo : https://github.com/bpatureau/admin-2-TP
 - wiki : https://github.com/bpatureau/admin-2-TP/wiki
-**Méthode de configuration**
-- Notre nom de domaine est donc : `l1-2.ephec-ti.be`
 
 ### Nom de domaine 
-/ 
+
+- Notre nom de domaine est donc : `l1-2.ephec-ti.be`
+ 
 ## 1.2. Mise en place du serveur autoritaire
 
 ### 1.2.1 Premier test du container
@@ -30,7 +30,7 @@
 - systemd-resolv est un dns par défaut de linux, ici il ne nous sert pas car ovh à déjà mis en place un dns. On peut donc le désactiver
 ![image](https://github.com/user-attachments/assets/9433b932-6b67-4f59-b8d8-6c7d120889ad)
 - on peut maintenant tester 
-![image](https://github.com/user-attachments/assets/f4e48892-f471-4ad6-879c-b0ac459ff975)
+<br> ![image](https://github.com/user-attachments/assets/f4e48892-f471-4ad6-879c-b0ac459ff975)
 - puisque nous n'avons pas configuré de zones DNS pour ce serveur Bind, il ne sait pas comment résoudre les noms de domaine. En conséquence, la réponse de dig est une erreur
   
 ### 1.2.2. Configuration du mode autoritaire 
@@ -46,7 +46,7 @@ Ce n'est pas obligatoire mais ça peut être utile donc autant le faire pour ain
 
 Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.  
 
-- named.conf [(liens vers le repo)](https://github.com/bpatureau/admin-2-TP/blob/master/named.conf) :
+- named.conf [(lien vers le repo)](https://github.com/bpatureau/admin-2-TP/blob/master/named.conf) :
 ```
 options {
 	directory "/var/cache/bind";
@@ -67,7 +67,7 @@ zone "l1-2.ephec-ti.be." {
 };
 ```
 
-- l1-2.zone [(liens vers le repo)](https://github.com/bpatureau/admin-2-TP/blob/master/l1-2.zone) :
+- l1-2.zone [(lien vers le repo)](https://github.com/bpatureau/admin-2-TP/blob/master/l1-2.zone) :
 
 ```
 $TTL 86400
@@ -103,33 +103,32 @@ docker run \
 ```
 
 - Ensuite on vérifie si tout va bien :
-![image](https://github.com/user-attachments/assets/16fc9fdd-1ecc-4b79-8266-ed8c6082d52d)
-on peut voir que le container tourne
+<br> ![image](https://github.com/user-attachments/assets/16fc9fdd-1ecc-4b79-8266-ed8c6082d52d)
+> on peut voir que le container tourne
 - Puis on test dig google et www.l1-2.ephec-ti.be
 ![image](https://github.com/user-attachments/assets/8ce39994-adc4-4120-9bbe-56024880e9da)
 ![image](https://github.com/user-attachments/assets/c7a81ffa-8e5a-494f-b1d1-7fb2f802b306)
-on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zone. Donc notre serveur DNS fait son travail correctement.
-
-- Comment avez-vous configuré les logs ? Y avez-vous bien accès ? 
+> on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zone. Donc notre serveur DNS fait son travail correctement.
+ 
 ## 1.2.3. Construction d'une image pour votre serveur autoritaire
 
 - Documentez votre Dockerfile. 
-![image](https://github.com/user-attachments/assets/5a6c687c-1db9-4b8c-95f2-4d701fdd83a4)
+<br> ![image](https://github.com/user-attachments/assets/5a6c687c-1db9-4b8c-95f2-4d701fdd83a4)
 > - FROM : se base sur une image bind
 > - ADD : on ajoute les 2 fichiers de configs (`named.conf` et `l1-2.zone`) aux bons endroits 
 > - CMD : on fais en sorte que le bind utilise bien nos fichiers de configs
 
 - Comment avez-vous validé votre image ? 
 - Galères : 
-![image](https://github.com/user-attachments/assets/6c2a2af7-b6d1-401b-85b9-65fe419e95cd)
+<br> ![image](https://github.com/user-attachments/assets/6c2a2af7-b6d1-401b-85b9-65fe419e95cd)
 - le conteneur démarrait mais s'arrêtait aussi tôt, après de longues recherche et tests : le problème vient du fait que l'image de base définit déjà un ENTRYPOINT ce qui provoque l'erreur « extra command line arguments ». Il faut donc overide l'ENTYPOINT pour que le notre soit pris en compte.
-![image](https://github.com/user-attachments/assets/bfe0cf6a-9682-410d-89b6-ca1e3417f311)
+<br> ![image](https://github.com/user-attachments/assets/bfe0cf6a-9682-410d-89b6-ca1e3417f311)
 - on build une image sur base de notre Dockerfile
-![image](https://github.com/user-attachments/assets/625ce56d-9fb1-4211-8bdd-b5d139456a5c)
+<br> ![image](https://github.com/user-attachments/assets/625ce56d-9fb1-4211-8bdd-b5d139456a5c)
 - on lance un conteneur sur base de l'image avec `docker run -d --name dns -p 53:53/udp -p 53:53/tcp l1-2-dns
 `
 - puis on teste dig pour voir si ça fonctionne
-![image](https://github.com/user-attachments/assets/c7a81ffa-8e5a-494f-b1d1-7fb2f802b306)
+<br> ![image](https://github.com/user-attachments/assets/c7a81ffa-8e5a-494f-b1d1-7fb2f802b306)
 - Voici une liste non exaustive de commandes qui nous ont été utiles :
 > - docker ps 
 > - docker ps -a 
@@ -168,18 +167,18 @@ on peut voir que l'on reçois bien l'ip qu'on a définis pour le www de notre zo
 <br> ça n'a rien changé donc le problème vient probablement de la manière dont est configuré la délégation au niveau de la zone parente. 
 
 - 3) Cela veut dire que le DNSSEC est activé mais qu'il y a un problème de configuration, ce qui est normal étant donné que je n'ai encore rien fait een terme de DNSSEC
-![image](https://github.com/user-attachments/assets/574e3cc9-2d01-463b-8820-b0be1c1a4aca)
+<br>![image](https://github.com/user-attachments/assets/574e3cc9-2d01-463b-8820-b0be1c1a4aca)
 
 - 4) 
-![image](https://github.com/user-attachments/assets/265d6dcd-ae9f-4b35-8d8a-34859d04983c)
+<br>![image](https://github.com/user-attachments/assets/265d6dcd-ae9f-4b35-8d8a-34859d04983c)
 
 <br> Nombre minimal de NS : il faudrait avoir plusieurs NS pour la redondance, dans notre cas on ne va pas le faire.
 <br> Présence des enregistrements de la colle de la zone parente dans la zone : cette erreur est liée à cette enregistrement dans la zone enfant :
-![image](https://github.com/user-attachments/assets/1964a6af-bc6b-497a-a7ed-a5518528235a)
-dans l'idéale c'est la zone parente qui devrait gèrer les glue record, mais dans notre cas on va laisser ça comme ca.
+<br>![image](https://github.com/user-attachments/assets/1964a6af-bc6b-497a-a7ed-a5518528235a)
+> dans l'idéale c'est la zone parente qui devrait gèrer les glue record, mais dans notre cas on va laisser ça comme ca.
 
 - 5) Erreur:Les NS peuvent être résolus : c'est aussi un problème lié au fait que c'est la zone enfant qui gère les glue record au lieu de la zone parente
-![image](https://github.com/user-attachments/assets/911c7d55-1690-44a4-ac69-3f27de439068)
+<br>![image](https://github.com/user-attachments/assets/911c7d55-1690-44a4-ac69-3f27de439068)
 
 # 2.  Sécurisation DNSSEC
 
@@ -187,7 +186,7 @@ dans l'idéale c'est la zone parente qui devrait gèrer les glue record, mais da
 
 - ### Documentez les modifications effectuées
 - On ajoute ces lignes à notre zone :
-![image](https://github.com/user-attachments/assets/6c0a7acd-c46b-46d0-bd8c-a1701f444ac8)
+<br> ![image](https://github.com/user-attachments/assets/6c0a7acd-c46b-46d0-bd8c-a1701f444ac8)
 
 - ### Après redémarrage de votre serveur, quels changements observez-vous? 
 - On peut voir avec la commande `dig DNSKEY l1-2.ephec-ti.be +dnssec` des enregistrements RRSIG et DNSKEY ce qui s'ignifie que la zone est bien signée.
