@@ -197,8 +197,15 @@ dans l'idéale c'est la zone parente qui devrait gèrer les glue record, mais da
 
 ## 2.1. Génération des clés et signature de la zone
 
-- Documentez les modifications effectuées
-- Après redémarrage de votre serveur, quels changements observez-vous? 
+- ### Documentez les modifications effectuées
+- On ajoute ces lignes à notre zone :
+![image](https://github.com/user-attachments/assets/6c0a7acd-c46b-46d0-bd8c-a1701f444ac8)
+
+- ### Après redémarrage de votre serveur, quels changements observez-vous? 
+- On peut voir avec la commande `dig DNSKEY l1-2.ephec-ti.be +dnssec` des enregistrements RRSIG et DNSKEY ce qui s'ignifie que la zone est bien signée.
+![image](https://github.com/user-attachments/assets/2277dbaa-5333-46dd-b742-81a7889a127f)
+
+
 ## 2.2. Validation de la clé publique via la zone parente
 
 - Documentez la procédure de création du record DS
