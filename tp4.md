@@ -233,7 +233,10 @@ dans l'idéale c'est la zone parente qui devrait gèrer les glue record, mais da
 <br> ![image](https://github.com/user-attachments/assets/6087f09d-3b36-4ef6-a8ac-837f0127ecb4)
 > voici la DNSKEY
 
-- Pour le dernier point, non on ne peut pas voir le record DS pour la zone parente étant donné que l'on ne la pas configué
+- Pour l'avant dernier point, non on ne peut pas voir le record DS pour la zone parente étant donné que l'on ne la pas configué
+
+- `delv`
+<br> ![image](https://github.com/user-attachments/assets/0b822d10-4ab7-43e2-8640-94197b778359)
 
 
 ## 2.4. Configurer un résolveur pour valider le DNSSEC
