@@ -1,32 +1,22 @@
 # TP4 : Mise en place et sécurisation du DNS public
-- >Noms des auteurs : Bongartz, Patureau, Ladrière
-- >Date de réalisation : 11/03/2025
-# 1. Installation et configuration de Bind en tant que serveur autoritaire sur un VPS
-
-Pour pouvoir disposer d'un DNS public, il faut avant tout disposer d'un **nom de domaine**.  Nous utiliserons comme domaine parent le domaine **ephec-ti.be**, et chacun de votre groupe disposera de son propre sous-domaine, nommé selon le pattern suivant : ```l[1|2]-[#groupe].ephec-ti.be```. Par exemple, le groupe 2TL1-1 disposera du nom de domaine ```l1-1.ephec-ti.be```.     
+>Noms des auteurs : Bongartz, Patureau, Ladrière
+<br>Date de réalisation : 11/03/2025
+# 1. Installation et configuration de Bind en tant que serveur autoritaire sur un VPS   
 ## 1.1. Préparation
-
 ### Mise en place de l'environnement de travail.  
-
 **Organisation du VPS**
 
 - Sur mon VPS (maxime) nous avons fait un user nommé dns qui est dans le group `docker`. C'est ici que nous configurerons notre dns.
 <br>![image](https://github.com/user-attachments/assets/a00bd349-998b-4716-9a64-a033c0d32959)
-- Nous avons créé un répertoire dns, c'est ici que tout ce qui est en rapport avec le dns se passera.
+- Nous avons créé un répertoire dns, c'est ici que toutes les configs en rapport avec le dns seront, liés grâce à un bind mount.
 <br>![image](https://github.com/user-attachments/assets/da853b93-f842-448f-ad30-e97f29a4694e)
-
-
-Quelle sera votre hiérarchie de répertoires?  
 
 **Votre repository Github et son Wiki**
 
-Quelle structure allez-vous donner au repository et au wiki ?  
-
 **Méthode de configuration**
 - Notre nom de domaine est donc : `l1-2.ephec-ti.be`
-<br>Quelle procédure de gestion des configurations votre groupe a-t'il choisi ? 
-### Nom de domaine 
 
+### Nom de domaine 
 / 
 ## 1.2. Mise en place du serveur autoritaire
 
