@@ -21,8 +21,51 @@ Enfin, l'ajout des logs demandait également de modifier nginx.conf. D'abord ave
 ![nginx_3](https://github.com/user-attachments/assets/2f63bfed-d734-41c9-91d2-71687e70dc70)
 
 # 2. Site web dynamique
+## Mise en place
+Afin d'avoir une page du site dynamique, il faut d'abord une base de donnée. Nous utilisons comme demandé l'image de mariaDB officielle. À cela s'ajoute un fichier sql ./db/sql/woodytoys.sql qui créé une base de donnée dans le server mariaDB, y ajoute une table products et y place plusieurs articles. 
+![woodytoys_sql](https://github.com/user-attachments/assets/6927fc1d-b840-4091-9887-1c7285d0ae49)
 
-- Documentez la mise en oeuvre de votre site web dynamique.  
-- Rédigez une procédure de validation et les scenarii qu'elle comporte.  
-- Appliquez votre procédure de validation à votre configuration et prouvez, via quelques screenshots bien choisis et soigneusement expliqués, que chaque élément fonctionne comme attendu. 
-- Documentez votre déploiement Docker Compose, et vérifiez, via la même procédure de validation que plus haut, que tout fonctionne de la même manière qu'à l'étape précédente.  
+Ensuite, puisque le but est d'utiliser un fichier php, il faut un container dans lequel tournera `PHP-FPM`. Pour ce faire, on ajoute un nouveau Dockerfile (`./php/Dockerfile`)
+![dockerfile_php](https://github.com/user-attachments/assets/84249930-b3ee-4171-a4e4-90ada5474ed0)
+
+Il faut également changer `nginx.conf` pour rediriger les requêtes liées à PHP vers `PHP-FMP`
+![nginx_4](https://github.com/user-attachments/assets/24885aff-0e88-4511-b939-44b4008fe5c6)
+
+Dernièrement, il faut lier le php avec les données de la base de données en créant le fichier `./html/www/products.php`. On y place les accès à la DB et un affichage en tableau des données reçues.
+![products_php](https://github.com/user-attachments/assets/4606cf1c-eddd-47c2-8fb9-a40b1af88cc7)
+
+## Procédure de validation
+Afin de vérifier si nos containers marchent et effectue bel et bien ce qu'on leur demande, il faut d'abord vérifier si chaque container tourne bien avec `docker container ls` qui montre tous les containers actifs. Si on voit les containers web, php et mariaDB actifs, on peut passer à l'étape suivante.
+![docker_container_ls](https://github.com/user-attachments/assets/9d35fae2-e215-41b9-bc95-4c8e31edce06)
+
+Pour vérifier si les logs sont bien transmis à docker, il suffit de faire `docker logs [nom du container]`
+![docker_logs_php](https://github.com/user-attachments/assets/246c2019-d638-459c-a3d5-e4127759caf9)
+
+Si les site http://www.l1-2.ephec-ti.be/ et http://blog.l1-2.ephec-ti.be/ sont actifs et que la page d'accueil est visible, on peut confirmer que le fichier `nginx.conf` est bien dans le container nginx. On peut également utiliser `curl -I http://www.l1-2.ephec-ti.be`.
+![curl_ephecti](https://github.com/user-attachments/assets/4de47676-7813-4d42-8eea-95c21b9250e8)
+
+Si la page http://www.l1-2.ephec-ti.be/products.php s'ouvre sur le tableau de donnée, on peut confirmer que la base de donnée est active et que le PHP est exécuté par le `PHP-FMP`
+![catalogue_woodytoys](https://github.com/user-attachments/assets/e2a2ab0b-cb61-4a96-b039-481895bec2dd)
+
+## Docker-compose
+
+Pour la création du docker-compose, il faut lister les 3 services utilisés. pour nginx et php on y indique avec `build` le dossier où se situe le Dockerfile qui sert à générer l'image que le service utilise. Inutile de le faire avec mariaDB puisqu'on utilise l'image officielle directement. Ensuite pour chacuns des containers, on indique les volumes qui correspondent au `mount` utilisé jusque la. Finalement, les fichiers env_file qui contiennent les informations de connexion à la DB.
+![docker_compose](https://github.com/user-attachments/assets/c95647fe-1543-4535-b771-52be6de16bce)
+
+Après avoir exécuter le `docker-compose up -d`, on peut voir que docker container ls nous indique que les 3 containers sont actifs:
+![docker_container_ls_2](https://github.com/user-attachments/assets/901a759b-e8a4-442c-9ee8-4a073795aa26)
+
+Les logs des 3 servers sont accessible par docker:
+![docker_logs_maria](https://github.com/user-attachments/assets/96b6ec09-9761-4bdb-a345-aa6a13d63880)
+![docker_logs_nginx](https://github.com/user-attachments/assets/a12c9d69-08e1-4836-88ab-1c384c88180f)
+![docker_logs_php_2](https://github.com/user-attachments/assets/7900c890-dd83-4256-b2b5-073fe414ab97)
+
+Les site http://www.l1-2.ephec-ti.be/ et http://blog.l1-2.ephec-ti.be/ sont accessible et montre leur index.html:
+![www](https://github.com/user-attachments/assets/6e7dedd7-21be-49f4-b21a-e9c41cc240b7)
+![blog](https://github.com/user-attachments/assets/22d7bea2-4963-4372-b0f0-82ce2178fae6)
+
+`curl` marche également:
+![curl_blog](https://github.com/user-attachments/assets/38710aa8-84b8-4e28-8738-c2723cb01504)
+
+Enfin, le tableau de http://www.l1-2.ephec-ti.be/products.php s'affiche bien.
+![products_php2](https://github.com/user-attachments/assets/f7cfb51d-51ea-4d2c-97e4-b82c5a28a362)
