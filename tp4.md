@@ -197,12 +197,12 @@ docker run \
  
  _acme-challenge.l1-2.ephec-ti.be. 86400	IN TXT	"68sC-Z3hBbZv34HZUMCbGAcG8qEQ0Nby_gdpm1fpKHM"
 ```
-
+<br>Fichier mis à jour :<br>
 ```
 $TTL 86400
 @   IN  SOA ns.l1-2.ephec-ti.be. admin.l1-2.ephec-ti.be. (
-        2024031210  ; Serial (YYYYMMDDXX)
-        14400       ; Refresh
+        2025032412  ; Serial (YYYYMMDDXX)
+        21600       ; Refresh
         3600        ; Retry (1h)
         1209600     ; Exp
         86400       ; Valeur par défaut du TTL négatif
@@ -224,22 +224,18 @@ blog    IN  CNAME   www
 
 ; ACME challenge
 _acme-challenge.l1-2.ephec-ti.be. 86400  IN  TXT "68sC-Z3hBbZv34HZUMCbGAcG8qEQ0Nby_gdpm1fpKHM"
+
 ```
 
-- changements 
+- Changements :
 
 > refresh : augmenté à 21600.<br>
 > retry : diminué à moins de 1H : 30min (1800).<br>
 > enregistrement MX : Ajout d’un MX pointant vers mail.l1-2.ephec-ti.be. <br>
 > Validation SPF : pas de changement car ceci sera configuré plus tard lorsque l'on travaillera sur le mail. <br>
 
-<br> Nombre minimal de NS : il faudrait avoir plusieurs NS pour la redondance, dans notre cas on ne va pas le faire.
-<br> Présence des enregistrements de la colle de la zone parente dans la zone : cette erreur est liée à cette enregistrement dans la zone enfant :
-<br>![image](https://github.com/user-attachments/assets/1964a6af-bc6b-497a-a7ed-a5518528235a)
-> dans l'idéale c'est la zone parente qui devrait gèrer les glue record, mais dans notre cas on va laisser ça comme ca.
-
-- 5) Erreur:Les NS peuvent être résolus : c'est aussi un problème lié au fait que c'est la zone enfant qui gère les glue record au lieu de la zone parente
-<br>![image](https://github.com/user-attachments/assets/911c7d55-1690-44a4-ac69-3f27de439068)
+- Voici notre zone sur zonemaster après modifications :
+<br>![image](https://github.com/user-attachments/assets/8580218a-4dde-457a-8a66-6faf6e23603c)
 
 # 2.  Sécurisation DNSSEC
 
