@@ -153,24 +153,26 @@ docker run \
 
 ## 1.4. Validation du serveur autoritaire
 
-- Indiquez le screenshot avec l'état de validation Zonemaster
-![image](https://github.com/user-attachments/assets/b5f545cc-c237-4836-bfba-d8f2ec6fda0e)
+- Indiquez le screenshot avec l'état de validation Zonemaster (ici c'est un screen pris après que le dnssec ait été configuré)
+![image](https://github.com/user-attachments/assets/fe0c4a36-79c5-4b9f-b836-18efe77a511d)
+
 - 1) Diversité des adresses ip des serveurs dns
-![image](https://github.com/user-attachments/assets/c80f1df8-0167-4007-a80d-20e741d0f5c5)
-<br> ça manques de disversité dans les adresses ip des serveurs dns pour la résilience, dans notre cas cette erreur est normale étant donné qu'on à qu'un seul serveur dns.
+![image](https://github.com/user-attachments/assets/55cabd04-310b-4f7f-a257-17cc757f28aa)
+<br> ça manques de disversité dans les adresses ip des serveurs dns pour la résilience, dans notre cas ces erreurs sont normalee étant donné qu'on à qu'un seul serveur dns.
 
-- 2) Problème de cohérence avec le glue record parent et la zone enfant
-![image](https://github.com/user-attachments/assets/e543f6b1-fb22-43a2-8753-08cce3c5d4e0)
+- 2) Enregistrement dns inverse
+![image](https://github.com/user-attachments/assets/1557021a-1d21-4c85-bba9-52e35ba265e1)
+<br> C'est normal étant donné que c'est la zone parente qui gère les enregistrements inverses
 
-<br> j'ai donc adapté le fichier zone et remplacé tout les "ns1" par "ns" pour que ça match avec ce qui est renseigné dans la zone parente.
-![image](https://github.com/user-attachments/assets/5b3df1d9-4069-45a3-920c-70fc9f8bf1b4)
-<br> ça n'a rien changé donc le problème vient probablement de la manière dont est configuré la délégation au niveau de la zone parente. 
+- 3) Absence du record DS ce qui est normal étant donné qu'on a pas pu mettre de record DS dans la zone parente qui n'est pas gèrée par nous
+<br> ![image](https://github.com/user-attachments/assets/ecf5e513-3991-45a6-912a-ba7b698c1884)
 
-- 3) Cela veut dire que le DNSSEC est activé mais qu'il y a un problème de configuration, ce qui est normal étant donné que je n'ai encore rien fait een terme de DNSSEC
-<br>![image](https://github.com/user-attachments/assets/574e3cc9-2d01-463b-8820-b0be1c1a4aca)
+- 4) Nombre minimale de NS ce qui es normal étant donné qu'on a qu'un seul NS
+<br> ![image](https://github.com/user-attachments/assets/3e8bf43a-cfa4-4ed7-87dd-331e8359c1ba)
 
-- 4) 
-<br>![image](https://github.com/user-attachments/assets/265d6dcd-ae9f-4b35-8d8a-34859d04983c)
+-5) Effectivement ici nous devons update le fichier de zone 
+<br> ![image](https://github.com/user-attachments/assets/330e43ec-72df-45f8-a071-5d47749cb55d)
+
 
 <br> Nombre minimal de NS : il faudrait avoir plusieurs NS pour la redondance, dans notre cas on ne va pas le faire.
 <br> Présence des enregistrements de la colle de la zone parente dans la zone : cette erreur est liée à cette enregistrement dans la zone enfant :
