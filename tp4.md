@@ -172,15 +172,18 @@ docker run \
 
 - 5) Effectivement ici nous devons update le fichier de zone 
 <br> ![image](https://github.com/user-attachments/assets/330e43ec-72df-45f8-a071-5d47749cb55d)
+
 <br> Fichier de base :
 <br> 
 <br> Fichier modifié :
 <br>
-* changements 
-> refresh : augmenté à 7200 (2 heures).
-<br> > retry : Je l'ai mis à moins de 1H : 30min (1800).
-<br> > enregistrement MX : Ajout d’un MX pointant vers mail.l1-2.ephec-ti.be..
-<br> > Validation SPF : ceci sera configuré plus tard lorsque l'on travaillera sur le mail.
+
+- changements 
+
+> refresh : augmenté à 7200 (2 heures).<br>
+> retry : Je l'ai mis à moins de 1H : 30min (1800).<br>
+> enregistrement MX : Ajout d’un MX pointant vers mail.l1-2.ephec-ti.be. <br>
+> Validation SPF : ceci sera configuré plus tard lorsque l'on travaillera sur le mail. <br>
 
 <br> Nombre minimal de NS : il faudrait avoir plusieurs NS pour la redondance, dans notre cas on ne va pas le faire.
 <br> Présence des enregistrements de la colle de la zone parente dans la zone : cette erreur est liée à cette enregistrement dans la zone enfant :
