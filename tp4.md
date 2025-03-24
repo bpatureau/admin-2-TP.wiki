@@ -175,13 +175,10 @@ docker run \
 * fichier de base
 * fichier modifié
 * changements 
-refresh minimal : Je l'ai augmenté à 7200 (2 heures).
-
-retry > 1 heure : Je l'ai mis à 3600 (1 heure).
-
-Présence d’un enregistrement MX : Ajout d’un MX pointant vers mail.l1-2.ephec-ti.be..
-
-Validation SPF : Ajout d’un enregistrement TXT avec une politique SPF basique.
+> refresh : augmenté à 7200 (2 heures).
+<br>> retry : Je l'ai mis à moins de 1H : 30min (1800).
+<br>>enregistrement MX : Ajout d’un MX pointant vers mail.l1-2.ephec-ti.be..
+<br>> Validation SPF : ceci sera configuré plus tard lorsque l'on travaillera sur le mail.
 
 <br> Nombre minimal de NS : il faudrait avoir plusieurs NS pour la redondance, dans notre cas on ne va pas le faire.
 <br> Présence des enregistrements de la colle de la zone parente dans la zone : cette erreur est liée à cette enregistrement dans la zone enfant :
