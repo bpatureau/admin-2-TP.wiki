@@ -170,9 +170,18 @@ docker run \
 - 4) Nombre minimale de NS ce qui es normal étant donné qu'on a qu'un seul NS
 <br> ![image](https://github.com/user-attachments/assets/3e8bf43a-cfa4-4ed7-87dd-331e8359c1ba)
 
--5) Effectivement ici nous devons update le fichier de zone 
+- 5) Effectivement ici nous devons update le fichier de zone 
 <br> ![image](https://github.com/user-attachments/assets/330e43ec-72df-45f8-a071-5d47749cb55d)
+* fichier de base
+* fichier modifié
+* changements 
+refresh minimal : Je l'ai augmenté à 7200 (2 heures).
 
+retry > 1 heure : Je l'ai mis à 3600 (1 heure).
+
+Présence d’un enregistrement MX : Ajout d’un MX pointant vers mail.l1-2.ephec-ti.be..
+
+Validation SPF : Ajout d’un enregistrement TXT avec une politique SPF basique.
 
 <br> Nombre minimal de NS : il faudrait avoir plusieurs NS pour la redondance, dans notre cas on ne va pas le faire.
 <br> Présence des enregistrements de la colle de la zone parente dans la zone : cette erreur est liée à cette enregistrement dans la zone enfant :
