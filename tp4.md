@@ -196,6 +196,7 @@ docker run \
  blog	IN CNAME	www
  
  _acme-challenge.l1-2.ephec-ti.be. 86400	IN TXT	"68sC-Z3hBbZv34HZUMCbGAcG8qEQ0Nby_gdpm1fpKHM"
+```
 
 ```
 $TTL 86400
