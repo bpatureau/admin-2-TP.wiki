@@ -175,33 +175,28 @@ docker run \
 
 <br> Fichier de base : <br>
 ```
-$TTL 86400
-@   IN  SOA ns.l1-2.ephec-ti.be. admin.l1-2.ephec-ti.be. (
-        2024031210  ; Serial (YYYYMMDDXX)
-        14400       ; Refresh
-        3600        ; Retry (1h)
-        1209600     ; Exp
-        86400       ; Valeur par défaut du TTL négatif
-)
+ $TTL 86400
+ @   IN  SOA ns.l1-2.ephec-ti.be. admin.l1-2.ephec-ti.be. (
+         2024031209  ; Numero de serie (YYYYMMDDXX)
+         3600        ; Rafraichissement 
+         1800        ; Reessai 
+         1209600     ; Expiration 
+         86400       ; Valeur par défaut du TTL négatif
+ )
+ 
+ ; Les NS
+ @   IN  NS  ns.l1-2.ephec-ti.be.
+ 
+ ; Les A 
+ ns      IN A    54.36.180.26
+ www	IN A	54.36.181.70
+ mail	IN A	54.36.180.122
+ 
+ ; cnames
+ blog	IN CNAME	www
+ 
+ _acme-challenge.l1-2.ephec-ti.be. 86400	IN TXT	"68sC-Z3hBbZv34HZUMCbGAcG8qEQ0Nby_gdpm1fpKHM"
 
-; Les NS
-@   IN  NS  ns.l1-2.ephec-ti.be.
-
-; Les A 
-ns      IN  A    54.36.180.26
-www     IN  A    54.36.181.70
-mail    IN  A    54.36.180.122
-
-; cnames
-blog    IN  CNAME   www
-
-; MX record
-@       IN  MX 10   mail.l1-2.ephec-ti.be.
-
-; ACME challenge
-_acme-challenge.l1-2.ephec-ti.be. 86400  IN  TXT "68sC-Z3hBbZv34HZUMCbGAcG8qEQ0Nby_gdpm1fpKHM"
-```
-<br> Fichier modifié : <br>
 ```
 $TTL 86400
 @   IN  SOA ns.l1-2.ephec-ti.be. admin.l1-2.ephec-ti.be. (
@@ -232,7 +227,7 @@ _acme-challenge.l1-2.ephec-ti.be. 86400  IN  TXT "68sC-Z3hBbZv34HZUMCbGAcG8qEQ0N
 
 - changements 
 
-> refresh : augmenté à 14400.<br>
+> refresh : augmenté à 21600.<br>
 > retry : diminué à moins de 1H : 30min (1800).<br>
 > enregistrement MX : Ajout d’un MX pointant vers mail.l1-2.ephec-ti.be. <br>
 > Validation SPF : pas de changement car ceci sera configuré plus tard lorsque l'on travaillera sur le mail. <br>
