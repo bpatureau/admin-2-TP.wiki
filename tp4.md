@@ -162,7 +162,7 @@ docker run \
 
 - 2) Enregistrement dns inverse
 ![image](https://github.com/user-attachments/assets/1557021a-1d21-4c85-bba9-52e35ba265e1)
-<br> C'est normal étant donné que c'est la zone parente qui gère les enregistrements inverses
+<br> C'est normal étant donné que ce n'est pas nous mais OVH qui gère la zone inverse
 
 - 3) Absence du record DS ce qui est normal étant donné qu'on a pas pu mettre de record DS dans la zone parente qui n'est pas gèrée par nous
 <br> ![image](https://github.com/user-attachments/assets/ecf5e513-3991-45a6-912a-ba7b698c1884)
