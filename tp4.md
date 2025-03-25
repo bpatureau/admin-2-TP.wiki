@@ -24,7 +24,7 @@
 ### 1.2.1 Premier test du container
 
 ![image](https://github.com/user-attachments/assets/09bef8ad-9963-49da-8bd4-81aba8d3fbfe)
-[[Toubleshooting - port déjà utilisé]](https://github.com/bpatureau/admin-2-TP/wiki/Troubleshooting#erreur-1-)
+[[Toubleshooting - port déjà utilisé]](https://github.com/bpatureau/admin-2-TP/wiki/Troubleshooting#erreur-1---port-d%C3%A9j%C3%A0-utilis%C3%A9-)
 - on peut tester
 <br> ![image](https://github.com/user-attachments/assets/f4e48892-f471-4ad6-879c-b0ac459ff975)
 - puisque nous n'avons pas configuré de zones DNS pour ce serveur Bind, il ne sait pas comment résoudre les noms de domaine. En conséquence, la réponse de dig est une erreur
