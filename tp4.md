@@ -24,7 +24,7 @@
 ### 1.2.1 Premier test du container
 
 ![image](https://github.com/user-attachments/assets/09bef8ad-9963-49da-8bd4-81aba8d3fbfe)
-[[Toubleshooting]](https://github.com/bpatureau/admin-2-TP/wiki/Troubleshooting#erreur-1-)
+[[Toubleshooting - port déjà utilisé]](https://github.com/bpatureau/admin-2-TP/wiki/Troubleshooting#erreur-1-)
 - on peut tester
 <br> ![image](https://github.com/user-attachments/assets/f4e48892-f471-4ad6-879c-b0ac459ff975)
 - puisque nous n'avons pas configuré de zones DNS pour ce serveur Bind, il ne sait pas comment résoudre les noms de domaine. En conséquence, la réponse de dig est une erreur
@@ -115,10 +115,7 @@ docker run \
 > - CMD : on fais en sorte que le bind utilise bien nos fichiers de configs
 
 - Comment avez-vous validé votre image ? 
-- Galères : 
-<br> ![image](https://github.com/user-attachments/assets/6c2a2af7-b6d1-401b-85b9-65fe419e95cd)
-- le conteneur démarrait mais s'arrêtait aussi tôt, après de longues recherche et tests : le problème vient du fait que l'image de base définit déjà un ENTRYPOINT ce qui provoque l'erreur « extra command line arguments ». Il faut donc overide l'ENTYPOINT pour que le notre soit pris en compte.
-<br> ![image](https://github.com/user-attachments/assets/bfe0cf6a-9682-410d-89b6-ca1e3417f311)
+[[Troubleshooting - entrypoint]](https://github.com/bpatureau/admin-2-TP/wiki/Troubleshooting#erreur-2---entrypoint-)
 - on build une image sur base de notre Dockerfile
 <br> ![image](https://github.com/user-attachments/assets/625ce56d-9fb1-4211-8bdd-b5d139456a5c)
 - on lance un conteneur sur base de l'image avec `docker run -d --name dns -p 53:53/udp -p 53:53/tcp l1-2-dns
