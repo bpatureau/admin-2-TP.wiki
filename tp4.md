@@ -37,7 +37,7 @@
 Car c'est un serveur autoritaire son rôle est donc de répondre uniquement aux requêtes concernant ses propres zones.
 
 - Devez-vous configurer une zone inverse pour votre sous-domaine ?  Pourquoi ?  
-Ce n'est pas obligatoire mais ça peut être utile donc autant le faire pour ainsi bénéficier d'une résolution nom -> ip. 
+Ce n'est pas obligatoire mais ça peut être utile pour ainsi bénéficier d'une résolution nom -> ip. Mais étant donné que c'est OVH qui gère ça, on ne le fera pas
 
 Reproduisez ici votre fichier ```named.conf``` ainsi que votre fichier de zone.  Indiquez également pour chacun le lien vers la version courante sur le repository.  
 
