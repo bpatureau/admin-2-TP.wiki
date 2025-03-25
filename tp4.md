@@ -115,7 +115,7 @@ docker run \
 > - CMD : on fais en sorte que le bind utilise bien nos fichiers de configs
 
 - Comment avez-vous validé votre image ? 
-[[Troubleshooting - entrypoint]](https://github.com/bpatureau/admin-2-TP/wiki/Troubleshooting#erreur-2---entrypoint-)
+<br> [[Troubleshooting - entrypoint]](https://github.com/bpatureau/admin-2-TP/wiki/Troubleshooting#erreur-2---entrypoint-)
 - on build une image sur base de notre Dockerfile
 <br> ![image](https://github.com/user-attachments/assets/625ce56d-9fb1-4211-8bdd-b5d139456a5c)
 - on lance un conteneur sur base de l'image avec `docker run -d --name dns -p 53:53/udp -p 53:53/tcp l1-2-dns
