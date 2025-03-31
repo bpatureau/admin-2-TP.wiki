@@ -1,7 +1,7 @@
 # TP6 : Sécurisation du service web public
 
-Noms des auteurs :  ....................................
-Date de réalisation : ....................................
+Noms des auteurs :  Bastien Patureau, Guillaume Ladrière, Maxime Bongartz
+Date de réalisation : 24/03/25
 
 # 2. Sécurisation serveur
 
@@ -23,7 +23,7 @@ Documentez et faites le point ici sur l'état de sécurisation de votre serveur.
 Ainsi que le ports 49152 (pour s'y connecter)
 
 ## 2.2 docker
- On vérifie le docker pour être sur qu'il contient bien les versions les plus récentes et on fait une mise a jour pour avoir les dernières versions.
+ On vérifie le docker pour être sur qu'il contient bien les versions les plus récentes et on fait une mise a jour pour avoir les dernières versions stables.
 
 docker images
 
@@ -39,9 +39,17 @@ mariadb                           11.1      6c187fecc416   6 months ago   405MB
 
 ## 3.1. Isolation de la base de données
 Ajout des deux réseau docker dmz et db_net dans le fichier docker compose : 
-![image](https://github.com/user-attachments/assets/521265cb-db36-47fd-a3d9-5136c042023d)
+![network-compose](https://github.com/user-attachments/assets/145d6e8a-40ad-4588-8e9c-fe7d51942380)
 
-- Documentez ici les modifications effectuées sur votre infrastructure pour isoler la base de données.  
+Le server MariaDB est placé dans le réseau db_net.
+![maria-compose](https://github.com/user-attachments/assets/b489f8e0-4764-49f9-84b0-1f2740e27c8d)
+
+Le server nginx est placé dans le réseau dmz.
+![nginx-compose](https://github.com/user-attachments/assets/ec6713db-c555-473c-940a-c6f555dd25a7)
+
+Et le server PHP est a la fois dans dmz et db_net.
+![php-compose](https://github.com/user-attachments/assets/3fc2ad69-8adf-4a04-9a0b-5402bea8d59b)
+ 
 - Etablissez une procédure de validation de l'isolation de la base de données.  
 
 ## 3.2. Configuration d'un utilisateur non privilégié
