@@ -9,16 +9,16 @@ Documentez et faites le point ici sur l'état de sécurisation de votre serveur.
 ## 2.1 Firewall
  Le firewall écoute uniquement sur les ports que nous allons utiliser : 
 
-49152/tcp                  ALLOW       Anywhere
-22/tcp                     ALLOW       Anywhere
-53/tcp                     ALLOW       Anywhere
-53/udp                     ALLOW       Anywhere
-443                        ALLOW       Anywhere
-49152/tcp (v6)             ALLOW       Anywhere (v6)
-22/tcp (v6)                ALLOW       Anywhere (v6)
-53/tcp (v6)                ALLOW       Anywhere (v6)
-53/udp (v6)                ALLOW       Anywhere (v6)
-443 (v6)                   ALLOW       Anywhere (v6)
+`49152/tcp                  ALLOW       Anywhere`
+`22/tcp                     ALLOW       Anywhere`
+`53/tcp                     ALLOW       Anywhere`
+`53/udp                     ALLOW       Anywhere`
+`443                        ALLOW       Anywhere`
+`49152/tcp (v6)             ALLOW       Anywhere (v6)`
+`22/tcp (v6)                ALLOW       Anywhere (v6)`
+`53/tcp (v6)                ALLOW       Anywhere (v6)`
+`53/udp (v6)                ALLOW       Anywhere (v6)`
+`443 (v6)                   ALLOW       Anywhere (v6)`
 
 Ainsi que le ports 49152 (pour s'y connecter)
 
@@ -27,12 +27,12 @@ Ainsi que le ports 49152 (pour s'y connecter)
 
 docker images
 
-REPOSITORY                        TAG       IMAGE ID       CREATED        SIZE
-debian-web                        latest    7c9130b569fc   21 hours ago   204MB
-debian-php                        latest    941a799b6c68   21 hours ago   498MB
-dns-woodytoys                     dnssec    7546e86a5136   45 hours ago   39.4MB
-internetsystemsconsortium/bind9   9.18      795b6052e1d6   3 days ago     39.4MB
-mariadb                           11.1      6c187fecc416   6 months ago   405MB
+`REPOSITORY                        TAG       IMAGE ID       CREATED        SIZE`
+`debian-web                        latest    7c9130b569fc   21 hours ago   204MB`
+`debian-php                        latest    941a799b6c68   21 hours ago   498MB`
+`dns-woodytoys                     dnssec    7546e86a5136   45 hours ago   39.4MB`
+`internetsystemsconsortium/bind9   9.18      795b6052e1d6   3 days ago     39.4MB`
+`mariadb                           11.1      6c187fecc416   6 months ago   405MB`
 
 
 # 3. Sécurisation des données
