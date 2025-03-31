@@ -53,8 +53,13 @@ Et le server PHP est a la fois dans dmz et db_net.
 - Etablissez une procédure de validation de l'isolation de la base de données.  
 
 ## 3.2. Configuration d'un utilisateur non privilégié
+ Dans le fichier sql qui est lancé dans mariaDB, on ajoute un utilisateur. Cette utilisateur appelé "wt-user" n'aura pour droit que d'utiliser `SELECT`sur la base de données `woodytoys`.
+![user-sql](https://github.com/user-attachments/assets/b8368c59-0324-4c05-a694-c878316c9d17)
 
-- Documentez les modifications effectuées
+
+Dans notre fichier products.php, on indique que l'utilisateur et son mot de passe sont dans les variables d'environement et cet utilisateur sera wt-user.
+![user-php](https://github.com/user-attachments/assets/80bbedb2-4698-41bd-afad-c229f93d8cee)
+
 - Proposez une procédure de validation du fait que le serveur web ne peut pas effectuer d'opération dangereuse sur la DB. 
 ## 3.3.  Backup de la DB
 
@@ -63,7 +68,8 @@ Et le server PHP est a la fois dans dmz et db_net.
 
 ## 3.4. Logs de la DB
 
-- Documentez brièvement comment accéder aux logs de la DB. 
+Docker nous permet d'avoir accès aux logs de la DB via `docker logs [nom du container]`.
+![logs-db](https://github.com/user-attachments/assets/5a5cfbaf-73b7-46a7-adb4-1cb9312f1a41)
 
 # 4. Sécurisation des communications avec HTTPS
 
@@ -71,17 +77,34 @@ Et le server PHP est a la fois dans dmz et db_net.
 
 ### 4.1.1. Génération du certificat auto-signé avec OpenSSL
 
- - Montrez par un screenshot la mise en place de votre certificat auto-signé.  
+En suivant les étapes de création, on arrive à ce certificat auto-signé.
+![auto-signed](https://github.com/user-attachments/assets/4eeddf74-50f0-448e-ac6a-4ffacab1fc80)
 
 {: .question }
 >Que pense votre navigateur du certificat utilisé ?  Pourquoi ? Expliquez la problématique qui est ici mise en évidence.  
+Le navigateur considérait le certificat comme invalide. Il n'y a aucune sécurité dans le fait d'avoir un certificat signé par soi-même. Cela ne prouve en rien la légitimité du site puisque n'importe qui peut le faire.
 
 ### 4.1.2. Configuration de Nginx en HTTPS pour le virtualhost ```www```
+
+Afin de configurer le https en nginx, il a fallu mettre en place une redirection du trafic du port 80 au port 443.
+![https-80](https://github.com/user-attachments/assets/3a7c1847-8776-4739-8035-5ed106c250f6)
+
+Réaliser le virtualhosting pour le port 443. 
+![https-443](https://github.com/user-attachments/assets/ac096279-9797-4321-8e5a-1a5004b40cbb)
+
+Et indiquer l'emplacement des certificats
+![key-https](https://github.com/user-attachments/assets/66005456-fce8-45f9-9911-749389bb6545)
+
 
 - Documentez la configuration en HTTPS de nginx.  Montrez via des screenshots bien choisi qu'elle est fonctionnelle.  
 
 
 ## 4.2. Obtention d'un certificat Let's Encrypt pour le site ```www```
+On installe automatiquement certbot dans le server nginx via son Dockerfile.
+![nginx-dockerfile](https://github.com/user-attachments/assets/5dc71414-54c4-4cf5-a0fd-facf63e828a2)
+
+Le server Nginx possède un volume pour les certificat généré.
+![nginx-compose](https://github.com/user-attachments/assets/0c11bc0a-fcc9-4de6-a16d-d050d6a94d2c)
 
 Documentez et prouvez la mise en place du certificat let's Encrypt sur vos virtuals hosts.  
 
