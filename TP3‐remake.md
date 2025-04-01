@@ -51,7 +51,7 @@ Puis on redémarre ssh avec `sudo systemctl restart ssh`
 2) Pour valider ceci on essaie de se connecter en ssh au root avec `ssh -p 53271 root@54.36.180.26` et on voit que ça ne fonctionne pas
 <br>
 
-- [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+### ✔️ Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 1) On a choisi d'utiliser ufw voici nos règles :
 * Autoriser SSH :
 ```
@@ -71,6 +71,10 @@ sudo ufw default allow outgoing
 2) **Validation** :
 * On peut afficher toutes les règles avec `sudo ufw status`
 <br>![image](https://github.com/user-attachments/assets/c6065095-b6ce-4429-aaa1-e6b6a343e3da)
+* Vérification des ports ouverts avec `nmap -p- 54.36.180.26` :
+<br>![image](https://github.com/user-attachments/assets/a96a2ac9-9625-43f6-948a-bd5a78f08952)
+<br>
+
 
 
 
