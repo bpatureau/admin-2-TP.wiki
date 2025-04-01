@@ -47,16 +47,8 @@ Puis on redémarre ssh avec `sudo systemctl restart ssh`
 
 
 
-
-
-
-On désactive la conexion par root : 
+4) On désactive la conexion par root car on se connectera par l'utilisateur `dns`: 
 ![image](https://github.com/user-attachments/assets/ac65bdfa-d7e6-4d40-bb71-bbe36a7bd21e)
-
-
-
-
-
 <br>
 
 - [ ] Désactiver l'accès SSH de l'utilisateur ```root```
