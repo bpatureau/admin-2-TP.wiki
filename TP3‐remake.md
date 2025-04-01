@@ -9,10 +9,15 @@ Dans la TODO list ci-dessous, merci d'indiquer ce qui est réalisé et de docume
 
 Indiquez également soigneusement, pour chaque point, comment vous avez **validé** son implémentation. 
 
-- [v] Mettre à jour le système d'exploitation :<br>
->Tout d'abord on mets à jour la liste des paquets avec `sudo apt update` puis on mets à jour le système sur base de cette liste avec `sudo apt upgrade`
+### ✔️ Mettre à jour le système d'exploitation :<br>
+1) Tout d'abord on mets à jour la liste des paquets avec `sudo apt update` puis on mets à jour le système sur base de cette liste avec `sudo apt upgrade`
+<br>
 
-- [ ] Modifier le port d'écoute SSH par défaut.  
+### ✔️ Modifier le port d'écoute SSH par défaut.
+1) On se rend dans ```sudo nano /etc/ssh/sshd_config```
+2) 
+<br>  
+ 
 - [ ] Créer un utilisateur avec des droits restreints
 - [ ] Désactiver l'accès SSH de l'utilisateur ```root```
 - [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
