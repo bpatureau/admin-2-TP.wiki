@@ -15,7 +15,14 @@ Indiquez également soigneusement, pour chaque point, comment vous avez **valid�
 
 ### ✔️ Modifier le port d'écoute SSH par défaut.
 1) On se rend dans ```sudo nano /etc/ssh/sshd_config```
-2) 
+2) On modifie le champ `Port` (numéro de port à titre d'exemple ici pour ne pas donner le vrai)
+```
+AllowUsers maxime
+Port 53271
+#AddressFamily any
+#ListenAddress 0.0.0.0
+```
+
 <br>  
  
 - [ ] Créer un utilisateur avec des droits restreints
