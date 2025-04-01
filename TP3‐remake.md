@@ -25,14 +25,14 @@ Port 53271
 <br>  
  
 ### ✔️ Créer un utilisateur avec des droits restreints
-1) On va créer un utilisateur nommé `admin` qui aura les droits sudo et un utilisateur avec des droit restreits nommé `maxime` grâce à `sudo adduser username`
+1) On va créer un utilisateur nommé `admin` qui aura les droits sudo et un utilisateur avec des droit restreits nommé `dns` car c'est sur ce vps qu'on s'occupe du dns
 
 2) Création du user `dns` non privilégé : <br>
 Création du user<br>
 ```sudo adduser dns``` On lui à donné un mot de passe<br>
 Ajout du user au groupe docker<br>
 ```sudo usermod -aG docker dns```<br>
-On vérifie qu'il n'ai pas de droit importants et qu'il fait partie du groupe docker avec `groups dns`
+On vérifie qu'il n'ait pas de droits importants et qu'il fasse partie du groupe docker, avec `groups dns`
 <br>![image](https://github.com/user-attachments/assets/1c067c5b-5908-44d3-b90d-8a732cc7225f)
 
 
