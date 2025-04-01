@@ -22,7 +22,11 @@ Port 53271
 #AddressFamily any
 #ListenAddress 0.0.0.0
 ```
+3) **Validation** : on fait un `sudo netstat -ntplu | grep sshd` pour voir le port ssh
+<br>![image](https://github.com/user-attachments/assets/0dd7b48e-fcd7-47c5-aba3-745b71bbc867)
+<br>On peut voir que ssh utilise bien le port qu'on à définis
 
+ 
 <br>  
  
 - [ ] Créer un utilisateur avec des droits restreints
