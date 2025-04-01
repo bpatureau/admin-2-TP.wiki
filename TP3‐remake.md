@@ -45,13 +45,12 @@ On vérifie qu'il soit bien dans le groupe sudo avec `groups admin`
 <br>![image](https://github.com/user-attachments/assets/f27ee136-0471-4f1e-bc08-de9bacfa5121)<br>
 Puis on redémarre ssh avec `sudo systemctl restart ssh`
 
-
-
-4) On désactive la conexion par root car on se connectera par l'utilisateur `dns`: 
-![image](https://github.com/user-attachments/assets/ac65bdfa-d7e6-4d40-bb71-bbe36a7bd21e)
+### ✔️ Désactiver l'accès SSH de l'utilisateur ```root```
+1) On désactive la conexion par root car on se connectera par l'utilisateur `dns` pour cela on va dans ```sudo nano /etc/ssh/sshd_config``` : 
+<br>![image](https://github.com/user-attachments/assets/ac65bdfa-d7e6-4d40-bb71-bbe36a7bd21e)
+<br>
 <br>
 
-- [ ] Désactiver l'accès SSH de l'utilisateur ```root```
 - [ ] Configurer le pare-feu : Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 - [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
 
