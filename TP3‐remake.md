@@ -73,15 +73,64 @@ sudo ufw default allow outgoing
 <br>![image](https://github.com/user-attachments/assets/c6065095-b6ce-4429-aaa1-e6b6a343e3da)
 * Vérification des ports ouverts avec `nmap -p- <ip.de.notre.vps>` (notre vrai port est flouté):
 <br>![image](https://github.com/user-attachments/assets/12fea511-0164-4f7c-99e2-f606279980eb)
+* Vérifier si il y a des services qui tournent de manière superflues `netstat -ntplu` :
+<br>![image](https://github.com/user-attachments/assets/2bfc39f0-624a-44ed-8345-6a20816dd0af)
 <br>
 
 
+### ✔️ Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+1) Installer le package : 
+```
+sudo apt install fail2ban
+```
 
+2) Créer un fichier de configuration local de nos services en copiant le fichier "jail" :
+```
+sudo cp /etc/fail2ban/jail.conf /etc/fail2ban/jail.local
+```
 
+3) Configurer le fichier jail.conf `sudo nano /etc/fail2ban/jail.local`
+On a configuré une jail pour sécuriser l'accès SSH qui est le seul service utilisé en plus du DNS mais qui lui tourne dans un docker :
+```
+[DEFAULT]
+bantime = 15m
+maxretry = 5
+enabled = false
 
+[sshd]
+enabled = true
+port = 51515
+logpath = /var/log/auth.log
+filter = sshd
+maxretry = 4
+findtime = 30m
+bantime  = 1h
+bantime.increment = true
+bantime.factor = 2
+bantime.maxtime = 24h
+```
+> `filter = sshd` et `enabled = true` : Active fail2ban pour SSH <br>
+> `maxretry = 4` et `findtime = 30m` : Une IP sera bannie après 4 tentatives ratées dans un intervalle de 30min <br>
+> `bantime = 1h`, `bantime.increment = true`, `bantime.factor = 2`, `bantime.maxtime = 24h` : Quand une IP est bannie c'est pendant 1h et chaque récidive double la durée du bannissement, jusqu'à un maximum de 24 heures<br>
+> `logpath = /var/log/auth.log` : logs pour voir ce qu'a fait fail2ban
 
+4) Démarrer fail2ban 
+```
+sudo systemctl enable fail2ban
+```
+```
+sudo systemctl start fail2ban
+``` 
 
-- [ ] Installer Fail2ban et le configurer pour éviter les attaques brute-force sur SSH.  Indiquez les règles choisies (et mettez les à jour au fur et à mesure du semestre)
+5) Validation :
+```
+sudo systemctl status fail2ban
+```
+```
+sudo fail2ban-client status sshd
+```
+<br> ![image](https://github.com/user-attachments/assets/b498815f-b085-4981-ad67-a8e3a830c58e)
+
 
 
 ## 2. Mise en place de l'authentification SSH par clé
