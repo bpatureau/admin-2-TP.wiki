@@ -72,7 +72,7 @@ sudo ufw default allow outgoing
 * On peut afficher toutes les règles avec `sudo ufw status`
 <br>![image](https://github.com/user-attachments/assets/c6065095-b6ce-4429-aaa1-e6b6a343e3da)
 * Vérification des ports ouverts avec `nmap -p- <ip.de.notre.vps>` (notre vrai port est flouté):
-<br>![image](https://github.com/user-attachments/assets/18421933-eb1c-4243-9297-0c3745928e38)
+<br>![image](https://github.com/user-attachments/assets/12fea511-0164-4f7c-99e2-f606279980eb)
 <br>
 
 
