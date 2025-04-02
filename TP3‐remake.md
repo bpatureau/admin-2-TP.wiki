@@ -165,11 +165,12 @@ Host maxVps
 * ça marche on est connecté
 
 4) Désactiver l’authentification par mot de passe
-* On va dans sshd_config et on remplace yes par no 
+* On va dans sshd_config et on remplace yes par no (et on limite la connexion uniquement au compte non privilégé)
 ```
 sudo nano /etc/ssh/sshd_config
 ```
 ```
+AllowUsers maxime
 PasswordAuthentication no
 ```
 * Pareille pour le fichier contenu dans le include de sshd_config
