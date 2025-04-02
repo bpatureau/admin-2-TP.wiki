@@ -182,6 +182,4 @@ PasswordAuthentication no
 ```
 
 ## 3.  Prise en main du VPS
-
-
-Indiquez sur quel VPS un site web a été déployé. 
+Le site web a été déployé sur le vps de Bastien : [Liens vers le TP5](https://github.com/bpatureau/admin-2-TP/wiki/tp5)
