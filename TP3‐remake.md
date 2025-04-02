@@ -134,8 +134,53 @@ sudo fail2ban-client status sshd
 
 
 ## 2. Mise en place de l'authentification SSH par clé
+1) Générer une pair de clés sur la **machine locale** : 
+* Si ce n'est pas déjà fait il faut créer un répertoire .ssh 
+* On créer la paire de clés :
+```
+ssh-keygen -t rsa -b 4096 -a 100
+```
+L'invite propose de choisir un nom (on a mis `rsa_vps_admin`) et de protèger la clé avec une passphrase (on l'a fait)
+<br>![image](https://github.com/user-attachments/assets/37720e64-1c7b-4001-9dcc-f5a7e47b519f)
+> on peut voir que la paire de clé a été créée, composée d'une clé privée `rsa_vps_admin` et une publique (.pub) `rsa_vps_admin.pub`
 
-Indiquez si cette étape est mise en place, et documentez vos commandes.  
+2) Copier la clé publique sur le **vps**
+* Soit sur linux on fait :
+```
+cat ~/.ssh/rsa_vps_admin.pub
+```
+* Soit sur windows on fait `type rsa_vps_admin.pub` ou on ouvre directement le fichier dans l'explorer. Puis on copie la clé (tout le contenu du fichier)
+* On se connecte à la machine distante et on colle la clé dans le fichier `sudo nano ~/.ssh/authorized_keys` (on peut en mettre plusieurs à la suite)
+
+3) Validation 
+* On essaie de se connecter, pour faire ça on s'est simplifié la vie en configurant le fichier config dans le .ssh. Toutes les infos du vps comme l'ip, le port, le chemin d'accès de la clé privée, sont spécifiés pour pouvoir facilement se connecter au vps en faisant jsute `ssh maxVps` :
+```
+Host maxVps
+    HostName <ip>
+    User maxime
+    Port <port>
+    IdentityFile <chemin>\.ssh\rsa_vps_admin
+```
+![image](https://github.com/user-attachments/assets/74b8ae06-9847-44f2-b79d-6d804d0a177e)
+* ça marche on est connecté
+
+4) Désactiver l’authentification par mot de passe
+* On va dans sshd_config et on remplace yes par no 
+```
+sudo nano /etc/ssh/sshd_config
+```
+```
+PasswordAuthentication no
+```
+* Pareille pour le fichier contenu dans le include de sshd_config
+```
+sudo nano /etc/ssh/sshd_config.d/*.conf
+```
+```
+PasswordAuthentication no
+```
+
 ## 3.  Prise en main du VPS
+
 
 Indiquez sur quel VPS un site web a été déployé. 
