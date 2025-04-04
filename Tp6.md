@@ -39,7 +39,11 @@ docker images
 
 ## 3.1. Isolation de la base de données
 Ajout des deux réseau docker dmz et db_net dans le fichier docker compose : 
-![network-compose](https://github.com/user-attachments/assets/145d6e8a-40ad-4588-8e9c-fe7d51942380)
+`networks:`
+  `dmz:`
+    `driver: bridge`
+  `db_net:`
+    `driver: bridge`
 
 Le server MariaDB est placé dans le réseau db_net.
 ![maria-compose](https://github.com/user-attachments/assets/b489f8e0-4764-49f9-84b0-1f2740e27c8d)
