@@ -39,41 +39,127 @@ docker images
 
 ## 3.1. Isolation de la base de données
 Ajout des deux réseau docker dmz et db_net dans le fichier docker compose : 
-```networks:
+```yaml
+networks:
   dmz:
     driver: bridge
   db_net:
-    driver: bridge```
+    driver: bridge
+```
 
 Le server MariaDB est placé dans le réseau db_net.
-![maria-compose](https://github.com/user-attachments/assets/b489f8e0-4764-49f9-84b0-1f2740e27c8d)
+```yaml
+  mariadb:
+    container_name: db
+    image: mariadb:11.1
+    env_file:
+      - db/root.env
+      - db.env
+    volumes:
+      - ./db/sql/:/docker-entrypoint-initdb.d/ # MariaDB container automatically loads SQL script at startup
+      - ./db/my-resolve.cnf:/etc/mysql/conf.d/my-resolve.cnf
+      - ./db/data_db/:/var/lib/mysql/
+    networks:
+      - db_net
+```
 
 Le server nginx est placé dans le réseau dmz.
-![nginx-compose](https://github.com/user-attachments/assets/ec6713db-c555-473c-940a-c6f555dd25a7)
+```yaml
+  nginx:
+    container_name: web
+    build: .
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./html/:/var/www/html/
+      - ./certificate/letsencrypt:/etc/letsencrypt
+    networks:
+      - dmz
+```
 
 Et le server PHP est a la fois dans dmz et db_net.
-![php-compose](https://github.com/user-attachments/assets/3fc2ad69-8adf-4a04-9a0b-5402bea8d59b)
+```yaml
+  php:
+    container_name: php
+    build: php
+    volumes:
+      - ./html/:/var/www/html/
+    env_file:
+      - db.env
+    networks:
+      - dmz
+      - db_net
+```
  
 - Etablissez une procédure de validation de l'isolation de la base de données.  
 
+1. En étant connecté au container PHP, ping la DB et ping le server Nginx. Les 2 doivent réussir.
+2. Depuis le container Nginx, ping la DB, le ping doit raté.
+
 ## 3.2. Configuration d'un utilisateur non privilégié
  Dans le fichier sql qui est lancé dans mariaDB, on ajoute un utilisateur. Cette utilisateur appelé "wt-user" n'aura pour droit que d'utiliser `SELECT`sur la base de données `woodytoys`.
-![user-sql](https://github.com/user-attachments/assets/b8368c59-0324-4c05-a694-c878316c9d17)
+```sql
+CREATE USER 'wt-user'@'tp6_php_1' IDENTIFIED BY 'wt-pwd';
+GRANT SELECT ON `woodytoys`.* TO 'wt-user'@'php';
+```
 
 
 Dans notre fichier products.php, on indique que l'utilisateur et son mot de passe sont dans les variables d'environement et cet utilisateur sera wt-user.
-![user-php](https://github.com/user-attachments/assets/80bbedb2-4698-41bd-afad-c229f93d8cee)
+```php
+$dbname = getenv('MARIADB_DATABASE');
+$dbhost = getenv('MARIADB_HOST');
+$dbuser = getenv('MARIADB_USER');
+$dbpass = getenv('MARIADB_PASSWORD');
+```
+- Proposez une procédure de validation du fait que le serveur web ne peut pas effectuer d'opération dangereuse sur la DB.
 
-- Proposez une procédure de validation du fait que le serveur web ne peut pas effectuer d'opération dangereuse sur la DB. 
 ## 3.3.  Backup de la DB
 
-- Documentez la procédure de backup de votre base de données. 
-- Si vous avez réalisé le bonus proposé, documentez-le et prouvez son fonctionnement.    
-
+Les données extraitent de la DB sont stockées dans `db/data_db`.
+Notre container MariaDB possède un volume pour récupérer ces données.
+```yaml
+    volumes:
+      - ./db/sql/:/docker-entrypoint-initdb.d/
+      - ./db/my-resolve.cnf:/etc/mysql/conf.d/my-resolve.cnf
+      - ./db/data_db/:/var/lib/mysql/
+```
 ## 3.4. Logs de la DB
 
 Docker nous permet d'avoir accès aux logs de la DB via `docker logs [nom du container]`.
-![logs-db](https://github.com/user-attachments/assets/5a5cfbaf-73b7-46a7-adb4-1cb9312f1a41)
+```log
+docker logs db
+2025-03-31 09:01:45+00:00 [Note] [Entrypoint]: Entrypoint script for MariaDB Server 1:11.1.6+maria~ubu2204 started.
+2025-03-31 09:01:45+00:00 [Warn] [Entrypoint]: /sys/fs/cgroup///memory.pressure not writable, functionality unavailable to MariaDB
+2025-03-31 09:01:45+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+2025-03-31 09:01:45+00:00 [Note] [Entrypoint]: Entrypoint script for MariaDB Server 1:11.1.6+maria~ubu2204 started.
+2025-03-31 09:01:46+00:00 [Note] [Entrypoint]: MariaDB upgrade not required
+error: Found option without preceding group in config file: /etc/mysql/conf.d/my-resolve.cnf at line: 1
+2025-03-31  9:01:46 0 [Note] Starting MariaDB 11.1.6-MariaDB-ubu2204 source revision 80abd847daf736cf8e57e83241c2e6fed74b4ed3 server_uid 72+4ASMvYxproTQgRqIDplDA1XA= as process 1
+2025-03-31  9:01:46 0 [Note] InnoDB: Compressed tables use zlib 1.2.11
+2025-03-31  9:01:46 0 [Note] InnoDB: Number of transaction pools: 1
+2025-03-31  9:01:46 0 [Note] InnoDB: Using crc32 + pclmulqdq instructions
+2025-03-31  9:01:46 0 [Note] mariadbd: O_TMPFILE is not supported on /tmp (disabling future attempts)
+2025-03-31  9:01:46 0 [Note] InnoDB: Using liburing
+2025-03-31  9:01:46 0 [Note] InnoDB: Initializing buffer pool, total size = 128.000MiB, chunk size = 2.000MiB
+2025-03-31  9:01:46 0 [Note] InnoDB: Completed initialization of buffer pool
+2025-03-31  9:01:46 0 [Note] InnoDB: File system buffers for log disabled (block size=512 bytes)
+2025-03-31  9:01:46 0 [Note] InnoDB: End of log at LSN=52404
+2025-03-31  9:01:46 0 [Note] InnoDB: Opened 3 undo tablespaces
+2025-03-31  9:01:46 0 [Note] InnoDB: 128 rollback segments in 3 undo tablespaces are active.
+2025-03-31  9:01:46 0 [Note] InnoDB: Setting file './ibtmp1' size to 12.000MiB. Physically writing the file full; Please wait ...
+2025-03-31  9:01:46 0 [Note] InnoDB: File './ibtmp1' size is now 12.000MiB.
+2025-03-31  9:01:46 0 [Note] InnoDB: log sequence number 52404; transaction id 26
+2025-03-31  9:01:46 0 [Note] Plugin 'FEEDBACK' is disabled.
+2025-03-31  9:01:46 0 [Note] Plugin 'wsrep-provider' is disabled.
+2025-03-31  9:01:46 0 [Note] InnoDB: Loading buffer pool(s) from /var/lib/mysql/ib_buffer_pool
+2025-03-31  9:01:46 0 [Note] Server socket created on IP: '0.0.0.0'.
+2025-03-31  9:01:46 0 [Note] Server socket created on IP: '::'.
+2025-03-31  9:01:46 0 [Note] InnoDB: Buffer pool(s) load completed at 250331  9:01:46
+2025-03-31  9:01:46 0 [Note] mariadbd: Event Scheduler: Loaded 0 events
+2025-03-31  9:01:46 0 [Note] mariadbd: ready for connections.
+Version: '11.1.6-MariaDB-ubu2204'  socket: '/run/mysqld/mysqld.sock'  port: 3306  mariadb.org binary distribution
+```
 
 # 4. Sécurisation des communications avec HTTPS
 
@@ -82,35 +168,89 @@ Docker nous permet d'avoir accès aux logs de la DB via `docker logs [nom du con
 ### 4.1.1. Génération du certificat auto-signé avec OpenSSL
 
 En suivant les étapes de création, on arrive à ce certificat auto-signé.
-![auto-signed](https://github.com/user-attachments/assets/4eeddf74-50f0-448e-ac6a-4ffacab1fc80)
+```
+bastien@vps-ba173cd9:~/admin2/tp6$ openssl x509 -noout -text -in certificate/nginx-selfsigned.crt
+Certificate:
+    Data:
+        Version: 1 (0x0)
+        Serial Number:
+            7e:b0:6d:0b:e8:24:b5:94:49:8f:9c:42:b6:b2:a9:fd:5e:9a:ae:00
+        Signature Algorithm: sha256WithRSAEncryption
+        Issuer: C = BE, ST = Namur, L = Gembloux, O = Ephec, OU = IT, CN = ns.l1-2.ephec-ti.be., emailAddress = b.patureau@students.ephec.be
+        Validity
+            Not Before: Mar 23 23:00:23 2025 GMT
+            Not After : Mar 23 23:00:23 2026 GMT
+        Subject: C = BE, ST = Namur, L = Gembloux, O = Ephec, OU = IT, CN = ns.l1-2.ephec-ti.be., emailAddress = b.patureau@students.ephec.be
+        Subject Public Key Info:
+            Public Key Algorithm: rsaEncryption
+                Public-Key: (4096 bit)
+                Modulus:
+                    00:b6:6a:95:3c:dd:41:84:19:92:d0:17:25:6c:0e:
+                    f5:ae:32:65:c6:81:9e:bd:4d:b2:83:23:91:40:f6:
+```
 
 {: .question }
->Que pense votre navigateur du certificat utilisé ?  Pourquoi ? Expliquez la problématique qui est ici mise en évidence.  
+>Que pense votre navigateur du certificat utilisé ?  Pourquoi ? Expliquez la problématique qui est ici mise en évidence. 
+ 
 Le navigateur considérait le certificat comme invalide. Il n'y a aucune sécurité dans le fait d'avoir un certificat signé par soi-même. Cela ne prouve en rien la légitimité du site puisque n'importe qui peut le faire.
 
 ### 4.1.2. Configuration de Nginx en HTTPS pour le virtualhost ```www```
 
 Afin de configurer le https en nginx, il a fallu mettre en place une redirection du trafic du port 80 au port 443.
-![https-80](https://github.com/user-attachments/assets/3a7c1847-8776-4739-8035-5ed106c250f6)
+```conf
+server {
+    listen 80;
+    server_name www.l1-2.ephec-ti.be;
+    return 301 https://www.l1-2.ephec-ti.be$request_uri;
+}
+```
 
 Réaliser le virtualhosting pour le port 443. 
-![https-443](https://github.com/user-attachments/assets/ac096279-9797-4321-8e5a-1a5004b40cbb)
+```
+server {
+    listen          443 ssl;
+    server_name     www.l1-2.ephec-ti.be;
+    index       index.html;
+    root        /var/www/html/www/;
+    location ~ \.php$ {
+        fastcgi_pass php:9000;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+    }
+}
+```
 
 Et indiquer l'emplacement des certificats
-![key-https](https://github.com/user-attachments/assets/66005456-fce8-45f9-9911-749389bb6545)
+```
+http {
+    # Format de log personnalisé incluant le virtual host
+    log_format log_per_virtualhost '[$host] $remote_addr [$time_local] $status '
+                                   '"$request" $body_bytes_sent';
+    ssl_certificate /etc/letsencrypt/live/l1-2.ephec-ti.be/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/l1-2.ephec-ti.be/privkey.pem;
+```
+Notre site est ainsi sécurisé via HTTPS.
+![https](https://github.com/user-attachments/assets/466a49e7-06d4-4d9b-9bab-82a07d316081)
 
 
-- Documentez la configuration en HTTPS de nginx.  Montrez via des screenshots bien choisi qu'elle est fonctionnelle.  
 
 
 ## 4.2. Obtention d'un certificat Let's Encrypt pour le site ```www```
 On installe automatiquement certbot dans le server nginx via son Dockerfile.
-![nginx-dockerfile](https://github.com/user-attachments/assets/5dc71414-54c4-4cf5-a0fd-facf63e828a2)
+```Dockerfile
+FROM nginx
+RUN apt-get update && apt-get install certbot python3-certbot-nginx -y
+COPY nginx.conf /etc/nginx/nginx.conf
+COPY html /var/www/html
+EXPOSE 80 443
+```
 
 Le server Nginx possède un volume pour les certificat généré.
-![nginx-compose](https://github.com/user-attachments/assets/0c11bc0a-fcc9-4de6-a16d-d050d6a94d2c)
-
-Documentez et prouvez la mise en place du certificat let's Encrypt sur vos virtuals hosts.  
+```
+    volumes:
+      - ./html/:/var/www/html/
+      - ./certificate/letsencrypt:/etc/letsencrypt
+``` 
 
 {: .question}
 >1. Examinez les logs dans le fichier ```/var/log/letsencrypt/letsencrypt.log```
