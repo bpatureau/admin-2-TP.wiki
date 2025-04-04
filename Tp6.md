@@ -254,21 +254,7 @@ Le server Nginx possède un volume pour les certificat généré.
     volumes:
       - ./html/:/var/www/html/
       - ./certificate/letsencrypt:/etc/letsencrypt
-``` 
-
-{: .question}
->1. Examinez les logs dans le fichier ```/var/log/letsencrypt/letsencrypt.log```
-	- Trouvez les trois challenges ACME proposés par let's encrypt, et le token utilisé 
-	- Trouvez la configuration nginx temporaire utilisée par certbot pour répondre au challenge
-	- Quelle est l'URL où se trouve le token sur votre serveur nginx? 
-	- Voyez-vous le certificat reçu? De combien de parties se compose-t-il? 
-	- Où sont stockés les fichiers du certificat et de la clé privée générées par ```certbot```?
->2. Vérifiez votre configuration ```nginx```: qu'est ce qui a changé? 
->3. Vérifiez si votre site web possède à présent un certificat signé par Let's Encrypt et s'il est accepté par votre navigateur
->4. Examinez le certificat reçu avec l'outil OpenSSL, et identifiez les champs indiquant la signature du CA. 
->5. Vérifiez également le statut HTTPS du second Virtual Host : ```blog.lx-y.ephec-ti.be```.  Que se passe-t-il?  Comment pouvez-vous corriger ça ? 
-
-
+```  
 
 ## 4.3.  Obtention manuelle d'un certificat pour le domaine
 
