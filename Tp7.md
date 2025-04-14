@@ -120,7 +120,10 @@ mail._domainkey IN      TXT     ( "v=DKIM1; h=sha256; k=rsa; "
 ```
 _dmarc.l1-2.ephec-ti.be. IN TXT "v=DMARC1; p=quarantine; adkim=s; aspf=s; rua=mailto:postmaster@l1-2.ephec-ti.be; ruf=mailto:postmaster@l1-2.ephec-ti.be; sp=quarantine; ri=86400; pct=100; fo=1; rf=afrf"
 ```
-- Documentez brièvement la mise en place du DMARC et commentez le résultat MXToolbox obtenu.  
+Nous avons fait le record DMARC avec l'aide d'un site puis nous l'avons ajouté au fichier zone du DNS. Voici les résultats
+![image](https://github.com/user-attachments/assets/8263be69-8fd8-4d1e-bb2e-4c08d19a3965)
+
+
 - Montrez le score SpamAssassin et commentez-le.  Comment l'optimiser?  
 
 ## 2.3. Filtrage du spam
