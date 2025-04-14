@@ -96,19 +96,26 @@ Documentez les éventuels bonus mis en place.
 
 Documentez et commentez le résultat MXToolbox de cette étape.  
 ### 2.2.2. SPF
-
+```
+@       IN TXT "v=spf1 mx ip4:54.36.180.122 -all"
+```
 - Documentez et commentez le résultat MXToolbox de cette étape.  
 - Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.  
 
 ### 2.2.3. DKIM
-
+```
+mail._domainkey IN      TXT     ( "v=DKIM1; h=sha256; k=rsa; "
+          "p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAtRWJ0Z18yS7wKxbXyyWpBCbe8mE3jnBNjPAh1kduM9bZFhczPXEqBcelIKpuAV/ZQygXfIlFJeI977pLnk8pXNeIw7irqbyZdooYkOXYkjGiaU8OvI9ZPeoGg8BhXfeeQd5IcqEaTSerMHb/quHF3Ak1HmEnU2JRr+PFOuuD6/mukwUU4qCOyidQYvGQ+0ZaH43a/SoAmuRrWL"
+          "0QfhDZKeJPVWiWPjp/Jq1Ka9gXH5YTkNokV7Vts85QjsnNN1vcNXZSG6wPVZBG/jbvM7dzeaLFCdU6zawHVNNDu/nkyoXk5KYC8qf/DkCtSj/PZiRIwnDiiRBSqdon2J8UkUXXdwIDAQAB" )
+```
 - Documentez brièvement les étapes de mise en place du DKIM. 
 - Validez cette configuration en montrant un en-tête de mail
 - Montrez et commentez le résultat de l'analyse DKIM Validator. 
 
 ### 2.2.4. DMARC
-
-
+```
+_dmarc.l1-2.ephec-ti.be. IN TXT "v=DMARC1; p=quarantine; adkim=s; aspf=s; rua=mailto:postmaster@l1-2.ephec-ti.be; ruf=mailto:postmaster@l1-2.ephec-ti.be; sp=quarantine; ri=86400; pct=100; fo=1; rf=afrf"
+```
 - Documentez brièvement la mise en place du DMARC et commentez le résultat MXToolbox obtenu.  
 - Montrez le score SpamAssassin et commentez-le.  Comment l'optimiser?  
 
