@@ -19,11 +19,9 @@ services:
   mailserver:
     image: ghcr.io/docker-mailserver/docker-mailserver:latest
     container_name: mailserver
-    # Provide the FQDN of your mail server here (Your DNS MX record should point to this value)
     hostname: mail.l1-2.ephec-ti.be
     env_file: mailserver.env
-    # More information about the mail-server ports:
-    # https://docker-mailserver.github.io/docker-mailserver/latest/config/security/understanding-the-ports/
+
     ports:
       - "25:25"    # SMTP  (explicit TLS => STARTTLS, Authentication is DISABLED => use port 465/587 instead)
       - "143:143"  # IMAP4 (explicit TLS => STARTTLS)
@@ -39,9 +37,6 @@ services:
       - /etc/letsencrypt:/etc/letsencrypt:ro
     restart: always
     stop_grace_period: 1m
-    # Uncomment if using `ENABLE_FAIL2BAN=1`:
-    # cap_add:
-    #   - NET_ADMIN
     environment:
       - SSL_TYPE=letsencrypt
       - LETSENCRYPT_DOMAIN=mail.l1-2.ephec-ti.be
@@ -87,8 +82,6 @@ Réception via 993 : TLS implicite directement négocié dès l’établissement
 	- Pour l'envoi, quel est le numéro de port utilisé?  S'agit-il de TLS implicite ou explicite (voir STARTTLS) ?
 	- Même question pour la réception.  
 
-### Bonus
-Documentez les éventuels bonus mis en place.  
 
 ## 2.2.  Authentification du domaine 
 
@@ -102,7 +95,10 @@ Documentez et commentez le résultat MXToolbox de cette étape.
 @       IN TXT "v=spf1 mx ip4:54.36.180.122 -all"
 ```
 - Documentez et commentez le résultat MXToolbox de cette étape.  
+![image](https://github.com/user-attachments/assets/43383705-5e1d-4c4f-b14d-1fad7115fe6f)
+
 - Indiquez les résultats de l'envoi d'un mail vers une adresse extérieure.  
+![image](https://github.com/user-attachments/assets/3efee52d-a60c-4d8e-86e2-33e0a215cd9a)
 
 ### 2.2.3. DKIM
 ```
@@ -125,7 +121,8 @@ Nous avons fait le record DMARC avec l'aide d'un site puis nous l'avons ajouté 
 
 
 - Montrez le score SpamAssassin et commentez-le.  Comment l'optimiser?  
-
+![image](https://github.com/user-attachments/assets/87d60a5d-39f3-4204-9792-20a8d5f04993)
+On peut l'optimiser en ajoutant un p=quarantine ou reject.
 ## 2.3. Filtrage du spam
 
 - Documentez brièvement l'activation et la configuration de SpamAssassin.  
