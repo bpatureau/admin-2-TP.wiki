@@ -94,7 +94,9 @@ Documentez les éventuels bonus mis en place.
 
 ### 2.2.1. L'alignement des records MX-PTR-A 
 
-Documentez et commentez le résultat MXToolbox de cette étape.  
+Documentez et commentez le résultat MXToolbox de cette étape.
+![image](https://github.com/user-attachments/assets/05c45739-3f24-4bbc-a3f9-8d74ac6a609a)
+  
 ### 2.2.2. SPF
 ```
 @       IN TXT "v=spf1 mx ip4:54.36.180.122 -all"
