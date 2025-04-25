@@ -21,3 +21,4 @@ usage: named [-4|-6] [-c conffile] [-d debuglevel] [-D comment] [-E engine]
 usage: named [-v|-V|-C]
 named: extra command line arguments
 ```
+- On peut voir que les logs contiennent l'aide par défaut quand une commande est mal écrite.
