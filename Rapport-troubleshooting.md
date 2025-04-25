@@ -1,5 +1,6 @@
-
-## 2) Analyse
+## 1. Rapport de bug
+[Lien vers le bug report complet](https://github.com/bpatureau/admin-2-TP/issues/1)
+## 2. Analyse
 ### Wireshark 
 - Voici une capture wireshark effectuée sur l'interface `docker0` lors de la tentative de lancement du container
 <br>![image](https://github.com/user-attachments/assets/663d904f-5d4f-4874-ac7f-c746be706d5d)
