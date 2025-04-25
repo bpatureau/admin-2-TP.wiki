@@ -24,7 +24,36 @@ named: extra command line arguments
 ```
 - Lors de l'exécution du conteneur, la commande `named` retourne une erreur de syntaxe.
 # 3. Explication du problème
-- 
+- Enfaite l'iamge qu'on utilise inclus un ENTRYPOINT qui définis déjà une commande named, sauf que nous on redéfinis une commande named avec des paramètres sauf que étant donnée que le container inclus déjà une commande named, il rajoute notre commande et donc génére une erreur : extra command line argument 
+
+
+3. Explication du problème
+L'image Docker utilisée définit déjà un ENTRYPOINT qui exécute la commande named. Lorsque nous lançons le conteneur en spécifiant une commande named avec des paramètres supplémentaires, Docker combine cette commande avec l'ENTRYPOINT. Cela a pour effet d'ajouter des arguments en double ou en trop à named, ce qui génère l'erreur suivante :
+
+arduino
+Copier
+Modifier
+named: extra command line arguments
+En résumé, Docker exécute quelque chose comme :
+
+bash
+Copier
+Modifier
+ENTRYPOINT ["named"]
+combiné avec notre commande :
+
+bash
+Copier
+Modifier
+CMD ["named", "-c", "/etc/bind/named.conf"]
+ce qui donne :
+
+bash
+Copier
+Modifier
+named named -c /etc/bind/named.conf
+et c’est cette double présence de named qui entraîne l'erreur.
+
 
 
 # 1. Bug report
