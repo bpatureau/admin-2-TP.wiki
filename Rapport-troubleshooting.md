@@ -7,8 +7,24 @@ Lors de la configuration de notre DNS nous avons eu un bug qui nous empêchais d
 La commande `dig l1-2.ephec-ti.be` doit nous renvoyer le NS et `dig www.l1-2.ephec-ti.be` doit nous renvoyer l'ip du VPS de Bastien.
  
 ### Résultat obtenu :
-Site inaccessible avec une erreur `DNS_PROBE_FINISHED_NXDOMAIN`
-[image]
+`dig l1-2.ephec-ti.be`
+```
+; <<>> DiG 9.18.33-1~deb12u2-Debian <<>> l1-2.ephec-ti.be
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 63978
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags:; udp: 1232
+;; QUESTION SECTION:
+;l1-2.ephec-ti.be.              IN      A
+
+;; Query time: 35 msec
+;; SERVER: 213.186.33.99#53(213.186.33.99) (UDP)
+;; WHEN: Sat May 10 15:27:13 UTC 2025
+;; MSG SIZE  rcvd: 45
+```
 
 ## Système concerné :
 
