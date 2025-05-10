@@ -103,7 +103,11 @@ DNS/
 └── Dockerfile
 ```
 
-2. Démmare le serveur DNS avec cette commande :
+2. Démmarer le serveur DNS :
+- Se déplacer dans le dossier DNS où se trouvent le Dockerfile et les deux fichiers de configs 
+- Construire l'image : `docker build -t dns .`
+- Lancer le conteneur avec : `docker run -d --name dns -p 53:53/udp -p 53:53/tcp dns`
+
 3. Exécuter :
    ```bash
    dig l1-2.ephec-ti.be
