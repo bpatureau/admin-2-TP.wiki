@@ -105,8 +105,15 @@ DNS/
 
 2. Démmarer le serveur DNS :
 - Se déplacer dans le dossier DNS où se trouvent le Dockerfile et les deux fichiers de configs 
-- Construire l'image : `docker build -t dns .`
-- Lancer le conteneur avec : `docker run -d --name dns -p 53:53/udp -p 53:53/tcp dns`
+- Construire l'image : 
+```
+docker build -t dns .
+```
+
+- Lancer le conteneur avec : 
+```
+docker run -d --name dns -p 53:53/udp -p 53:53/tcp dns
+```
 
 3. Exécuter :
    ```bash
