@@ -1,18 +1,14 @@
 # 1. Bug report
 
-## Titre :
-Erreur de résolution DNS du domaine l1-2.ephec-ti.be suite à une faute dans l'enregistrement MX
-
 ## Description du bug :
-La résolution DNS du domaine l1-2.ephec-ti.be ne fonctionne pas correctement pour les mails. L'enregistrement MX contient une erreur de syntaxe qui empêche son bon fonctionnement.
+Nous avons eu un problèmes pour accèder à notre site après avoir configuré le dns et le www.
 
 ### Résultat attendu :
-La commande `dig MX l1-2.ephec-ti.be` retourne l'adresse du serveur de mail (mail.l1-2.ephec-ti.be).
-
+Lors de la connexion au site `www.l1-2.ephec-ti.be` nous devons reçevoir une simple page avec écrit "Bienvenue".
+ 
 ### Résultat obtenu :
-L'enregistrement MX n'est pas reconnu correctement à cause d'un point final mal placé dans `mail.l1-2.ephec-ti.be.FIchier` (erreur de frappe).
-
-![Erreur dig](https://example.com/screenshot-dig-mx-error.png)
+Site inaccessible avec une erreur `DNS_PROBE_FINISHED_NXDOMAIN`
+[image]
 
 ## Système concerné :
 
