@@ -41,8 +41,60 @@ La commande `dig l1-2.ephec-ti.be` doit nous renvoyer le NS et `dig www.l1-2.eph
 
 - **Configuration :**
 - `Dockerfile` :
+```
+FROM internetsystemsconsortium/bind9:9.18
+
+ADD named.conf /etc/bind/named.conf
+ADD l1-2.zone /etc/bind/l1-2.zone
+
+RUN chown -R bind:bind /etc/bind/
+
+ENTRYPOINT []
+CMD ["/usr/sbin/named", "-g", "-c", "/etc/bind/named.conf", "-u", "bind"]
+```
+
 - Fichier zone `/etc/bind/l1-2.zone` :
+```
+$TTL 86400
+@   IN  SOA ns.l1-2.ephec-ti.be. admin.l1-2.ephec-ti.be. (
+        2025041420  ; Serial (YYYYMMDDXX)
+        21600       ; Refresh
+        3600        ; Retry (1h)
+        1209600     ; Exp
+        86400       ; Valeur par défaut du TTL négatif
+)
+
+; Les NS
+@   IN  NS  ns.l1-2.ephec-ti.be.
+
+; Les A
+ns      IN  A    54.36.180.26
+www     IN  A    54.36.181.70
+mail    IN  A    54.36.180.122
+```
+
 - Fichier de configuration bind `/etc/bind/named.conf` :
+```
+options {
+        directory "/var/cache/bind";
+        // version statement for security to avoid hacking known weaknesses
+        // if the real version number is revealed
+        version "not currently available";
+        allow-query { any; };
+        allow-query-cache { none; };
+        recursion no;
+};
+
+zone "l1-2.ephec.ti.be." {
+        type master;
+        file "/etc/bind/l1-2.zone";
+        allow-transfer {
+                none;
+        };
+        inline-signing yes;
+        dnssec-policy default;
+};
+```
 
 ## Reproduction du bug :
 1. Modifier le fichier de zone avec l'enregistrement MX erroné :
