@@ -37,11 +37,12 @@ La commande `dig l1-2.ephec-ti.be` doit nous renvoyer le NS et `dig www.l1-2.eph
 
 
 - **Logiciels :**
-    - BIND9 - version 9.18
+    - Image du serveur dns : internetsystemsconsortium/bind9:9.18
 
 - **Configuration :**
-    - Fichier zone : `/etc/bind/l1-2.zone`
-    - Fichier de configuration BIND : `/etc/bind/named.conf`
+- `Dockerfile` :
+- Fichier zone `/etc/bind/l1-2.zone` :
+- Fichier de configuration bind `/etc/bind/named.conf` :
 
 ## Reproduction du bug :
 1. Modifier le fichier de zone avec l'enregistrement MX erroné :
