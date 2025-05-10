@@ -99,16 +99,16 @@ zone "l1-2.ephec.ti.be." {
 ```
 DNS/
 ├── named.conf
-├── l1-2.ephec.ti.be.
+├── l1-2.ephec-ti.be.
 └── Dockerfile
 ```
 
-2. Redémarrer le serveur DNS
+2. Démmare le serveur DNS avec cette commande :
 3. Exécuter :
    ```bash
-   dig MX l1-2.ephec-ti.be
+   dig l1-2.ephec-ti.be
    ```
-4. Observer l'erreur de résolution ou l'absence de réponse
+4. Observer l'erreur de résolution / l'absence de réponse
 
 ## Analyse préliminaire :
 - **Commande :** `dig MX l1-2.ephec-ti.be`
