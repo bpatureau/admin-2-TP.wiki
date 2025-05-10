@@ -1,10 +1,10 @@
 # 1. Bug report
 
 ## Description du bug :
-Nous avons eu un problèmes pour accèder à notre site après avoir configuré le dns et le www.
+Lors de la configuration de notre DNS nous avons eu un bug qui nous empêchais de résoudre le nom `l1-2.ephec-ti.be`.
 
 ### Résultat attendu :
-Lors de la connexion au site `www.l1-2.ephec-ti.be` nous devons reçevoir une simple page avec écrit "Bienvenue".
+La commande `dig l1-2.ephec-ti.be` doit nous renvoyer le NS et `dig www.l1-2.ephec-ti.be` doit nous renvoyer l'ip du VPS de Bastien.
  
 ### Résultat obtenu :
 Site inaccessible avec une erreur `DNS_PROBE_FINISHED_NXDOMAIN`
