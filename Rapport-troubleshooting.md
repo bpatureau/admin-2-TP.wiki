@@ -96,10 +96,12 @@ zone "l1-2.ephec.ti.be." {
 
 ## Reproduction du bug :
 1. Créer cette strucutre de fichier remplir le contenu de ceux-ci avec les fichier correspondant ci-dessus:
+```
 DNS/
 ├── named.conf
 ├── l1-2.ephec.ti.be.
 └── Dockerfile
+```
 
 2. Redémarrer le serveur DNS
 3. Exécuter :
