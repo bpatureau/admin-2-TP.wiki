@@ -122,9 +122,9 @@ docker run -d --name dns -p 53:53/udp -p 53:53/tcp dns
 4. Observer l'erreur de résolution / l'absence de réponse
 
 ## Analyse préliminaire :
-- **Commande :** `dig MX l1-2.ephec-ti.be`
+- **Commande :** `dig l1-2.ephec-ti.be`
 - **Résultat :** aucun enregistrement retourné
-- **Conclusion :** une faute de frappe empêche la reconnaissance du champ MX
+- **Conclusion :** une erreur de config dns
 
 # 2. Analyse du problème
 
