@@ -34,8 +34,6 @@ La commande `dig l1-2.ephec-ti.be` doit nous renvoyer le NS et `dig www.l1-2.eph
 - **Schéma :**
 ![schema-reseau](https://github.com/user-attachments/assets/02aa7858-73f8-4c18-8c69-ff6dc9f9409b)
 
-
-
 - **Logiciels :**
     - Image du serveur dns : internetsystemsconsortium/bind9:9.18
 
@@ -97,10 +95,12 @@ zone "l1-2.ephec.ti.be." {
 ```
 
 ## Reproduction du bug :
-1. Modifier le fichier de zone avec l'enregistrement MX erroné :
-   ```
-   @       IN  MX 10   mail.l1-2.ephec-ti.be.FIchier
-   ```
+1. Créer cette strucutre de fichier remplir le contenu de ceux-ci avec les fichier correspondant ci-dessus:
+DNS/
+├── named.conf
+├── l1-2.ephec.ti.be.
+└── Dockerfile
+
 2. Redémarrer le serveur DNS
 3. Exécuter :
    ```bash
