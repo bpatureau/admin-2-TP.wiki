@@ -32,7 +32,9 @@ La commande `dig l1-2.ephec-ti.be` doit nous renvoyer le NS et `dig www.l1-2.eph
     - Serveur DNS dans un container docker sur un VPS 
 
 - **Schéma :**
-    ![image](https://github.com/user-attachments/assets/83bf4bf1-7444-4b34-a2c5-3ecb00426093)
+![schema-reseau](https://github.com/user-attachments/assets/02aa7858-73f8-4c18-8c69-ff6dc9f9409b)
+
+
 
 - **Logiciels :**
     - BIND9 - version 9.18
