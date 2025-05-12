@@ -34,7 +34,7 @@ La commande `ping l1-2.ephec-ti.be` doit fonctionner et la commande `dig l1-2.ep
 - **Schéma :**
 ![schema-reseau](https://github.com/user-attachments/assets/02aa7858-73f8-4c18-8c69-ff6dc9f9409b)
 
-- **Logiciels :**
+- **Logiciel :**
     - Image du serveur dns : internetsystemsconsortium/bind9:9.18
 
 - **Configuration :**
