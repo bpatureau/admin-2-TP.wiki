@@ -95,11 +95,11 @@ zone "l1-2.ephec.ti.be." {
 ```
 
 ## Reproduction du bug :
-1. Créer cette strucutre de fichier remplir le contenu de ceux-ci avec les fichier correspondant ci-dessus:
+1. Créer cette strucutre de fichier et remplir le contenu de ces fichiers avec les fichiers correspondant ci-dessus:
 ```
 DNS/
 ├── named.conf
-├── l1-2.ephec-ti.be.
+├── l1-2.zone
 └── Dockerfile
 ```
 
@@ -129,9 +129,12 @@ docker run -d --name dns -p 53:53/udp -p 53:53/tcp dns
 # 2. Analyse du problème
 
 ## Symptôme 1
-- **Commande :** `dig MX l1-2.ephec-ti.be`
-- **Résultat :** pas de réponse utile
-- **Conclusion :** enregistrement MX incorrect ou absent
+- Commande : depuis un poste client sur Internet, effectuer un ```ping l1-2.ephec-ti.be```. 
+- Résultat obtenu : impossible de ping
+![image](https://github.com/user-attachments/assets/1d8fd920-dcc2-483a-a701-a4059a2b270d)
+
+- Conclusions : 
+	- Le ping n'a pas pu partir vers une adresse IP => La résolution DNS n'a pas renvoyé d'adresse
 
 ## Symptôme 2
 - **Commande :** inspection du fichier `/etc/bind/l1-2.zone`
