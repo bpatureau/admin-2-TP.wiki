@@ -162,6 +162,14 @@ docker run -d --name dns -p 53:53/udp -p 53:53/tcp dns
 	- Le dig ne nous a pas renvoyé d'enregistrement A => le serveur dns **de notre zone** ne renvois pas de record A pour cette addresse. Nous somme maintenant sur que le problème vient de notre zone, au niveau de notre serveur dns.
 
 ## Symptôme 5
+- Commande : analyse des logs du container `docker logs dns`.
+- Résultat obtenu : 
+<br> ![image](https://github.com/user-attachments/assets/a90bdd56-d7be-4dd6-93fd-cfdbeac12a1b)
+
+- Conclusions : 
+    - Nous pouvons voir que la zone n'a pas été chargée à cause d'erreurs, ce qui prouve qu'il y a une erreur de config.
+
+## Symptôme 6
 - Commande : analyse du fichier de config de la zone : `cat l1-2.zone`. 
 - Résultat obtenu : 
 <br> ![image](https://github.com/user-attachments/assets/9e411444-091c-4ecb-9a0e-f92a1df75974)
@@ -169,7 +177,7 @@ docker run -d --name dns -p 53:53/udp -p 53:53/tcp dns
 - Conclusions : 
 	- A priori aucun soucis car les enregistrements A sont bien présents
 
-## Symptôme 6
+## Symptôme 7
 - Commande : analyse du fichier de config du serveur : `cat named.conf`. 
 - Résultat obtenu : 
 <br> ![image](https://github.com/user-attachments/assets/c605b410-8b9e-4fa3-80dd-e1187574242f)
