@@ -69,6 +69,7 @@ $TTL 86400
 ns      IN  A    54.36.180.26
 www     IN  A    54.36.181.70
 mail    IN  A    54.36.180.122
+@       IN  A    54.36.180.26
 ```
 
 - Fichier de configuration bind `/etc/bind/named.conf` :
@@ -195,28 +196,53 @@ zone "l1-2.ephec-ti.be." {
 
 2. Sauvegarder et fermer le fichier
 3. Redémarrer le docker :
-   ```bash
-   docker stop dns
-   docker start dns
-   ```
+```
+docker stop dns
+```
+```
+docker start dns
+```
 
 # 5. Validation
 
 ## Procédure
-1. Exécuter `dig MX l1-2.ephec-ti.be`
-   - **Résultat attendu :** l'enregistrement MX doit pointer vers `mail.l1-2.ephec-ti.be.`
+1. Exécuter 
+```
+ping l1-2.ephec-ti.be
+```
+- **Résultat attendu :** Le ping passe 
 
-2. Tester un envoi de mail vers `user@l1-2.ephec-ti.be` depuis un autre hôte (si applicable)
-   - **Résultat attendu :** pas d'erreur de résolution DNS
+2. Exécuter 
+```
+dig l1-2.ephec-ti.be
+```
+- **Résultat attendu :** Réception d'une IP correspondante à un record A 
 
 ## Vérification
-- **Commande :** `dig MX l1-2.ephec-ti.be`
-- **Screenshot ou résultat :**
-   ```
-   ;; ANSWER SECTION:
-   l1-2.ephec-ti.be.  86400  IN  MX  10 mail.l1-2.ephec-ti.be.
-   ```
-- **Conclusion :** le problème est résolu
+1.
+- **Commande :** `ping l1-2.ephec-ti.be`
+- **Résultat :** Le ping passe bien. <br>
+![image](https://github.com/user-attachments/assets/27b6e82d-8ab3-49a6-8d14-fe4a5907c608)
+
+2.
+- **Commande :** `dig l1-2.ephec-ti.be`
+- **Résultat :** Le dig nous donne l'enregistrement A correspondant. <br>
+![image](https://github.com/user-attachments/assets/47051eb9-8911-43b1-bacf-990d28a7e066)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 # TEMPLATE
