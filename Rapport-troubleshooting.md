@@ -4,7 +4,7 @@
 Lors de la configuration de notre DNS nous avons eu un bug qui nous empêchais de résoudre le nom `l1-2.ephec-ti.be`.
 
 ### Résultat attendu :
-La commande `dig l1-2.ephec-ti.be` doit nous renvoyer le NS et `dig www.l1-2.ephec-ti.be` doit nous renvoyer l'ip du VPS de Bastien.
+La commande `ping l1-2.ephec-ti.be` doit fonctionner et la commande `dig l1-2.ephec-ti.be` doit renvoyer le record A du serveur dns.
  
 ### Résultat obtenu :
 `dig l1-2.ephec-ti.be`
