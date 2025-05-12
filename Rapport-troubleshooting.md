@@ -143,7 +143,7 @@ docker run -d --name dns -p 53:53/udp -p 53:53/tcp dns
 ![image](https://github.com/user-attachments/assets/72216e8d-4446-4047-8cd2-7f353fe2ca5d)
 ![image](https://github.com/user-attachments/assets/92d89323-9605-41c4-a057-d71af6f29304)
 
-- **Conclusion :** `Server failure AAAA l1-2.ephec-ti.be` la résolution qui est censée être apportée par le serveur dns ne fonctionne pas. On a un problème au niveau du serveur dns.
+- **Conclusion :** `Server failure A l1-2.ephec-ti.be` la résolution qui est censée être apportée par le serveur dns ne fonctionne pas. On a un problème au niveau du serveur dns.
 
 ## Symptôme 3
 - Commande : depuis un poste client sur Internet, effectuer un ```dig l1-2.ephec-ti.be```. 
