@@ -139,9 +139,8 @@ docker run -d --name dns -p 53:53/udp -p 53:53/tcp dns
 ## Symptôme 2
 - **Commande :** inspection du fichier `/etc/bind/l1-2.zone`
 - **Résultat :**
-   ```
-   @       IN  MX 10   mail.l1-2.ephec-ti.be.FIchier
-   ```
+![image](https://github.com/user-attachments/assets/72216e8d-4446-4047-8cd2-7f353fe2ca5d)
+
 - **Conclusion :** faute de frappe dans l'adresse du serveur MX ("FIchier" collé à la fin de l'adresse)
 
 # 3. Explication du problème
