@@ -1,5 +1,5 @@
 # 1. Bug report
-
+[Liens vers l'issue github](https://github.com/bpatureau/admin-2-TP/issues/2)
 ## Description du bug :
 Lors de la configuration de notre DNS nous avons eu un bug qui nous empêchais de résoudre le nom `l1-2.ephec-ti.be`.
 
