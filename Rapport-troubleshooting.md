@@ -140,7 +140,8 @@ docker run -d --name dns -p 53:53/udp -p 53:53/tcp dns
 - **Commande :** inspection du fichier `/etc/bind/l1-2.zone`
 - **Résultat :**
 ![image](https://github.com/user-attachments/assets/72216e8d-4446-4047-8cd2-7f353fe2ca5d)
-![image](https://github.com/user-attachments/assets/8d2eedba-bd33-4d9a-a5bb-521336d8c069)
+![image](https://github.com/user-attachments/assets/01e2bebf-9386-4685-b171-b77997f3c273)
+
 
 
 - **Conclusion :** faute de frappe dans l'adresse du serveur MX ("FIchier" collé à la fin de l'adresse)
