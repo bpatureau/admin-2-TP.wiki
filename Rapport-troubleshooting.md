@@ -137,28 +137,67 @@ docker run -d --name dns -p 53:53/udp -p 53:53/tcp dns
 	- Le ping n'a pas pu partir vers une adresse IP => La résolution DNS n'a pas renvoyé d'adresse
 
 ## Symptôme 2
-- **Commande :** inspection du fichier `/etc/bind/l1-2.zone`
+- **Commande :** trace wireshark d'un ```ping l1-2.ephec-ti.be``` depuis un poste client sur Internet. 
 - **Résultat :**
 ![image](https://github.com/user-attachments/assets/72216e8d-4446-4047-8cd2-7f353fe2ca5d)
-![image](https://github.com/user-attachments/assets/01e2bebf-9386-4685-b171-b77997f3c273)
+![image](https://github.com/user-attachments/assets/92d89323-9605-41c4-a057-d71af6f29304)
+
+- **Conclusion :** `Server failure AAAA l1-2.ephec-ti.be` la résolution qui est censée être apportée par le serveur dns ne fonctionne pas. On a un problème au niveau du serveur dns.
+
+## Symptôme 3
+- Commande : depuis un poste client sur Internet, effectuer un ```dig l1-2.ephec-ti.be```. 
+- Résultat obtenu : 
+<br> ![image](https://github.com/user-attachments/assets/2586e03c-0357-48c0-81ca-d9c20412bbe8)
+
+- Conclusions : 
+	- Le dig ne nous a pas renvoyé d'enregistrement A => le serveur dns ne renvois pas de record A pour cette addresse
+
+## Symptôme 4
+- Commande : depuis un poste client sur Internet, effectuer un ```dig @<ip-serveur-dns> l1-2.ephec-ti.be```. 
+- Résultat obtenu : 
+<br> ![image](https://github.com/user-attachments/assets/0d72e13c-a844-40e2-8382-cd9ed58e6973)
+
+- Conclusions : 
+	- Le dig ne nous a pas renvoyé d'enregistrement A => le serveur dns **de notre zone** ne renvois pas de record A pour cette addresse. Nous somme maintenant sur que le problème vient de notre zone, au niveau de notre serveur dns.
+
+## Symptôme 5
+- Commande : analyse du fichier de config de la zone : `cat l1-2.zone`. 
+- Résultat obtenu : 
+<br> ![image](https://github.com/user-attachments/assets/9e411444-091c-4ecb-9a0e-f92a1df75974)
+
+- Conclusions : 
+	- A priori aucun soucis car les enregistrements A sont bien présents
+
+## Symptôme 6
+- Commande : analyse du fichier de config du serveur : `cat named.conf`. 
+- Résultat obtenu : 
+<br> ![image](https://github.com/user-attachments/assets/c605b410-8b9e-4fa3-80dd-e1187574242f)
+
+- Conclusions : 
+	- Nous regardons si le fichier pointe bien vers la bonne zone, c'est ici qu'on trouve le bug, plus d'explications au point 3.
 
 
 
-- **Conclusion :** faute de frappe dans l'adresse du serveur MX ("FIchier" collé à la fin de l'adresse)
 
 # 3. Explication du problème
-- **Bug :** l'adresse d'hôte pour l'enregistrement MX contient une erreur typographique.
-- **Conséquence :** l'adresse n'est pas résolvable, et l'enregistrement MX est donc ignoré par le serveur DNS.
+- **Bug :** cette ligne : `zone "l1-2.ephec.ti.be." {`. Est erronée, le nom de la zone est mal écrit, on a un "." au lieu d'un "-" entre `ephec` et `ti`
+- **Conséquence :** Le fichier de config du dns dirige vers une autre zone qui n'existe pas (`l1-2.ephec.ti.be.`) et donc notre zone `l1-2.ephec-ti.be` n'est pas valide. Notre ficher zone est configuré pour donner des records A aux requêtes concernant la zone `l1-2.ephec.ti-be.` et non `l1-2.ephec.ti.be.` donc quand on demande la zone `l1-2.ephec-ti.be.` par exemple avec un `ping l1-2.ephec-ti.be.` aucun enregistrement A n'est renvoyé.
 
 # 4. Correction du bug
-1. Modifier le fichier `/etc/bind/l1-2.zone` en corrigeant l'enregistrement MX :
-   ```
-   @       IN  MX 10   mail.l1-2.ephec-ti.be.
-   ```
+1. Modifier le fichier `nano named.conf` et remplacer la ligne 
+```
+zone "l1-2.ephec.ti.be." {
+```
+Par la ligne (remplacer le "." par un "-") :
+```
+zone "l1-2.ephec-ti.be." {
+```
+
 2. Sauvegarder et fermer le fichier
-3. Redémarrer BIND9 :
+3. Redémarrer le docker :
    ```bash
-   systemctl restart bind9
+   docker stop dns
+   docker start dns
    ```
 
 # 5. Validation
