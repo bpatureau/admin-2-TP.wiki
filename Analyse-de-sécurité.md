@@ -35,6 +35,28 @@ Nous avons classé ici les bien à protéger par ordre de priorités
 
 
 # 2. Lister les vulnérabilités et menaces pesant sur ces biens
+## VPS 
+### Confidentialité :
+Nos VPS, si non protégés, sont vulnérables en terme d'accès non autorisés. Les ***menaces*** qui pèsent sur ces bien sont : attaque de brute-force sur le mot de passe et compromission de l'accès root.
+### Intégrité : mauvaise configurations ou téléchargements douteux qui pourrait mener à des ***menaces*** comme des malwares, injections de scripts. 
+
+
+### Physiques 
+- Nos 3 VPS hébergés chez OVH 
+
+### Logiques 
+- Parefeu (ufw)
+- Docker (containers)
+- Fichiers de configs 
+- Bind9
+- Zone DNS 
+- Clés de sécurités (SSH, DNSSEC, DKIM) 
+
+### Immatériels
+- Employés de woodytoys 
+- Réputation de l'entreprise 
+
+
 # 3. Evaluer les risques
 # 4. Choisir et mettre en oeuvre des contre-mesures pour contrer les risques
 # 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
