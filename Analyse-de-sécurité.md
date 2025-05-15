@@ -37,8 +37,8 @@ Nous avons classé ici les bien à protéger par ordre de priorités
 
 ## VPS 
 ### Confidentialité :
-Nos VPS, s'ils ne sont pas correctement sécurisés, sont vulnérables aux accès non autorisés.  
-**Menace** : attaques brute force visant les mots de passe, compromission de l'accès root.
+Nos VPS, s'ils ne sont pas correctement sécurisés, sont vulnérables aux accès non autorisés. Physiquement aussi.  
+**Menace** : attaques brute force visant les mots de passe, accès physique non autorisé, compromission de l'accès root.
 
 ### Intégrité : 
 Des erreurs de configuration ou l'installation de logiciels douteux peuvent entraîner des compromissions.  
@@ -158,7 +158,7 @@ L’indisponibilité des services ou un manque de réactivité nuit à l’image
 | Indisponibilité humaine                | Faible      | Moyen                                                    | Faible               | Documentation, redondance des rôles, gestion RH                                |
 | Perte de réputation                    | Faible      | Moyen à fort (dépend du type de fuite ou incident)       | Moyen                | Contrôle de la communication, sécurité des données, journalisation            |
 | Perte de clients                       | Faible      | Moyen à fort (en cas d’indisponibilité ou fuite)         | Moyen                | Haute disponibilité, transparence, sécurisation des services                   |
-
+| Intrusion physique dans la salle des serveurs | Moyen | Fort          | Moyen                | Systèmes de sécurités physiques |
 
 
 
