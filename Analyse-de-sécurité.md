@@ -9,7 +9,7 @@ to do :
 ## 1.2 Texte explicatif du schéma réseau
 Notre infrastructure contient 3 vps fournis au préalable :
 - `srv-dns` :
-Ce serveur vps fait tourner un seul container qui héberge un serveur bind9. Celui-ci s'occupe du dns, il contient donc un fichier named.conf disponible ici et un fichier l1-2.zone disponible [ici](https://github.com/bpatureau/admin-2-TP/blob/master/tp4-DNS/l1-2.zone). Il permet de déservir la zone l1-2.ephec-ti.be. Le port 53/UDP et 53/TCP du container et redirigé vers le port 51515 du vps pour pouvoir contacter l'extérieur. Le parefeu laisse passer les port 53/UDP, 53/TCP et 51515.
+Ce serveur vps fait tourner un seul container qui héberge un serveur bind9. Celui-ci s'occupe du dns, il contient donc un fichier named.conf disponible [ici](https://github.com/bpatureau/admin-2-TP/blob/master/tp4-DNS/named.conf) et un fichier l1-2.zone disponible [ici](https://github.com/bpatureau/admin-2-TP/blob/master/tp4-DNS/l1-2.zone). Il permet de déservir la zone l1-2.ephec-ti.be. Le port 53/UDP et 53/TCP du container et redirigé vers le port 51515 du vps pour pouvoir contacter l'extérieur. Le parefeu laisse passer les port 53/UDP, 53/TCP et 51515.
 - `srv-web` :
 - `srv-mail` :
  
