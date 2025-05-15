@@ -139,13 +139,25 @@ L’indisponibilité des services ou un manque de réactivité nuit à l’image
 
 # 3. Evaluer les risques
 
-| #  | Menace                                         | Probabilité | Impact                                             | Estimation du risque | Contre-mesure                                        |
-|----|------------------------------------------------|-------------|----------------------------------------------------|----------------------|------------------------------------------------------|
-| 1  | Perte de données (panne disque par ex.)        | Moyenne     | Fort                                               | Élevé                | Backup hors site                                     |
-| 2  | Injections SQL                                 | Moyen       | Faible (pas d’information critique dans la DB)     | Moyen                | Sécurisation des champs d’input                      |
-| 3  | Accès non autorisé depuis le réseau            | Moyenne     | Fort                                               | Élevé                | Sécurisation des accès administrateur et VLANs       |
-| 4  | Intrusion physique dans le local serveur       | Moyenne     | Fort                                               | Élevé                | Accès protégé au local                               |
-| 5  | Déni de service (depuis le réseau interne)     | Faible      | Faible (service non essentiel à l’entreprise)      | Faible               | Système de détection de DoS                          |
+| Menace                                 | Probabilité | Impact                                                  | Estimation du risque | Contre-mesure                                                                 |
+|----------------------------------------|-------------|----------------------------------------------------------|----------------------|--------------------------------------------------------------------------------|
+| Brute force sur les mots de passe      | Moyenne     | Fort                                                     | Élevé                | Authentification par clé SSH, mots de passe forts, limitation des tentatives  |
+| Malwares                               | Faible      | Fort                                                     | Moyen                | Formation des employés, antivirus, vérification des sources des images Docker |
+| Déni de service                        | Faible      | Faible (si services non critiques)                       | Faible               | Règles anti-DDoS, surveillance, pare-feu                                       |
+| Scans de ports                         | Moyenne     | Faible (si configuration correcte)                       | Faible               | Cloisonnement réseau, bannissement après scans répétés                         |
+| Escalade de privilèges                 | Faible      | Fort                                                     | Moyen                | Politique du moindre privilège, audits de droits                              |
+| Container breakout                     | Faible      | Moyen                                                    | Moyen                | Isolation stricte des conteneurs, mise à jour de Docker                       |
+| Saturation des ressources              | Faible      | Moyen                                                    | Faible               | Supervision des ressources, nettoyage régulier                                 |
+| Requêtes DNS malveillantes             | Moyenne     | Faible (fuite d’IP, logs, etc.)                          | Faible               | Filtrage DNS, séparation des données sensibles                                 |
+| Redirection DNS (DNS cache poisoning)  | Faible      | Moyen (impact client, redirection malveillante)          | Faible               | Utilisation de DNSSEC, TTL adaptés, serveurs de confiance                      |
+| Cartographie du réseau                 | Moyenne     | Moyen (si découverte de services exposés)                | Moyen                | Obfuscation, cloisonnement, pare-feu                                          |
+| Usurpation de domaine                  | Faible      | Moyen (impact client : phishing, perte de confiance)     | Faible               | DNSSEC, surveillance de certificats SSL                                        |
+| Phishing                               | Moyenne     | Moyen                                                    | Moyen                | Sensibilisation, antispam, MFA                                                 |
+| Accès non autorisé (vol de clé, ID)    | Faible      | Fort                                                     | Moyen                | Sécurisation du stockage des clés, MFA, surveillance                          |
+| Défaillance d’authentification         | Faible      | Fort (perte d’accès, rejet de mails DKIM, etc.)          | Moyen                | Gestion rigoureuse des clés, alertes sur expiration                           |
+| Indisponibilité humaine                | Faible      | Moyen                                                    | Faible               | Documentation, redondance des rôles, gestion RH                                |
+| Perte de réputation                    | Faible      | Moyen à fort (dépend du type de fuite ou incident)       | Moyen                | Contrôle de la communication, sécurité des données, journalisation            |
+| Perte de clients                       | Faible      | Moyen à fort (en cas d’indisponibilité ou fuite)         | Moyen                | Haute disponibilité, transparence, sécurisation des services                   |
 
 
 
