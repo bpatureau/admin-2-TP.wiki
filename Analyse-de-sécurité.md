@@ -170,7 +170,11 @@ L’indisponibilité des services ou un manque de réactivité nuit à l’image
 ## Contre mesure du brute force sur les mots de passe
 - Sécurisation vps, accès root sécurisé, ... (tout ce qu'on a du faire)
 
-##
+## Escalade de privilèges
+
+## Accès non autorisé (vol de clé)
+
+## Intrusion physique dans la salle des serveurs
 
 
 # 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
