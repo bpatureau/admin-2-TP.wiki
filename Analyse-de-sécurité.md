@@ -13,7 +13,7 @@ Ce serveur vps fait tourner un seul container qui héberge un serveur bind9. Cel
 - `srv-web` :
 - `srv-mail` :
  
-## Liste des biens à protéger :
+## 1.3 Liste des biens à protéger 
 1) serveur dns 
 
 
