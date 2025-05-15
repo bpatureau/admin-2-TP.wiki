@@ -1,5 +1,5 @@
 # 1. Identification des biens à protéger
-# 1.1 Schéma réseau 
+## 1.1 Schéma réseau 
 ![image](https://github.com/user-attachments/assets/9a507052-bede-4fd6-85e4-f4247ec39f7e)
 
 to do :
@@ -13,6 +13,8 @@ Ce serveur vps fait tourner un seul container qui héberge un serveur bind9. Cel
 - `srv-web` :
 - `srv-mail` :
  
+## Liste des biens à protéger :
+1) serveur dns 
 
 
 
