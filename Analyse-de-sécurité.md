@@ -37,24 +37,86 @@ Nous avons classé ici les bien à protéger par ordre de priorités
 # 2. Lister les vulnérabilités et menaces pesant sur ces biens
 ## VPS 
 ### Confidentialité :
-Nos VPS, si non protégés, sont vulnérables en terme d'accès non autorisés. Les ***menaces*** qui pèsent sur ces bien sont : attaque de brute-force sur le mot de passe et compromission de l'accès root.
-### Intégrité : mauvaise configurations ou téléchargements douteux qui pourrait mener à des ***menaces*** comme des malwares, injections de scripts. 
+Nos VPS, si non protégés, sont vulnérables aux accès non autorisés. Ils peuvents être **menacés** d'attaques de brute-force sur le mot de passe et d'une compromission de l'accès root.
+### Intégrité : 
+En cas de mauvaise configurations ou de téléchargements douteux, ça pourrait mener à des **menaces** comme des malwares, injections de scripts. 
+### Disponibilité :
+Nous somme vulnérables aux pannes du coté de OVH et pourrions être innondés de requêtes. Donc **menace** d'attaques DDOS. 
+
+## Pare-feu
+### Confidentialité :
+Nous pourrions avoir des problèmes si la configurations des ports a été mal faite. **Menace** : scans de ports.
+
+### Intégrité : 
+Relève de la protection du vps en lui même, si compromis, possible escalade de privilèges jusqu'à la modification des règles du parefeu. 
+
+## Docker
+### Confidentialité :
+Si un conteneur est mal isolé l'attaquant pourrais en sortir et récuperer des info compromettantes. **Menace **: breakout de conteneur. 
+
+### Intégrité : 
+Si nous utilisons une image compromise, nous pourrions être **menacés** par des malwares.
+
+### Disponibilité : 
+L'utilisation d'images exessivements loudres pourraient saturer l'espace de stockage.
 
 
-### Physiques 
-- Nos 3 VPS hébergés chez OVH 
+## Fichiers de configs 
+### Confidentialité :
+Nous pourrions avoir des mot de passes en clair ou des permissions trop ouverts qui pourraient **menacer** de compromettre des données sensibles
 
-### Logiques 
-- Parefeu (ufw)
-- Docker (containers)
-- Fichiers de configs 
-- Bind9
-- Zone DNS 
-- Clés de sécurités (SSH, DNSSEC, DKIM) 
+### Disponibilité : 
+En cas de mauvaise configurations nous pourrions être **menacés** d'indisponibilité du à des crashs par exemple.
 
-### Immatériels
-- Employés de woodytoys 
-- Réputation de l'entreprise 
+
+## Bind9
+### Intégrité : 
+En cas de mauvaise configurations nous pourrions être soummis à des fuites d'ip sensibles. **Menace** : requête dns malveillantes.
+
+### Confidentialité :
+Si l'attaquant accède au serveur dns il pourrait falsifier les records. **Menaces** : redirection dns, dns cache poisoning. 
+
+### Disponibilité : 
+Vulnérable aux mauvaises configs et à la **menace** d'attaques DDOS.
+
+
+## Zone DNS
+### Confidentialité :
+Des informations techniques visibles pourraient **menacer** d'une reconnaissance d’attaque
+
+### Intégrité : 
+Une modification frauduleuse (ex: changement d’adresse IP vers un serveur pirate) pourrait mener à un menace de Usurpation de domaine, phishing
+
+### Disponibilité : 
+Erreurs dans la zone = coupure de services
+
+
+## Clés de sécurité (SSH, DNSSEC, DKIM)
+### Confidentialité :
+Stockage de clés non chiffré, partage non sécurisé pouvant menacer de vol d'identité ou accès non autorisé
+
+### Disponibilité : 
+Clé expirée ou corrompue pouvant meuner à une perte d’accès aux serveurs ou une défaillance de signatures DKIM
+
+
+## Employés de Woodytoys
+### Confidentialité :
+Les employés sont vulnérables au phishing et à l'ingénierie sociale cela peut meuner à des **menaces** de vol de mots de passe, espionnage.
+
+### Intégrité : 
+Erreurs humaines (modification de fichiers, suppression)
+
+### Disponibilité : 
+Départs, maladies, surcharges
+
+
+## Réputation de l'entreprise
+### Confidentialité :
+Fuite de données clients ou critiques, meunant à des menaces de pertes de confiances, poursuites judiciares
+
+### Disponibilité : 
+Indisponibilité des services, image d’entreprise non sérieuse, menace de perte de clients
+
 
 
 # 3. Evaluer les risques
