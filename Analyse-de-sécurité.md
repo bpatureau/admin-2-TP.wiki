@@ -19,6 +19,9 @@ Nous avons classé ici les bien à protéger par ordre de priorités
 2) Base de données 
 3) Serveur web
 4) Serveur mail
+5) 3 vps 
+6) Docker 
+7) Parefeu 
 
 
 
