@@ -34,7 +34,7 @@ Nous avons classé ici les bien à protéger par ordre de priorités
 
 
 
-# 2. Lister les vulnérabilités et menaces pesant sur ces biens
+# 2. Lister les vulnérabilités et menaces pesant sur ces biens -old
 ## VPS 
 ### Confidentialité :
 Nos VPS, si non protégés, sont vulnérables aux accès non autorisés. Ils peuvents être **menacés** d'attaques de brute-force sur le mot de passe et d'une compromission de l'accès root.
@@ -116,6 +116,135 @@ Fuite de données clients ou critiques, meunant à des menaces de pertes de conf
 
 ### Disponibilité : 
 Indisponibilité des services, image d’entreprise non sérieuse, menace de perte de clients
+
+
+
+
+
+
+
+# 2. Lister les vulnérabilités et menaces pesant sur ces biens
+
+## VPS 
+### Confidentialité :
+Nos VPS, s'ils ne sont pas correctement sécurisés, sont vulnérables aux accès non autorisés.  
+**Menace** : attaques par force brute visant les mots de passe, compromission de l'accès root.
+
+### Intégrité : 
+Des erreurs de configuration ou l'installation de logiciels douteux peuvent entraîner des compromissions.  
+**Menace** : malwares, injections de scripts.
+
+### Disponibilité :
+Nous sommes vulnérables aux pannes du côté d’OVH ou à des attaques réseau.  
+**Menace** : attaques DDoS.
+
+## Pare-feu
+### Confidentialité :
+Une mauvaise configuration des ports peut exposer nos services inutilement.  
+**Menace** : scans de ports.
+
+### Intégrité : 
+En cas de compromission du VPS, un attaquant pourrait modifier les règles du pare-feu.  
+**Menace** : escalade de privilèges et désactivation du pare-feu.
+
+## Docker
+### Confidentialité :
+Si un conteneur est mal isolé, un attaquant pourrait en sortir et accéder à des données sensibles.  
+**Menace** : évasion de conteneur (container breakout).
+
+### Intégrité : 
+L’utilisation d’images compromises peut introduire des logiciels malveillants.  
+**Menace** : présence de malwares.
+
+### Disponibilité : 
+L’utilisation d’images excessivement lourdes pourrait saturer l’espace de stockage.  
+**Menace** : saturation des ressources et interruption des services.
+
+## Fichiers de configs 
+### Confidentialité :
+Des mots de passe en clair ou des permissions trop ouvertes pourraient exposer des données sensibles.  
+**Menace** : compromission d’informations critiques.
+
+### Disponibilité : 
+Une mauvaise configuration peut entraîner des crashs ou une indisponibilité de service.  
+**Menace** : interruption du service.
+
+## Bind9
+### Intégrité : 
+Des configurations incorrectes peuvent exposer des IP internes ou sensibles.  
+**Menace** : exfiltration via requêtes DNS malveillantes.
+
+### Confidentialité :
+Si un attaquant accède au serveur DNS, il peut falsifier les enregistrements.  
+**Menaces** : redirection DNS, DNS cache poisoning.
+
+### Disponibilité : 
+Le service DNS peut être affecté par des configurations incorrectes ou des attaques.  
+**Menace** : attaque DDoS.
+
+## Zone DNS
+### Confidentialité :
+Des informations techniques visibles peuvent faciliter une reconnaissance préalable à une attaque.  
+**Menace** : cartographie du réseau.
+
+### Intégrité : 
+Une modification frauduleuse (ex : changement d’adresse IP vers un serveur pirate) pourrait compromettre les utilisateurs.  
+**Menace** : usurpation de domaine, phishing.
+
+### Disponibilité : 
+Des erreurs dans la zone DNS peuvent provoquer une coupure des services.  
+**Menace** : interruption d’accès.
+
+## Clés de sécurité (SSH, DNSSEC, DKIM)
+### Confidentialité :
+Un stockage non chiffré ou un partage non sécurisé des clés pourrait permettre un accès non autorisé.  
+**Menace** : vol d'identité, accès non autorisé.
+
+### Disponibilité : 
+Des clés expirées ou corrompues peuvent entraîner une perte d’accès aux services.  
+**Menace** : défaillance d’authentification ou de signature DKIM.
+
+## Employés de Woodytoys
+### Confidentialité :
+Les employés sont vulnérables au phishing et à l'ingénierie sociale.  
+**Menace** : vol de mots de passe, espionnage.
+
+### Intégrité : 
+Des erreurs humaines peuvent entraîner des modifications ou suppressions de fichiers.  
+**Menace** : altération des données.
+
+### Disponibilité : 
+Départs, maladies ou surcharge de travail peuvent affecter la continuité du service.  
+**Menace** : indisponibilité humaine.
+
+## Réputation de l'entreprise
+### Confidentialité :
+Une fuite de données clients ou critiques peut nuire à la confiance des utilisateurs.  
+**Menace** : perte de réputation, poursuites judiciaires.
+
+### Disponibilité : 
+L’indisponibilité des services ou un manque de réactivité nuit à l’image de l’entreprise.  
+**Menace** : perte de clients, mauvaise presse.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
