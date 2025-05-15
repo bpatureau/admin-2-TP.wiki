@@ -171,6 +171,10 @@ L’indisponibilité des services ou un manque de réactivité nuit à l’image
 - Sécurisation vps, accès root sécurisé, ... (tout ce qu'on a du faire)
 
 ## Escalade de privilèges
+![image](https://github.com/user-attachments/assets/4bd7146f-7f6a-4128-ba1a-457d7859c9d6)
+![image](https://github.com/user-attachments/assets/c890924a-498d-4853-a0ab-91ecf8f15ac8)
+![image](https://github.com/user-attachments/assets/8affe384-3d0c-4a0f-b0b9-6ae28b1c4cc1)
+![image](https://github.com/user-attachments/assets/9d8671b8-99cc-4689-89d3-624a832c2faf)
 
 ## Accès non autorisé (vol de clé)
 
