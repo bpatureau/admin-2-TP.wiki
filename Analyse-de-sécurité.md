@@ -168,7 +168,9 @@ L’indisponibilité des services ou un manque de réactivité nuit à l’image
 
 # 4. Choisir et mettre en oeuvre des contre-mesures pour contrer les risques
 ## Contre mesure du brute force sur les mots de passe
-- Sécurisation vps, accès root sécurisé, ... (tout ce qu'on a du faire)
+- Sécurisation vps, ... (tout ce qu'on a du faire)
+![image](https://github.com/user-attachments/assets/d87160ad-406c-4bc3-97aa-2dd99047a0ae)
+
 
 ## Escalade de privilèges
 ![image](https://github.com/user-attachments/assets/4bd7146f-7f6a-4128-ba1a-457d7859c9d6)
