@@ -167,5 +167,11 @@ L’indisponibilité des services ou un manque de réactivité nuit à l’image
 
 
 # 4. Choisir et mettre en oeuvre des contre-mesures pour contrer les risques
+## Contre mesure du brute force sur les mots de passe
+- Sécurisation vps, accès root sécurisé, ... (tout ce qu'on a du faire)
+
+##
+
+
 # 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
 # 6. Evaluer et maintenir les contre-mesures
