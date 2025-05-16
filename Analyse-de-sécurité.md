@@ -221,8 +221,11 @@ bantime.maxtime = 24h
 ```
 Nous pouvons suivre les bannissement dans le fichier `/var/log/auth.log`. Nous avons aussi sécurisé avec fail2ban tout les services en rappot avec le vps donc par exemple le service web est protégé sur le vps srv-www.
 
+### Fail2ban
 
-## Escalade de privilèges
+### Escalade de privilèges
+
+
 ![image](https://github.com/user-attachments/assets/4bd7146f-7f6a-4128-ba1a-457d7859c9d6)
 ![image](https://github.com/user-attachments/assets/c890924a-498d-4853-a0ab-91ecf8f15ac8)
 ![image](https://github.com/user-attachments/assets/8affe384-3d0c-4a0f-b0b9-6ae28b1c4cc1)
