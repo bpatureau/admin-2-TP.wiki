@@ -224,15 +224,16 @@ Nous pouvons suivre les bannissement dans le fichier `/var/log/auth.log`. Nous a
 ### Fail2ban
 
 ### Escalade de privilèges
+Pour éviter une escalage de privilèges, nous avons mis en place la politique du moindre privilège qui consiste à donner les moins de privilèges nécesaires pour exercer le travail pour l'utilisateur. Par exemple sur le vps srv-dns : nous avons un utilisateur nommé `dns` qui fait uniquement partie du groupe docker, et users (goupe de base) : 
+<br>![image](https://github.com/user-attachments/assets/9d8671b8-99cc-4689-89d3-624a832c2faf)
+
+<br> Nous avons également un compte `admin` qui fait partie du groupe sudo, ce compte doit donc être fortment sécurisé car il peut tout faire, et de fait nous avons mis un mot de passe sofistiqué dessu :
+<br>![image](https://github.com/user-attachments/assets/c890924a-498d-4853-a0ab-91ecf8f15ac8)
+<br>![image](https://github.com/user-attachments/assets/4bd7146f-7f6a-4128-ba1a-457d7859c9d6)
 
 
-![image](https://github.com/user-attachments/assets/4bd7146f-7f6a-4128-ba1a-457d7859c9d6)
-![image](https://github.com/user-attachments/assets/c890924a-498d-4853-a0ab-91ecf8f15ac8)
+<br>
+
 ![image](https://github.com/user-attachments/assets/8affe384-3d0c-4a0f-b0b9-6ae28b1c4cc1)
-![image](https://github.com/user-attachments/assets/9d8671b8-99cc-4689-89d3-624a832c2faf)
-
-
-
-
 # 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
 # 6. Evaluer et maintenir les contre-mesures
