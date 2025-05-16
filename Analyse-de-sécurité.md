@@ -1,4 +1,7 @@
 # 1. Identification des biens à protéger
+---
+Auteurs : Maxime, Bastien, Guillaume
+---
 # TODO : 
 1) Meilleure description du schéma 
 2) Ajouter les risques et contres mesures liées au www et au mail (WIP)
@@ -349,3 +352,6 @@ Il est essentiel d’effectuer une veille technologique pour se tenir informé d
 
 Les besoins en sécurité doivent évoluer en parallèle avec la croissance de l’entreprise. Par exemple, une augmentation soudaine du nombre d’utilisateurs ou de services peut exiger des capacités d’infrastructure plus robustes, une meilleure tolérance aux pannes ou une révision des règles de sécurité pour éviter les goulets d’étranglement ou les zones d’ombre.
 
+---
+## Note d'utilisation d'IA 
+- Maxime : j'ai utilisé l'IA uniquement pour repasser sur mes textes (corriger les fautes la grammaire et la tournure des phrases). Le reste des informations ont été piochées dans le cours où sur internet.
