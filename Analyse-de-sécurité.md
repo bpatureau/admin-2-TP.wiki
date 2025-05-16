@@ -1,9 +1,6 @@
 # 1. Identification des biens à protéger
 ## 1.1 Schéma réseau 
 ![image](https://github.com/user-attachments/assets/b4249363-cd2c-42b6-b811-c8c2b4b61b02)
-to do :
-- identifiant clairement les couches hôtes et les couches conteneurisées, avec les adresses IP, ports, et liens réseaux ad-hoc
-- ...
 
 ## 1.2 Texte explicatif du schéma réseau
 Notre infrastructure contient 3 vps fournis au préalable :
