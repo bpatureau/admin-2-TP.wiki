@@ -219,21 +219,30 @@ bantime.increment = true
 bantime.factor = 2
 bantime.maxtime = 24h
 ```
-Nous pouvons suivre les bannissement dans le fichier `/var/log/auth.log`. Nous avons aussi sécurisé avec fail2ban tout les services en rappot avec le vps donc par exemple le service web est protégé sur le vps srv-www.
 
-### Fail2ban
+```
+sudo fail2ban-client status sshd
+```
+<br> ![image](https://github.com/user-attachments/assets/b498815f-b085-4981-ad67-a8e3a830c58e)
+Nous pouvons aussi suivre les bannissement dans le fichier `/var/log/auth.log`. Nous avons aussi sécurisé avec fail2ban tout les services en rappot avec le vps donc par exemple le service web est protégé sur le vps srv-www.
+
+
+
+### Parefeu
+Le parefeu permet de protéger grandement nos infrastructures de internet. Tout peu venir depuis internet, il faut donc reglementer ce qui peut passer dans nos zones. Pour cela, nous allons refuser tout par défaut et autoriser seulement ce dont on a besoin, sur le srv-dns nous avons uniquement autorisé le port 51515 et pour le DNS le port 53/UDP et 53/TCP. Nous avons pour cela décidé d'utiliser ufw. 
+<br>![image](https://github.com/user-attachments/assets/c6065095-b6ce-4429-aaa1-e6b6a343e3da)
+
 
 ### Politique du moindre privilège
 Pour éviter une escalage de privilèges, nous avons mis en place la politique du moindre privilège qui consiste à donner le moins de privilèges nécesaires pour exercer le travail pour l'utilisateur. Par exemple sur le vps srv-dns : nous avons un utilisateur de base nommé `maxime` qui à uniquement les privilèges de base (users), nous avons ensuite un utilisateur nommé `dns`, protégé par un mot de passe qui fait partie du groupe docker, et users (goupe de base) : 
 <br>![image](https://github.com/user-attachments/assets/9d8671b8-99cc-4689-89d3-624a832c2faf)
 
 <br> Nous avons également un compte `admin` qui fait partie du groupe sudo, ce compte doit donc être fortment sécurisé car il peut tout faire, et de fait nous avons mis un mot de passe sofistiqué dessu :
+
 <br>![image](https://github.com/user-attachments/assets/c890924a-498d-4853-a0ab-91ecf8f15ac8)
 <br>![image](https://github.com/user-attachments/assets/4bd7146f-7f6a-4128-ba1a-457d7859c9d6)
 
 
-<br>
 
-![image](https://github.com/user-attachments/assets/8affe384-3d0c-4a0f-b0b9-6ae28b1c4cc1)
 # 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
 # 6. Evaluer et maintenir les contre-mesures
