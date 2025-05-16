@@ -284,10 +284,15 @@ Lorsqu’une attaque est détectée, il est essentiel de réagir rapidement et m
 Dans un premier temps il est important de comprendre ce que cible l'attaque et surtout savoir quel secteur est compromis et quel secteur ne l'est pas.
 
 ### Confiner l'attaque 
+Une fois que nous savons ce que touche l'attaque, il faut immédiatement la confiner pour empêcher sa propagation. Pour cela voici ce que nous pouvons faire :
+- Déconnecter les machines compromises 
+- Bloquer les ports utilisés par l'attaquant 
+- Appliquer des règles bloquant l'attaquant 
 
 
+## 5.3 R plan suite à une attaque
 
-## 5.3 Recovery plan suite à une attaque
+
 
 
 # 6. Evaluer et maintenir les contre-mesures
