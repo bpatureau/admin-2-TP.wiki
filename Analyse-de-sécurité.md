@@ -278,34 +278,57 @@ Pour cela, plusieurs approches sont possibles :
 
 
 ## 5.2 Réaction face à une attaque
-Lorsqu’une attaque est détectée, il est essentiel de réagir rapidement et méthodiquement pour limiter les dégâts, contenir la menace et éviter la propagation. La réactivité est un facteur clé pour protéger les données, maintenir la confiance des utilisateurs, et minimiser l’impact.
 
-### S'assurer de la nature de l'attaque
-Dans un premier temps il est important de comprendre ce que cible l'attaque et surtout savoir quel secteur est compromis et quel secteur ne l'est pas.
+Lorsqu’une attaque est détectée, il est essentiel de réagir rapidement et méthodiquement afin de limiter les dégâts, contenir la menace et éviter toute propagation. La réactivité est un facteur clé pour protéger les données, maintenir la confiance des utilisateurs et réduire l’impact global de l’incident.
 
-### Confiner l'attaque 
-Une fois que nous savons ce que touche l'attaque, il faut immédiatement la confiner pour empêcher sa propagation. Pour cela voici ce que nous pouvons faire :
-- Déconnecter les machines compromises 
-- Bloquer les ports utilisés par l'attaquant 
-- Appliquer des règles bloquant l'attaquant 
+### Identifier la nature de l’attaque
 
+Dans un premier temps, il est primordial de comprendre ce que l’attaque cible, d’identifier quels systèmes ou services sont compromis, et de déterminer ceux qui restent intègres. Cela permet de prioriser les actions à mener et d’éviter des décisions précipitées.
 
-## 5.3 Récupération des services suite à une attaque
-Après une attaque les services compromis doivent être réinsallés et corrigés, nous allons voir comment rendre focntionnel à nouveau nos infrastructures et nous allons voir ce que nous pouvons nous permettre de perdre (RTO et RPO).
+### Contenir l’attaque
+
+Une fois les systèmes touchés identifiés, il faut immédiatement mettre en place des mesures de confinement pour empêcher toute propagation. Voici quelques actions possibles :
+- Déconnecter les machines compromises du réseau.
+- Bloquer les ports utilisés par l’attaquant (via le pare-feu).
+- Appliquer temporairement des règles réseau (firewall, routeur) pour isoler les segments touchés.
+- Ajouter des règles à des outils comme **Fail2ban** pour bloquer les adresses IP malveillantes identifiées.
+
+---
+
+## 5.3 Reprise des services après une attaque
+
+Une fois l’attaque contenue, il est nécessaire de restaurer les services affectés, tout en s’assurant que la vulnérabilité exploitée a bien été corrigée.
 
 ### Correction de la faille
-Avant de remmetre d'a point le service compromis, il est important de corriger la faille qui à permis à l'attaquant de pénétrer dans nos systèmes. Pour cela nous pouvons nous baser sur l'analyse de l'origine de l'attaque et investiguer pour trouver une moyen pour règler la faille (mise à jour d'une image, fermeture de ports problèmatique, etc).
 
-### Roll back - backups 
-Une fois la faille corrigée nous devons relancer les services à terre. Pour cela nous pourrions avoir une politique stricte de backups qui nous permetterait d'avoir accès à toutes nos données qui peuvent être sous forme de : 
-- Fichiers de configurations (Firewall, Fail2ban, web, mail)
-- Données : Contenu des pages web, base de données
-- Container docker
-- Dockerfile, docker compose
-Grâce à ces backups nous pourrions remmetre d'a point rapidement le ou les diffèrent(s) service(s) touché(s). 
+Avant de remettre en ligne un service compromis, il est indispensable d’avoir corrigé la faille utilisée par l’attaquant. Cette étape repose sur une analyse approfondie de l’incident. Exemples de correctifs possibles :
+- Mise à jour de l’OS ou des logiciels vulnérables.
+- Renforcement de la configuration de sécurité.
+- Modification des mots de passe ou des clés SSH.
+- Fermeture ou restriction de ports inutiles ou mal protégés.
 
-### Recovery point objective 
+### Restauration depuis les sauvegardes
 
+Une fois la faille comblée, les services peuvent être restaurés à partir des sauvegardes. Pour cela, il est essentiel d’avoir mis en place une **politique de sauvegarde efficace**, incluant :
+- Les fichiers de configuration critiques (pare-feu, Fail2ban, Apache/Nginx, Postfix, etc.).
+- Les données métiers (contenu des sites web, bases de données, fichiers utilisateurs).
+- Les images ou volumes des conteneurs Docker.
+- Les fichiers d’infrastructure (Dockerfile, docker-compose, scripts d’installation).
 
+Ces sauvegardes permettent de remettre en route rapidement les services, de façon propre et sécurisée.
+
+### Recovery Point Objective (RPO)
+
+Le **RPO** désigne la quantité de données que nous pouvons nous permettre de perdre en cas d’incident. Dans notre cas, étant donné la nature de notre infrastructure, nous pouvons tolérer une perte de **jusqu’à 1 heure de données**, grâce à des sauvegardes effectuées régulièrement (ex : toutes les heures).
+
+### Recovery Time Objective (RTO)
+
+Le **RTO** correspond au temps maximal acceptable pour restaurer un service après un incident. Étant une petite infrastructure, un **délai de 24 heures** pour un retour à la normale est acceptable. Ce délai est cohérent avec nos ressources humaines et la complexité modérée de l’environnement à restaurer.
+
+---
+
+## Conclusion
+
+La réaction face à une attaque ne s’improvise pas. En ayant une procédure claire pour la **détection**, la **contenance**, la **correction** et la **restauration**, nous nous assurons de réduire au minimum l’impact d’une intrusion ou d’un incident majeur. Ces processus doivent être testés et révisés régulièrement pour rester efficaces.
 
 # 6. Evaluer et maintenir les contre-mesures
