@@ -254,7 +254,20 @@ Par exemple, sur le VPS `srv-dns` :
 
 
 # 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
+Nous avons mis en place une série de contre mesures pour contrer les attaques mais malgré cela, nous pourrions quand même être victime d'attaque, soit à cause d'une attaque utilisant une menace que nous n'avons pas contré par faute de temps/moyens, soit à cause d'une attaque exploitant une faille non connue ou non prévue. Il est donc important de se prémunire contre cette éventualité et donc créer un plan de détection, de réaction et de reprise/récupèration.
+
 ## 5.1 Déctection d'attaque
+### Attaque sur la disponibilité
+Pour détecter un problème de disponibilité, nous pourrions mettre un site en place qui vérifie constament la disponibilité de tous nos services et nous envois des notifications en cas de problème.
+
+### Attaque d'intrusion
+Pour détecter une potentielle intrusion nous pourrions nous appuyer sur des outils de logs comme par exemple syslog qui serait configuré pour surveiller des tentatives de connexions SSH suspecte, des création/suppression d'utilisateurs, des modifications de fichiers suspecte (modification de configurations, fichiers sensibles), des ouvertures de ports inatendu.
+
+Les logs de notre fail2ban peuvent aussi être une indication.
+
+### Tentatives d'attaques 
+Les tentatives d'attaques peuvent être une prospection d'une personne mal intensionée qui cherche des failles sur notre infrstructure, rien ne nous confirme que l'attaquant s'arretera là où qu'il trouvera d'autres failles. C'est pourquoi détecter ces tentatives peut être utile pour nous. Pour cela nous pouvons consulter les logs de Fail2ban ou mettre en place des honeypots.
+
 
 
 
