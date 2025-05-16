@@ -231,7 +231,7 @@ Le pare-feu est une barrière essentielle entre notre infrastructure et Internet
 Nous appliquons une politique par défaut restrictive : tout est bloqué sauf ce qui est explicitement autorisé. Par exemple, sur le serveur DNS (`srv-dns`), seuls les ports suivants sont ouverts :
 - 51515 pour SSH
 - 53/UDP et 53/TCP pour le DNS
-<br>Pour le parefeu nous utilisons `ufw`.
+<br>Pour le parefeu sur le srv-dns par exemple, nous utilisons `ufw`.
 
 <br>![image](https://github.com/user-attachments/assets/c6065095-b6ce-4429-aaa1-e6b6a343e3da)
 
