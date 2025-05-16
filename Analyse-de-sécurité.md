@@ -1,7 +1,8 @@
-# 1. Identification des biens à protéger
----
 Auteurs : Maxime, Bastien, Guillaume
 ---
+
+# 1. Identification des biens à protéger
+
 # TODO : 
 1) Meilleure description du schéma 
 2) Ajouter les risques et contres mesures liées au www et au mail (WIP)
