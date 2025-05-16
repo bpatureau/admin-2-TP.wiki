@@ -1,4 +1,8 @@
 # 1. Identification des biens à protéger
+# TODO : 
+1) Meilleure description du schéma 
+2) Ajouter les risques et contres mesures liées au www et au mail (WIP)
+
 ## 1.1 Schéma réseau 
 ![image](https://github.com/user-attachments/assets/b4249363-cd2c-42b6-b811-c8c2b4b61b02)
 
