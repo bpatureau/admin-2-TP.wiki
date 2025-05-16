@@ -200,7 +200,27 @@ Pour empêcher quiquonque de pénétrer dans nos services, nous avons mis en pla
 Nous pouvons voir que effectivement l'accès est impossible sans clé.
 
 ### Fail2ban
-Fail2ban permet de banir des ip si elle font un nombre trop élevé de tentatives de connexions. Cela est très utile contre l'utilisation de bots comme par exemple lors d'attaques DDoS ou de brute force.
+Fail2ban permet de banir des ip si elle font un nombre trop élevé de tentatives de connexions. Cela est très utile contre l'utilisation de bots comme par exemple lors d'attaques DDoS ou de brute force. Nous pouvons dans cet exemple de configuration (mis en place sur nos VPS) que nous bannissont les ip que tentent trop souvent de se connecter en ssh à nos vps. 
+```
+[DEFAULT]
+bantime = 15m
+maxretry = 5
+enabled = false
+
+[sshd]
+enabled = true
+port = 51515
+logpath = /var/log/auth.log
+filter = sshd
+maxretry = 4
+findtime = 30m
+bantime  = 1h
+bantime.increment = true
+bantime.factor = 2
+bantime.maxtime = 24h
+```
+Nous pouvons suivre les bannissement dans le fichier `/var/log/auth.log`. Nous avons aussi sécurisé avec fail2ban tout les services en rappot avec le vps donc par exemple le service web est protégé sur le vps srv-www.
+
 
 ## Escalade de privilèges
 ![image](https://github.com/user-attachments/assets/4bd7146f-7f6a-4128-ba1a-457d7859c9d6)
