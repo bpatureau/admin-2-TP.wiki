@@ -340,7 +340,7 @@ Les systèmes doivent faire l’objet de contrôles réguliers pour garantir leu
 - les services (s’assurer qu’ils tournent comme prévu),
 - les règles de sécurité (vérifier qu’elles sont bien appliquées).
 
-## 6.3 Veille de sécurité
+## 6.3 Suivis des actualités de sécurité
 
 Il est essentiel d’effectuer une veille technologique pour se tenir informé des nouvelles vulnérabilités, techniques d’attaque ou failles critiques. Cette veille permet d’adapter rapidement les contre-mesures et de réagir avant qu’une faille ne soit exploitée.
 
