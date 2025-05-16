@@ -10,9 +10,6 @@ Ce serveur vps fait tourner un seul container qui héberge un serveur bind9. Cel
 - `srv-mail` :
  
 ## 1.3 Liste des biens à protéger 
-1) Serveur dns : le serveur dns à pour but de rediriger le client vers nos services, il est donc primordial de le protéger afin d'éviter que quiquonque ne le modifie pour, par exemple, rediriger le client où il le veut.
-2) Les données de la base de données mariaDB : Considérant que la base de donnée est celle d'un commerce en ligne, il est vital de protéger les données qui y sont et seront stocké pour le business et les clients, si il y a des données utilisateurs.
-
 ### Physiques 
 - Nos 3 VPS hébergés chez OVH
 
@@ -23,6 +20,10 @@ Ce serveur vps fait tourner un seul container qui héberge un serveur bind9. Cel
 - Bind9
 - Zone DNS 
 - Clés de sécurités (SSH, DNSSEC, DKIM) 
+- La base de données (mariaDB)
+- Le serveur PHP
+- Le serveur Nginx
+- Le serveur mailserver
 
 ### Immatériels
 - Employés de woodytoys 
