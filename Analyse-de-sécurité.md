@@ -144,7 +144,7 @@ L’indisponibilité des services ou un manque de réactivité nuit à l’image
 | Brute force sur les mots de passe      | Moyenne     | Fort                                                     | Élevé                | Authentification par clé SSH, mots de passe forts, limitation des tentatives  |
 | Malwares                               | Faible      | Fort                                                     | Moyen                | Formation des employés, antivirus, vérification des sources des images Docker |
 | Déni de service                        | Myoen       | Faible (si services non critiques)                       | Faible               | Fail2ban, pare-feu                                       |
-| Scans de ports                         | Moyenne     | Faible (si configuration correcte)                       | Faible               | Cloisonnement réseau, bannissement après scans répétés                         |
+| Scans de ports                         | Moyenne     | Faible (si configuration correcte)                       | Faible               | Fail2ban, modification du port d'écoute SSH, parefeu  |
 | Escalade de privilèges                 | Moyen       | Fort                                                     | Élevé                | Politique du moindre privilège, audits de droits                              |
 | Container breakout                     | Faible      | Moyen                                                    | Moyen                | Isolation stricte des conteneurs, mise à jour de Docker                       |
 | Saturation des ressources              | Faible      | Moyen                                                    | Faible               | Supervision des ressources, nettoyage régulier                                 |
@@ -195,12 +195,12 @@ L’indisponibilité des services ou un manque de réactivité nuit à l’image
 
 ## 4.3 Détails des contre mesures mise en place
 ### Authentification par clé SSH
+Pour empêcher quiquonque de pénétrer dans nos services, nous avons mis en place une conexion uniquement par pairs de clés (publique, privée) lors de l'accès ssh à nos vps. Pour valider que cela est bel et bien mis en place nous pouvons essayer de se connecter sans utiliser de clé voici un screenshot : 
+<br> ![image](https://github.com/user-attachments/assets/d87160ad-406c-4bc3-97aa-2dd99047a0ae) <br>
+Nous pouvons voir que effectivement l'accès est impossible sans clé.
 
-
-
-- 
-![image](https://github.com/user-attachments/assets/d87160ad-406c-4bc3-97aa-2dd99047a0ae)
-
+### Fail2ban
+Fail2ban permet de banir des ip si elle font un nombre trop élevé de tentatives de connexions. Cela est très utile contre l'utilisation de bots comme par exemple lors d'attaques DDoS ou de brute force.
 
 ## Escalade de privilèges
 ![image](https://github.com/user-attachments/assets/4bd7146f-7f6a-4128-ba1a-457d7859c9d6)
@@ -208,9 +208,7 @@ L’indisponibilité des services ou un manque de réactivité nuit à l’image
 ![image](https://github.com/user-attachments/assets/8affe384-3d0c-4a0f-b0b9-6ae28b1c4cc1)
 ![image](https://github.com/user-attachments/assets/9d8671b8-99cc-4689-89d3-624a832c2faf)
 
-## Accès non autorisé (vol de clé)
 
-## Intrusion physique dans la salle des serveurs
 
 
 # 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
