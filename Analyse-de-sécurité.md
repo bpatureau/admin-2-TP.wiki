@@ -254,19 +254,31 @@ Par exemple, sur le VPS `srv-dns` :
 
 
 # 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
-Nous avons mis en place une série de contre mesures pour contrer les attaques mais malgré cela, nous pourrions quand même être victime d'attaque, soit à cause d'une attaque utilisant une menace que nous n'avons pas contré par faute de temps/moyens, soit à cause d'une attaque exploitant une faille non connue ou non prévue. Il est donc important de se prémunire contre cette éventualité et donc créer un plan de détection, de réaction et de reprise/récupèration.
 
-## 5.1 Déctection d'attaque
+Même si nous avons mis en place plusieurs contre-mesures pour prévenir les attaques, il reste possible que certaines menaces parviennent à compromettre notre infrastructure. Cela peut être dû à des vulnérabilités non identifiées, à un manque de moyens/temps, ou à l’exploitation de failles inconnues (zero-day). Il est donc essentiel de se préparer à ces situations en définissant un plan de **détection**, de **réaction** et de **récupération** en cas d'incident.
+
+## 5.1 Détection d’attaque
+
 ### Attaque sur la disponibilité
-Pour détecter un problème de disponibilité, nous pourrions mettre un site en place qui vérifie constament la disponibilité de tous nos services et nous envois des notifications en cas de problème.
+Pour détecter les interruptions de service, nous pouvons mettre en place une solution de **supervision** (comme un site externe ou un outil comme Zabbix, UptimeRobot, etc.) qui surveille en continu la disponibilité de nos services et **envoie des alertes** en cas de panne ou de réponse anormale.
 
 ### Attaque d'intrusion
-Pour détecter une potentielle intrusion nous pourrions nous appuyer sur des outils de logs comme par exemple syslog qui serait configuré pour surveiller des tentatives de connexions SSH suspecte, des création/suppression d'utilisateurs, des modifications de fichiers suspecte (modification de configurations, fichiers sensibles), des ouvertures de ports inatendu.
+Pour repérer une intrusion ou un comportement suspect, nous pourrions nous appuyer sur des outils de **journalisation système** comme **Syslog**. Ces derniers peuvent être configurés pour détecter et remonter :
+- Des tentatives de connexions SSH suspectes
+- La création ou la suppression d’utilisateurs
+- Des modifications de fichiers critiques (configuration, fichiers système sensibles)
+- Des ouvertures de ports inattendus
 
-Les logs de notre fail2ban peuvent aussi être une indication.
+Les **logs de Fail2ban** sont également utiles, car ils montrent les adresses IP ayant tenté de forcer des accès, et les éventuelles actions de bannissement.
 
-### Tentatives d'attaques 
-Les tentatives d'attaques peuvent être une prospection d'une personne mal intensionée qui cherche des failles sur notre infrstructure, rien ne nous confirme que l'attaquant s'arretera là où qu'il trouvera d'autres failles. C'est pourquoi détecter ces tentatives peut être utile pour nous. Pour cela nous pouvons consulter les logs de Fail2ban ou mettre en place des honeypots.
+### Tentatives d'attaques
+Les attaques ne réussissent pas toujours du premier coup. Il est donc utile de repérer les **tentatives de reconnaissance ou de scan** (port scanning, injections, etc.), car elles indiquent souvent une phase préparatoire à une attaque.
+
+Pour cela, plusieurs approches sont possibles :
+- Analyse des journaux (ex : Fail2ban, auth.log, journaux du pare-feu)
+- Mise en place de **honeypots** (systèmes volontairement vulnérables) pour piéger les attaquants et détecter des comportements malveillants
+- Déploiement d’un IDS (Intrusion Detection System) comme **Suricata** ou **Snort**, qui peuvent analyser le trafic réseau et détecter des signatures d’attaques connues
+
 
 
 
