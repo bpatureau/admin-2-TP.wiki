@@ -254,4 +254,13 @@ Par exemple, sur le VPS `srv-dns` :
 
 
 # 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
+## 5.1 Déctection d'attaque
+
+
+
+## 5.2 Réaction face à une attaque
+
+## 5.3 Recovery plan suite à une attaque
+
+
 # 6. Evaluer et maintenir les contre-mesures
