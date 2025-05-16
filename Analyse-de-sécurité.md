@@ -290,10 +290,9 @@ Dans un premier temps, il est primordial de comprendre ce que l’attaque cible,
 Une fois les systèmes touchés identifiés, il faut immédiatement mettre en place des mesures de confinement pour empêcher toute propagation. Voici quelques actions possibles :
 - Déconnecter les machines compromises du réseau.
 - Bloquer les ports utilisés par l’attaquant (via le pare-feu).
-- Appliquer temporairement des règles réseau (firewall, routeur) pour isoler les segments touchés.
+- Appliquer temporairement des règles réseau (firewall) pour isoler les segments touchés.
 - Ajouter des règles à des outils comme **Fail2ban** pour bloquer les adresses IP malveillantes identifiées.
 
----
 
 ## 5.3 Reprise des services après une attaque
 
@@ -302,7 +301,7 @@ Une fois l’attaque contenue, il est nécessaire de restaurer les services affe
 ### Correction de la faille
 
 Avant de remettre en ligne un service compromis, il est indispensable d’avoir corrigé la faille utilisée par l’attaquant. Cette étape repose sur une analyse approfondie de l’incident. Exemples de correctifs possibles :
-- Mise à jour de l’OS ou des logiciels vulnérables.
+- Mise à jour de l’OS ou des logiciels vulnérables tel qu'une image docker.
 - Renforcement de la configuration de sécurité.
 - Modification des mots de passe ou des clés SSH.
 - Fermeture ou restriction de ports inutiles ou mal protégés.
@@ -310,25 +309,20 @@ Avant de remettre en ligne un service compromis, il est indispensable d’avoir 
 ### Restauration depuis les sauvegardes
 
 Une fois la faille comblée, les services peuvent être restaurés à partir des sauvegardes. Pour cela, il est essentiel d’avoir mis en place une **politique de sauvegarde efficace**, incluant :
-- Les fichiers de configuration critiques (pare-feu, Fail2ban, Apache/Nginx, Postfix, etc.).
-- Les données métiers (contenu des sites web, bases de données, fichiers utilisateurs).
+- Les fichiers de configuration (pare-feu, Fail2ban, DNS, Apache/Nginx, Postfix, etc.).
+- Les données (contenu des sites web, bases de données, fichiers utilisateurs).
 - Les images ou volumes des conteneurs Docker.
-- Les fichiers d’infrastructure (Dockerfile, docker-compose, scripts d’installation).
+- Les fichiers d’infrastructure (Dockerfile, docker-compose).
 
 Ces sauvegardes permettent de remettre en route rapidement les services, de façon propre et sécurisée.
 
 ### Recovery Point Objective (RPO)
 
-Le **RPO** désigne la quantité de données que nous pouvons nous permettre de perdre en cas d’incident. Dans notre cas, étant donné la nature de notre infrastructure, nous pouvons tolérer une perte de **jusqu’à 1 heure de données**, grâce à des sauvegardes effectuées régulièrement (ex : toutes les heures).
+Voici la quantité de données que nous pouvons nous permettre de perdre en cas d’incident. Etant donné la nature de notre infrastructure, nous pourions tolérer une perte de **jusqu’à 5 heure de données** si nous faisions des sauvegardes régulièrement (ex : toutes les 5 heures). 
 
 ### Recovery Time Objective (RTO)
 
-Le **RTO** correspond au temps maximal acceptable pour restaurer un service après un incident. Étant une petite infrastructure, un **délai de 24 heures** pour un retour à la normale est acceptable. Ce délai est cohérent avec nos ressources humaines et la complexité modérée de l’environnement à restaurer.
+Voci le temps maximal que nous estimons acceptable pour restaurer un service après un incident. Étant une petite infrastructure, un **délai de 24 heures** pour un retour à la normale est acceptable. Ce délai est cohérent avec les personnes disponibles et la taille modérée de nos infrastructures à restaurer.
 
----
-
-## Conclusion
-
-La réaction face à une attaque ne s’improvise pas. En ayant une procédure claire pour la **détection**, la **contenance**, la **correction** et la **restauration**, nous nous assurons de réduire au minimum l’impact d’une intrusion ou d’un incident majeur. Ces processus doivent être testés et révisés régulièrement pour rester efficaces.
 
 # 6. Evaluer et maintenir les contre-mesures
