@@ -1,6 +1,8 @@
 # 1. Identification des biens à protéger
 ## 1.1 Schéma réseau 
 ![image](https://github.com/user-attachments/assets/9a507052-bede-4fd6-85e4-f4247ec39f7e)
+![image](https://github.com/user-attachments/assets/e1d5538d-ff90-4b1e-8610-f6a3dc9f8137)
+
 
 to do :
 - identifiant clairement les couches hôtes et les couches conteneurisées, avec les adresses IP, ports, et liens réseaux ad-hoc
