@@ -16,7 +16,7 @@ Ce serveur vps fait tourner un seul container qui héberge un serveur bind9. Cel
 ## 1.3 Liste des biens à protéger 
 Nous avons classé ici les bien à protéger par ordre de priorités 
 1) Serveur dns : le serveur dns à pour but de rediriger le client vers nos services, il est donc primordiale de le protéger afin d'éviter que quiquonque ne le modifie pour par exemple rediriger le client où il le veut.
-
+2) Les données de la base de données mariaDB.
 ### Physiques 
 - Nos 3 VPS hébergés chez OVH
 
