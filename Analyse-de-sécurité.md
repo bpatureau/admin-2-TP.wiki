@@ -325,4 +325,26 @@ Voici la quantité de données que nous pouvons nous permettre de perdre en cas 
 Voci le temps maximal que nous estimons acceptable pour restaurer un service après un incident. Étant une petite infrastructure, un **délai de 24 heures** pour un retour à la normale est acceptable. Ce délai est cohérent avec les personnes disponibles et la taille modérée de nos infrastructures à restaurer.
 
 
-# 6. Evaluer et maintenir les contre-mesures
+# 6. Évaluer et maintenir les contre-mesures
+
+La sécurité informatique est un domaine en constante évolution, où de nouvelles menaces apparaissent régulièrement. Il est donc essentiel d’adopter une démarche d’amélioration continue pour garantir une protection efficace et durable.
+
+## 6.1 Mises à niveau
+
+Il est important de remettre régulièrement en question les procédures et les configurations en place pour s’assurer qu’elles restent adaptées aux risques actuels. Cela inclut la mise à jour fréquente des différents composants du système, tels que les images Docker, les systèmes d’exploitation, les règles du pare-feu, ou encore les outils de sécurité comme Fail2ban.
+
+## 6.2 Vérification des systèmes
+
+Les systèmes doivent faire l’objet de contrôles réguliers pour garantir leur bon fonctionnement. Cela concerne notamment :
+- les sauvegardes (s’assurer qu’elles sont à jour, valides et restaurables),
+- les services (s’assurer qu’ils tournent comme prévu),
+- les règles de sécurité (vérifier qu’elles sont bien appliquées).
+
+## 6.3 Veille de sécurité
+
+Il est essentiel d’effectuer une veille technologique pour se tenir informé des nouvelles vulnérabilités, techniques d’attaque ou failles critiques. Cette veille permet d’adapter rapidement les contre-mesures et de réagir avant qu’une faille ne soit exploitée.
+
+## 6.4 Suivi de l’évolution de l’entreprise
+
+Les besoins en sécurité doivent évoluer en parallèle avec la croissance de l’entreprise. Par exemple, une augmentation soudaine du nombre d’utilisateurs ou de services peut exiger des capacités d’infrastructure plus robustes, une meilleure tolérance aux pannes ou une révision des règles de sécurité pour éviter les goulets d’étranglement ou les zones d’ombre.
+
