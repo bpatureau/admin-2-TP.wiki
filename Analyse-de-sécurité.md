@@ -166,7 +166,110 @@ L’indisponibilité des services ou un manque de réactivité nuit à l’image
 
 
 
+<markdown-doc>
+4. Choisir et mettre en œuvre des contre-mesures pour contrer les risques
+4.1 Liste de contre-mesures urgentes à mettre en place
+Authentification par clé SSH, mots de passe forts
 
+Fail2ban
+
+Politique du moindre privilège, audits des droits
+
+Pare-feu
+
+Redondance, Docker Swarm, DNS secondaire
+
+Chiffrement
+
+Systèmes de sécurité physique
+
+4.2 Liste des contre-mesures choisies en fonction du temps et du budget
+Mesures déjà mises en place :
+Authentification par clé SSH
+
+Fail2ban
+
+Pare-feu
+
+Politique du moindre privilège
+
+Chiffrement
+
+Mesures dont seule la stratégie de mise en œuvre est prête :
+Redondance, Docker Swarm, DNS secondaire
+
+Systèmes de sécurité physique
+
+4.3 Détails des contre-mesures mises en place
+Authentification par clé SSH
+Afin d'empêcher tout accès non autorisé à nos services, nous avons configuré l'accès SSH à nos VPS uniquement via des paires de clés (publique/privée). Pour valider cette configuration, nous avons tenté une connexion SSH sans utiliser de clé. Comme le montre la capture d'écran ci-dessous, l'accès est effectivement refusé :
+
+<br><br>
+
+Fail2ban
+Fail2ban permet de bannir des adresses IP après un trop grand nombre de tentatives de connexion échouées. Cette solution est particulièrement efficace contre les attaques par brute force ou les scans automatisés de ports.
+
+Dans la configuration suivante (mise en place sur nos VPS), les IP qui tentent de se connecter trop fréquemment en SSH sont bannies automatiquement :
+
+ini
+Copier
+Modifier
+[DEFAULT]
+bantime = 15m
+maxretry = 5
+enabled = false
+
+[sshd]
+enabled = true
+port = 51515
+logpath = /var/log/auth.log
+filter = sshd
+maxretry = 4
+findtime = 30m
+bantime  = 1h
+bantime.increment = true
+bantime.factor = 2
+bantime.maxtime = 24h
+L'état de Fail2ban peut être vérifié avec la commande suivante :
+
+lua
+Copier
+Modifier
+sudo fail2ban-client status sshd
+<br>
+
+Nous suivons également les bannissements via le fichier /var/log/auth.log. Tous les services exposés sur les VPS sont protégés par Fail2ban. Par exemple, le service web est protégé sur le VPS srv-www.
+
+Pare-feu
+Le pare-feu est une barrière essentielle entre notre infrastructure et Internet. Étant donné que toute tentative d’accès peut venir de l'extérieur, il est impératif de limiter rigoureusement les connexions entrantes.
+
+Nous appliquons une politique par défaut restrictive : tout est bloqué sauf ce qui est explicitement autorisé. Par exemple, sur le serveur DNS (srv-dns), seuls les ports suivants sont ouverts :
+
+51515 pour SSH
+
+53/UDP et 53/TCP pour le DNS
+
+Pour cela, nous utilisons l’outil ufw :
+
+<br>
+
+Politique du moindre privilège
+Pour prévenir toute escalade de privilèges, nous appliquons la politique du moindre privilège, qui consiste à attribuer à chaque utilisateur uniquement les droits nécessaires à l'exécution de ses tâches.
+
+Par exemple, sur le VPS srv-dns :
+
+L'utilisateur maxime ne possède que les droits de base (users).
+
+L'utilisateur dns, protégé par un mot de passe fort, fait partie des groupes docker et users.
+
+<br>
+
+Un compte administrateur admin, appartenant au groupe sudo, a été mis en place. Étant donné ses privilèges étendus, il est impératif qu’il soit fortement sécurisé, ce que nous avons fait avec un mot de passe sophistiqué :
+
+<br>
+<br>
+
+</markdown-doc>
 
 
 # 4. Choisir et mettre en oeuvre des contre-mesures pour contrer les risques
