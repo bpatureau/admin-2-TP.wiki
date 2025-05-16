@@ -164,114 +164,6 @@ L’indisponibilité des services ou un manque de réactivité nuit à l’image
 | Intrusion physique dans la salle des serveurs | Moyen | Fort                | Élevé                             | Systèmes de sécurités physiques |
 
 
-
-
-<markdown-doc>
-4. Choisir et mettre en œuvre des contre-mesures pour contrer les risques
-4.1 Liste de contre-mesures urgentes à mettre en place
-Authentification par clé SSH, mots de passe forts
-
-Fail2ban
-
-Politique du moindre privilège, audits des droits
-
-Pare-feu
-
-Redondance, Docker Swarm, DNS secondaire
-
-Chiffrement
-
-Systèmes de sécurité physique
-
-4.2 Liste des contre-mesures choisies en fonction du temps et du budget
-Mesures déjà mises en place :
-Authentification par clé SSH
-
-Fail2ban
-
-Pare-feu
-
-Politique du moindre privilège
-
-Chiffrement
-
-Mesures dont seule la stratégie de mise en œuvre est prête :
-Redondance, Docker Swarm, DNS secondaire
-
-Systèmes de sécurité physique
-
-4.3 Détails des contre-mesures mises en place
-Authentification par clé SSH
-Afin d'empêcher tout accès non autorisé à nos services, nous avons configuré l'accès SSH à nos VPS uniquement via des paires de clés (publique/privée). Pour valider cette configuration, nous avons tenté une connexion SSH sans utiliser de clé. Comme le montre la capture d'écran ci-dessous, l'accès est effectivement refusé :
-
-<br><br>
-
-Fail2ban
-Fail2ban permet de bannir des adresses IP après un trop grand nombre de tentatives de connexion échouées. Cette solution est particulièrement efficace contre les attaques par brute force ou les scans automatisés de ports.
-
-Dans la configuration suivante (mise en place sur nos VPS), les IP qui tentent de se connecter trop fréquemment en SSH sont bannies automatiquement :
-
-ini
-Copier
-Modifier
-[DEFAULT]
-bantime = 15m
-maxretry = 5
-enabled = false
-
-[sshd]
-enabled = true
-port = 51515
-logpath = /var/log/auth.log
-filter = sshd
-maxretry = 4
-findtime = 30m
-bantime  = 1h
-bantime.increment = true
-bantime.factor = 2
-bantime.maxtime = 24h
-L'état de Fail2ban peut être vérifié avec la commande suivante :
-
-lua
-Copier
-Modifier
-sudo fail2ban-client status sshd
-<br>
-
-Nous suivons également les bannissements via le fichier /var/log/auth.log. Tous les services exposés sur les VPS sont protégés par Fail2ban. Par exemple, le service web est protégé sur le VPS srv-www.
-
-Pare-feu
-Le pare-feu est une barrière essentielle entre notre infrastructure et Internet. Étant donné que toute tentative d’accès peut venir de l'extérieur, il est impératif de limiter rigoureusement les connexions entrantes.
-
-Nous appliquons une politique par défaut restrictive : tout est bloqué sauf ce qui est explicitement autorisé. Par exemple, sur le serveur DNS (srv-dns), seuls les ports suivants sont ouverts :
-
-51515 pour SSH
-
-53/UDP et 53/TCP pour le DNS
-
-Pour cela, nous utilisons l’outil ufw :
-
-<br>
-
-Politique du moindre privilège
-Pour prévenir toute escalade de privilèges, nous appliquons la politique du moindre privilège, qui consiste à attribuer à chaque utilisateur uniquement les droits nécessaires à l'exécution de ses tâches.
-
-Par exemple, sur le VPS srv-dns :
-
-L'utilisateur maxime ne possède que les droits de base (users).
-
-L'utilisateur dns, protégé par un mot de passe fort, fait partie des groupes docker et users.
-
-<br>
-
-Un compte administrateur admin, appartenant au groupe sudo, a été mis en place. Étant donné ses privilèges étendus, il est impératif qu’il soit fortement sécurisé, ce que nous avons fait avec un mot de passe sophistiqué :
-
-<br>
-<br>
-
-</markdown-doc>
-
-
 # 4. Choisir et mettre en oeuvre des contre-mesures pour contrer les risques
 ## 4.1 Liste de contre mesures urgentes à mettre en place
 - Authentification par clé SSH, mots de passe forts
@@ -298,12 +190,15 @@ Un compte administrateur admin, appartenant au groupe sudo, a été mis en place
 
 ## 4.3 Détails des contre mesures mise en place
 ### Authentification par clé SSH
-Pour empêcher quiquonque de pénétrer dans nos services, nous avons mis en place une conexion uniquement par pairs de clés (publique, privée) lors de l'accès ssh à nos vps. Pour valider que cela est bel et bien mis en place nous pouvons essayer de se connecter sans utiliser de clé voici un screenshot : 
+Afin d'empêcher tout accès non autorisé à nos services, nous avons configuré l'accès SSH à nos VPS uniquement via des paires de clés (publique/privée). Pour valider cette configuration, nous avons tenté une connexion SSH sans utiliser de clé. Comme le montre la capture d'écran ci-dessous, l'accès est effectivement refusé :
 <br> ![image](https://github.com/user-attachments/assets/d87160ad-406c-4bc3-97aa-2dd99047a0ae) <br>
-Nous pouvons voir que effectivement l'accès est impossible sans clé.
+
 
 ### Fail2ban
-Fail2ban permet de banir des ip si elle font un nombre trop élevé de tentatives de connexions. Cela est très utile contre l'utilisation de bots comme par exemple lors d'attaques DDoS ou de brute force. Nous pouvons dans cet exemple de configuration (mis en place sur nos VPS) que nous bannissont les ip que tentent trop souvent de se connecter en ssh à nos vps. 
+Fail2ban permet de bannir des adresses IP après un trop grand nombre de tentatives de connexion échouées. Cette solution est particulièrement efficace contre les attaques par brute force ou les scans automatisés de ports. 
+
+Dans la configuration suivante (mise en place sur nos VPS), les IP qui tentent de se connecter trop fréquemment en SSH sont bannies automatiquement :
+
 ```
 [DEFAULT]
 bantime = 15m
@@ -327,20 +222,30 @@ bantime.maxtime = 24h
 sudo fail2ban-client status sshd
 ```
 <br> ![image](https://github.com/user-attachments/assets/b498815f-b085-4981-ad67-a8e3a830c58e)
-Nous pouvons aussi suivre les bannissement dans le fichier `/var/log/auth.log`. Nous avons aussi sécurisé avec fail2ban tout les services en rappot avec le vps donc par exemple le service web est protégé sur le vps srv-www.
-
+Nous suivons également les bannissements via le fichier `/var/log/auth.log`. Tous les services exposés sur les VPS sont protégés par Fail2ban. Par exemple, le service web est protégé sur le VPS `srv-www`.
 
 
 ### Parefeu
-Le parefeu permet de protéger grandement nos infrastructures de internet. Tout peu venir depuis internet, il faut donc reglementer ce qui peut passer dans nos zones. Pour cela, nous allons refuser tout par défaut et autoriser seulement ce dont on a besoin, sur le srv-dns nous avons uniquement autorisé le port 51515 et pour le DNS le port 53/UDP et 53/TCP. Nous avons pour cela décidé d'utiliser ufw. 
+Le pare-feu est une barrière essentielle entre notre infrastructure et Internet. Étant donné que n'importe quoi peut provenir d'internet, il est impératif de limiter rigoureusement les connexions entrantes.
+
+Nous appliquons une politique par défaut restrictive : tout est bloqué sauf ce qui est explicitement autorisé. Par exemple, sur le serveur DNS (`srv-dns`), seuls les ports suivants sont ouverts :
+- 51515 pour SSH
+- 53/UDP et 53/TCP pour le DNS
+Pour le parefeu nous utilisons `ufw`.
+
 <br>![image](https://github.com/user-attachments/assets/c6065095-b6ce-4429-aaa1-e6b6a343e3da)
 
 
 ### Politique du moindre privilège
-Pour éviter une escalage de privilèges, nous avons mis en place la politique du moindre privilège qui consiste à donner le moins de privilèges nécesaires pour exercer le travail pour l'utilisateur. Par exemple sur le vps srv-dns : nous avons un utilisateur de base nommé `maxime` qui à uniquement les privilèges de base (users), nous avons ensuite un utilisateur nommé `dns`, protégé par un mot de passe qui fait partie du groupe docker, et users (goupe de base) : 
+Pour prévenir toute escalade de privilèges, nous appliquons la **politique du moindre privilège**, qui consiste à attribuer à chaque utilisateur uniquement les droits nécessaires à l'exécution de ses tâches.
+
+Par exemple, sur le VPS `srv-dns` :
+- L'utilisateur `maxime` ne possède que les droits de base (`users`).
+- L'utilisateur `dns`, protégé par un mot de passe, fait partie des groupes `docker` et `users`.
+
 <br>![image](https://github.com/user-attachments/assets/9d8671b8-99cc-4689-89d3-624a832c2faf)
 
-<br> Nous avons également un compte `admin` qui fait partie du groupe sudo, ce compte doit donc être fortment sécurisé car il peut tout faire, et de fait nous avons mis un mot de passe sofistiqué dessu :
+<br> Un compte administrateur `admin`, appartenant au groupe `sudo`, a été mis en place. Étant donné ses privilèges étendus, il est impératif qu’il soit fortement sécurisé, ce que nous avons fait avec un mot de passe sophistiqué :
 
 <br>![image](https://github.com/user-attachments/assets/c890924a-498d-4853-a0ab-91ecf8f15ac8)
 <br>![image](https://github.com/user-attachments/assets/4bd7146f-7f6a-4128-ba1a-457d7859c9d6)
