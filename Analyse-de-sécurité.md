@@ -278,6 +278,12 @@ Pour cela, plusieurs approches sont possibles :
 
 
 ## 5.2 Réaction face à une attaque
+Lorsqu’une attaque est détectée, il est essentiel de réagir rapidement et méthodiquement pour limiter les dégâts, contenir la menace et éviter la propagation. La réactivité est un facteur clé pour protéger les données, maintenir la confiance des utilisateurs, et minimiser l’impact.
+
+### S'assurer de la nature de l'attaque
+Dans un premier temps il est important de comprendre ce que cible l'attaque et surtout savoir quel secteur est compromis et quel secteur ne l'est pas.
+
+### Confiner l'attaque 
 
 
 
