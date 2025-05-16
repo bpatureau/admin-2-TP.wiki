@@ -170,7 +170,34 @@ L’indisponibilité des services ou un manque de réactivité nuit à l’image
 
 
 # 4. Choisir et mettre en oeuvre des contre-mesures pour contrer les risques
-## Contre mesure du brute force sur les mots de passe
+## 4.1 Liste de contre mesures urgentes à mettre en place
+- Authentification par clé SSH, mots de passe forts
+- Fail2ban
+- Politique du moindre privilège, audits de droits
+- Parefeu
+- Redondance, docker swarm, dns secondaire
+- Chiffrement
+- Systèmes de sécurités physiques
+
+
+## 4.2 Liste des contre mesures choisies en fonction du temps et du budget
+### Mesures déjà mises en place :
+- Authentification par clé SSH
+- Fail2ban
+- Parefeu
+- Politique du moindre privilège
+- Chiffrement
+
+### Mesures dont uniquement le stratégie de mise en place est prête :
+- Redondance, docker swarm, dns secondaire
+- Systèmes de sécurités physiques
+
+
+## 4.3 Détails des contre mesures mise en place
+### Authentification par clé SSH
+
+
+
 - 
 ![image](https://github.com/user-attachments/assets/d87160ad-406c-4bc3-97aa-2dd99047a0ae)
 
