@@ -242,6 +242,7 @@ Pour éviter une escalage de privilèges, nous avons mis en place la politique d
 <br>![image](https://github.com/user-attachments/assets/c890924a-498d-4853-a0ab-91ecf8f15ac8)
 <br>![image](https://github.com/user-attachments/assets/4bd7146f-7f6a-4128-ba1a-457d7859c9d6)
 
+### TODO : TLS pour les échanges mails 
 
 
 # 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
