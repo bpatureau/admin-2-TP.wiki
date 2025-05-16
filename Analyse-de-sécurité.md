@@ -290,8 +290,21 @@ Une fois que nous savons ce que touche l'attaque, il faut immédiatement la conf
 - Appliquer des règles bloquant l'attaquant 
 
 
-## 5.3 R plan suite à une attaque
+## 5.3 Récupération des services suite à une attaque
+Après une attaque les services compromis doivent être réinsallés et corrigés, nous allons voir comment rendre focntionnel à nouveau nos infrastructures et nous allons voir ce que nous pouvons nous permettre de perdre (RTO et RPO).
 
+### Correction de la faille
+Avant de remmetre d'a point le service compromis, il est important de corriger la faille qui à permis à l'attaquant de pénétrer dans nos systèmes. Pour cela nous pouvons nous baser sur l'analyse de l'origine de l'attaque et investiguer pour trouver une moyen pour règler la faille (mise à jour d'une image, fermeture de ports problèmatique, etc).
+
+### Roll back - backups 
+Une fois la faille corrigée nous devons relancer les services à terre. Pour cela nous pourrions avoir une politique stricte de backups qui nous permetterait d'avoir accès à toutes nos données qui peuvent être sous forme de : 
+- Fichiers de configurations (Firewall, Fail2ban, web, mail)
+- Données : Contenu des pages web, base de données
+- Container docker
+- Dockerfile, docker compose
+Grâce à ces backups nous pourrions remmetre d'a point rapidement le ou les diffèrent(s) service(s) touché(s). 
+
+### Recovery point objective 
 
 
 
