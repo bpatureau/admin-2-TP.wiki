@@ -124,7 +124,7 @@ Ces failles si elle compromettent la DB, pourraient leaker des données sensible
 
 ### Intégrité : 
 Elle peuvent aussi menacer l'intégrité des données si celle-ci disparaissent soit à cause d'attaques soit à cause de malwares soit à cause de systèmes défectueux.
-<br>**Menace** : pertes de données.
+<br>**Menace** : faille de sécurité, perte de données.
 
 ### Disponibilité :
 Les failles peuvent aussi laisser passer des attaques de déni de service.
@@ -132,8 +132,8 @@ Les failles peuvent aussi laisser passer des attaques de déni de service.
 
 ## Mail
 ### Confidentialité :
-Il faut faire attention à la communication entre les clients et le serveur, des attaquant pourraient intercepter des mails.
-<br>**Menace** : Interception de données.
+Il faut faire attention à la communication entre les clients et le serveur, des attaquant pourraient intercepter des mails. Les attaquant peuvent aussi envoyer de mails frauduleux.
+<br>**Menace** : Interception de données, phishing.
 
 ### Intégrité :
 Il faut être sur que les données utilisées par les clients provenant du mail proviennet bien de chez nous. Sinon le client peut se retrouver avec des information provenant de serveurs malveillants immitants nos services.
