@@ -120,7 +120,7 @@ Des failles systèmes peuvent provenir de n'importe lesquel de ces trois serveur
 
 ### Confidentialité :
 Ces failles si elle compromettent la DB, pourraient leaker des données sensibles sur les clients. Il faut aussi faire attention à la communication entre le serveur et les clients il pourrait y avoir des interceptions de données.
-<br>**Menace** : Leak de données clients sensibles, interception de données.
+<br>**Menace** : Fuite de données clients sensibles, interception de données.
 
 ### Intégrité : 
 Elle peuvent aussi menacer l'intégrité des données si celle-ci disparaissent soit à cause d'attaques soit à cause de malwares soit à cause de systèmes défectueux.
@@ -174,7 +174,7 @@ L’indisponibilité des services ou un manque de réactivité nuit à l’image
 | Malwares                               | Faible      | Fort                                                     | Moyen                | Formation des employés, antivirus, vérification des sources des images Docker |
 | Déni de service                        | Myoen       | Faible (si services non critiques)                       | Faible               | Fail2ban, pare-feu                                       |
 | Scans de ports                         | Moyenne     | Faible (si configuration correcte)                       | Faible               | Fail2ban, modification du port d'écoute SSH, parefeu  |
-| Escalade de privilèges                 | Moyen       | Fort                                                     | Élevé                | Mise en place de users avec un politique du moindre privilège                            |
+| Escalade de privilèges                 | Moyen       | Fort                                                     | Élevé                | Mise en place de users avec une politique du moindre privilège                            |
 | Container breakout                     | Faible      | Moyen                                                    | Moyen                | Isolation stricte des conteneurs, mise à jour de Docker                       |
 | Saturation des ressources              | Faible      | Moyen                                                    | Faible               | Supervision des ressources, nettoyage régulier                                 |
 | Indisponibilité des services           | Moyen       | Fort ( en fonction du service visé )                     | Élevé                | Redondance, docker swarm, dns secondaire |
