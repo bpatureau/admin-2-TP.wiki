@@ -203,14 +203,12 @@ L’indisponibilité des services ou un manque de réactivité nuit à l’image
 ## 4.2 Liste des contre mesures choisies en fonction du temps et du budget
 ### Mesures déjà mises en place :
 - Authentification par clé SSH
-- Fail2ban
+- Limitation des tentatives (Fail2ban)
+- Users et politique du moindre privilège
 - Parefeu
-- Politique du moindre privilège
-- Chiffrement
-
-### Mesures dont uniquement le stratégie de mise en place est prête :
-- Redondance, docker swarm, dns secondaire
-- Systèmes de sécurités physiques
+- Chiffrement (web, mail)
+- Hardening des serveurs (pour le web)
+- Authentification des services (DNS, Mail)
 
 
 ## 4.3 Détails des contre mesures mise en place
@@ -275,7 +273,7 @@ Par exemple, sur le VPS `srv-dns` :
 <br>![image](https://github.com/user-attachments/assets/c890924a-498d-4853-a0ab-91ecf8f15ac8)
 <br>![image](https://github.com/user-attachments/assets/4bd7146f-7f6a-4128-ba1a-457d7859c9d6)
 
-### TODO : TLS pour les échanges mails 
+### 
 
 
 # 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
