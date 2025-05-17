@@ -46,12 +46,12 @@ Nos VPS, s'ils ne sont pas correctement sécurisés, sont vulnérables aux accè
 **Menace** : attaques brute force visant les mots de passe, accès physique non autorisé, compromission de l'accès root.
 
 ### Intégrité : 
-Des erreurs de configuration ou l'installation de logiciels douteux peuvent entraîner des compromissions.  
-**Menace** : malwares, injections de scripts.
+Le manque de mise à jour OS, des erreurs de configuration ou l'installation de logiciels douteux peut entraîner des compromissions.  
+**Menace** : malwares.
 
 ### Disponibilité :
 Nous sommes vulnérables aux pannes du côté d’OVH ou à des attaques réseau.  
-**Menace** : attaques DDoS.
+**Menace** : attaques DDoS, pannes matérielles.
 
 ## Pare-feu
 ### Confidentialité :
@@ -68,8 +68,8 @@ Si un conteneur est mal isolé, un attaquant pourrait en sortir et accéder à d
 **Menace** : évasion de conteneur (container breakout).
 
 ### Intégrité : 
-L’utilisation d’images compromises peut introduire des logiciels malveillants.  
-**Menace** : présence de malwares.
+L’utilisation d’images compromises ou non mise à jour peut introduire des logiciels malveillants.  
+**Menace** : malwares.
 
 ### Disponibilité : 
 L’utilisation d’images excessivement lourdes pourrait saturer l’espace de stockage.  
@@ -84,14 +84,14 @@ Des mots de passe en clair ou des permissions trop ouvertes pourraient exposer d
 Une mauvaise configuration peut entraîner des crashs ou une indisponibilité de service.  
 **Menace** : interruption du service.
 
-## Bind9
+## Bind9 (DNS)
 ### Intégrité : 
-Des configurations incorrectes peuvent exposer des IP internes ou sensibles.  
-**Menace** : exfiltration via requêtes DNS malveillantes.
+Si un attaquant accède au serveur DNS et change les RR ou qu'un attaquant intercepte les requêtes pour les modifier, il pourrait rediriger les clients vers son site malveillant.  
+**Menace** : modification de RR, redirection DNS, DNS cache poisoning.
 
 ### Confidentialité :
-Si un attaquant accède au serveur DNS, il peut falsifier les enregistrements.  
-**Menaces** : redirection DNS, DNS cache poisoning.
+Eviter que des informations sensibles ne soit accèsibles grâce à des requêtes malveillantes.  
+**Menaces** : Requêtes DNS malveillantes, interception de requêtes.
 
 ### Disponibilité : 
 Le service DNS peut être affecté par des configurations incorrectes ou des attaques.  
@@ -102,13 +102,9 @@ Le service DNS peut être affecté par des configurations incorrectes ou des att
 Des informations techniques visibles peuvent faciliter une reconnaissance préalable à une attaque.  
 **Menace** : cartographie du réseau.
 
-### Intégrité : 
-Une modification frauduleuse (ex : changement d’adresse IP vers un serveur pirate) pourrait compromettre les utilisateurs.  
-**Menace** : usurpation de domaine, phishing.
-
 ### Disponibilité : 
 Des erreurs dans la zone DNS peuvent provoquer une coupure des services.  
-**Menace** : interruption d’accès.
+**Menace** : interruption du service.
 
 ## Clés de sécurité (SSH, DNSSEC, DKIM)
 ### Confidentialité :
