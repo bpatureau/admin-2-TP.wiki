@@ -115,10 +115,27 @@ Un stockage non chiffré ou un partage non sécurisé des clés pourrait permett
 Des clés expirées ou corrompues peuvent entraîner une perte d’accès aux services.  
 **Menace** : défaillance d’authentification ou de signature DKIM.
 
+## Serveurs web (Nginx, PHP, MariaDB)
+Des failles systèmes peuvent provenir de n'importe lesquel de ces trois serveur, par exemple à cause d'un système non mis à jour, manque de système de sécurités, ports inutilements ouverts
+
+### Confidentialité :
+Ces failles si elle compromettent la DB, pourraient leaker des données sensibles sur les clients. Il faut aussi faire attention à la communication entre le serveur et les clients il pourrait y avoir des interceptions de données.
+**Menace** : Leak de données clients sensibles, interception de données.
+
+### Intégrité : 
+Elle peuvent aussi menacer l'intégrité des données si celle-ci disparaissent soit à cause d'attaques soit à cause de malwares soit à cause de systèmes défectueux.
+**Menace** : pertes de données.
+
+### Disponibilité :
+Les failles peuvent aussi laisser passer des attaques de déni de service.
+**Menace** : DDoS.
+
+
+
 ## Employés de Woodytoys
 ### Confidentialité :
 Les employés sont vulnérables au phishing et à l'ingénierie sociale.  
-**Menace** : vol de mots de passe, espionnage.
+**Menace** : vol de mots de passe, phishing.
 
 ### Intégrité : 
 Des erreurs humaines peuvent entraîner des modifications ou suppressions de fichiers.  
