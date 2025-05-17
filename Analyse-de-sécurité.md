@@ -130,7 +130,18 @@ Elle peuvent aussi menacer l'intégrité des données si celle-ci disparaissent 
 Les failles peuvent aussi laisser passer des attaques de déni de service.
 **Menace** : DDoS.
 
+## Mail
+### Confidentialité :
+Il faut faire attention à la communication entre les clients et le serveur, des attaquant pourraient intercepter des mails.
+**Menace** : Interception de données.
 
+### Intégrité :
+Il faut être sur que les données utilisées par les clients provenant du mail proviennet bien de chez nous. Sinon le client peut se retrouver avec des information provenant de serveurs malveillants immitants nos services.
+**Menace** : Usurpation de serveur.
+
+### Disponibilité :
+Il est important de faire attention aux spams car ceux-ci peuvent rendre compliqué aux clients la consultation de leurs mail.
+**Menace** : Spams.
 
 ## Employés de Woodytoys
 ### Confidentialité :
