@@ -63,10 +63,6 @@ En cas de compromission du VPS, un attaquant pourrait modifier les règles du pa
 **Menace** : escalade de privilèges et désactivation du pare-feu.
 
 ## Docker
-### Confidentialité :
-Si un conteneur est mal isolé, un attaquant pourrait en sortir et accéder à des données sensibles.  
-**Menace** : évasion de conteneur (container breakout).
-
 ### Intégrité : 
 L’utilisation d’images compromises ou non mise à jour peut introduire des logiciels malveillants.  
 **Menace** : malwares.
@@ -175,18 +171,13 @@ L’indisponibilité des services ou un manque de réactivité nuit à l’image
 | Déni de service                        | Myoen       | Faible (si services non critiques)                       | Faible               | Fail2ban, pare-feu                                       |
 | Scans de ports                         | Moyenne     | Faible (si configuration correcte)                       | Faible               | Fail2ban, modification du port d'écoute SSH, parefeu  |
 | Escalade de privilèges                 | Moyen       | Fort                                                     | Élevé                | Mise en place de users avec une politique du moindre privilège                            |
-| Container breakout                     | Faible      | Moyen                                                    | Moyen                | Isolation stricte des conteneurs, mise à jour de Docker                       |
-| Saturation des ressources              | Faible      | Moyen                                                    | Faible               | Supervision des ressources, nettoyage régulier                                 |
 | Indisponibilité des services           | Moyen       | Fort ( en fonction du service visé )                     | Élevé                | Redondance, docker swarm, dns secondaire |
 | Fuite de données                       | Moyen       | Fort                                                     | Élevé                | Chiffrement |
 | Panne matérielle                       | Faible      | Fort                                                     | Moyen                | Backups     |
-| Requêtes DNS malveillantes             | Moyenne     | Faible (fuite d’IP, logs, etc.)                          | Faible               | Filtrage DNS, séparation des données sensibles                                 |
-| Redirection DNS (DNS cache poisoning)  | Faible      | Moyen (impact client, redirection malveillante)          | Faible               | Utilisation de DNSSEC, TTL adaptés, serveurs de confiance                      |
-| Cartographie du réseau                 | Moyenne     | Moyen (si découverte de services exposés)                | Moyen                | Obfuscation, cloisonnement, pare-feu                                          |
-| Usurpation de domaine                  | Faible      | Moyen (impact client : phishing, perte de confiance)     | Faible               | DNSSEC, surveillance de certificats SSL                                        |
-| Phishing                               | Moyenne     | Moyen                                                    | Moyen                | Sensibilisation, antispam                                                      |
+| Requêtes DNS malveillantes             | Moyenne     | Faible (fuite d’IP, logs, etc.)                          | Faible               | Intégrité des données DNS, autantification des RR (DNSSEC)                                 |
+| Redirection DNS (DNS cache poisoning)  | Faible      | Moyen (impact client, redirection malveillante)          | Faible               | Chaînes de confiances (DNSSEC)                      |
+| Phishing                               | Moyenne     | Moyen                                                    | Moyen                | Sensibilisation, filtres                                                      |
 | Accès non autorisé au VPS              | Fort si pas sécurisé | Fort                                            | Élevé                | Sécurisation de l'accès SSH                           |
-| Défaillance d’authentification         | Faible      | Fort (perte d’accès, rejet de mails DKIM, etc.)          | Moyen                | Gestion rigoureuse des clés, alertes sur expiration                           |
 | Indisponibilité humaine                | Faible      | Moyen                                                    | Faible               | Documentation, redondance des rôles, gestion RH                                |
 | Perte de réputation                    | Faible      | Moyen à fort (dépend du type de fuite ou incident)       | Moyen                | Contrôle de la communication, sécurité des données, journalisation            |
 | Perte de clients                       | Faible      | Moyen à fort (en cas d’indisponibilité ou fuite)         | Moyen                | Haute disponibilité, transparence, sécurisation des services                   |
