@@ -7,7 +7,6 @@ Auteurs : Maxime, Bastien, Guillaume
 1) Meilleure description du schéma 
 
 ## 1.1 Schéma réseau 
-![image](https://github.com/user-attachments/assets/b4249363-cd2c-42b6-b811-c8c2b4b61b02)
 ![image](https://github.com/user-attachments/assets/0f1d2857-571d-4ec8-b8bb-d2c0b3a225f4)
 
 
