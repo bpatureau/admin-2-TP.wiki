@@ -274,8 +274,23 @@ Par exemple, sur le VPS `srv-dns` :
 <br>![image](https://github.com/user-attachments/assets/4bd7146f-7f6a-4128-ba1a-457d7859c9d6)
 
 ### Chiffrement des données 
-Il est essentiel de chiffrer les données sensibles qui transitent entre nos serveur et les clients 
+Il est essentiel de chiffrer les données sensibles qui transitent entre nos serveur et les clients pour éviter qu'une personne malveillante puisse intercepter ces informations. Nous avons identifié deux transfères de données sensible : les échanges clients-DB et les échanges mails.
 
+- **Web** : Pour sécuriser les communications web, nous avons mis en place HTTPS grâce à OpenSSL, un certificat auto-signé pour notre site.
+- **Mail** : Nous avons chiffré les échanges mail grâce à TLS qui a été activé pour SMTP et IMAP.
+
+### Hardening des serveurs web
+Notre architechture web est composée de 3 serveurs (Nginx, PHP, mariaDB) ces 3 serveurs font des choses diffèrentes. Etant donné que ces services sont nombreux, une faille de sécurité peut arriver plus vite. Aussi, la DB doit être protégées car elle contient des toutes nos données des clients de notre site.
+
+Pour faire tout cela nous avons mis en place une DMZ, zone depuis laquel internet à accès, seul le serveur distribuant les pages web et PHP sont accèsibles depuis cette zone. La DB elle, se situe dans une zone isolée de cela et sécurisée (DB_net) nginx n'a pas accès directement à cette zone.
+
+En plus de tout cela, nous nous assuront d'utiliser des versions d'images docker connue et mise à jour, les OS, le parefeu sont également tenus à jour.
+
+### Authentification des services 
+Nos services sont accèsibles pour nos clients mais de base, rien ne prouve leur validité. Une personne mal intentionnée pourrait alors se faire passer pour nous, par exemple avec un service DNS usurpant le notre, il pourrait rediriger les clients vers son site frauduleux. Pour remider à cela, nous avons authentifiés nos services sensible, le DNS et le mail.
+
+- DNS : Nous authentifions le DNS grâce au DNSSEC, il permet de fournir, pour chaque Resource Record de la zone, une signature cryptographique (RRSIG) qui confirme grâce à une chaine de confiance, la validité de nos RR.
+- Mail : pour le mail, l'utilité de l'authantification est plus axé pour la lutte contre le spam. Nous avons mis en place ceci grâce à un alignement des records MX-PTR-A, SPF, DKIM et DMARK. (plus d'info sur notre wiki dédié au mail)
 
 # 5. Prévoir les risques résiduels et organiser la réaction en cas d’incident (détection, réaction et récupération)
 
