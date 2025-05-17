@@ -1,3 +1,5 @@
+Auteurs : Maxime, Bastien, Guillaume
+---
 # 1. Bug report
 [Liens vers l'issue github](https://github.com/bpatureau/admin-2-TP/issues/2)
 ## Description du bug :
