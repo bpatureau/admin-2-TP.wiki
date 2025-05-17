@@ -170,11 +170,11 @@ L’indisponibilité des services ou un manque de réactivité nuit à l’image
 
 | Menace                                 | Probabilité | Impact                                                  | Estimation du risque | Contre-mesure                                                                 |
 |----------------------------------------|-------------|----------------------------------------------------------|----------------------|--------------------------------------------------------------------------------|
-| Brute force sur les mots de passe      | Moyenne     | Fort                                                     | Élevé                | Authentification par clé SSH, mots de passe forts, limitation des tentatives  |
+| Brute force sur les mots de passe      | Moyenne     | Fort                                                     | Élevé                | Authentification par clé SSH, mots de passe forts, limitation des tentatives, limitation du nombre de ports ouverts |
 | Malwares                               | Faible      | Fort                                                     | Moyen                | Formation des employés, antivirus, vérification des sources des images Docker |
 | Déni de service                        | Myoen       | Faible (si services non critiques)                       | Faible               | Fail2ban, pare-feu                                       |
 | Scans de ports                         | Moyenne     | Faible (si configuration correcte)                       | Faible               | Fail2ban, modification du port d'écoute SSH, parefeu  |
-| Escalade de privilèges                 | Moyen       | Fort                                                     | Élevé                | Politique du moindre privilège, audits de droits                              |
+| Escalade de privilèges                 | Moyen       | Fort                                                     | Élevé                | Mise en place de users avec un politique du moindre privilège                            |
 | Container breakout                     | Faible      | Moyen                                                    | Moyen                | Isolation stricte des conteneurs, mise à jour de Docker                       |
 | Saturation des ressources              | Faible      | Moyen                                                    | Faible               | Supervision des ressources, nettoyage régulier                                 |
 | Indisponibilité des services           | Moyen       | Fort ( en fonction du service visé )                     | Élevé                | Redondance, docker swarm, dns secondaire |
