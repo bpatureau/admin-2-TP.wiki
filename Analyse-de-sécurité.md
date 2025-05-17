@@ -120,28 +120,28 @@ Des failles systèmes peuvent provenir de n'importe lesquel de ces trois serveur
 
 ### Confidentialité :
 Ces failles si elle compromettent la DB, pourraient leaker des données sensibles sur les clients. Il faut aussi faire attention à la communication entre le serveur et les clients il pourrait y avoir des interceptions de données.
-**Menace** : Leak de données clients sensibles, interception de données.
+<br>**Menace** : Leak de données clients sensibles, interception de données.
 
 ### Intégrité : 
 Elle peuvent aussi menacer l'intégrité des données si celle-ci disparaissent soit à cause d'attaques soit à cause de malwares soit à cause de systèmes défectueux.
-**Menace** : pertes de données.
+<br>**Menace** : pertes de données.
 
 ### Disponibilité :
 Les failles peuvent aussi laisser passer des attaques de déni de service.
-**Menace** : DDoS.
+<br>**Menace** : DDoS.
 
 ## Mail
 ### Confidentialité :
 Il faut faire attention à la communication entre les clients et le serveur, des attaquant pourraient intercepter des mails.
-**Menace** : Interception de données.
+<br>**Menace** : Interception de données.
 
 ### Intégrité :
 Il faut être sur que les données utilisées par les clients provenant du mail proviennet bien de chez nous. Sinon le client peut se retrouver avec des information provenant de serveurs malveillants immitants nos services.
-**Menace** : Usurpation de serveur.
+<br>**Menace** : Usurpation de serveur.
 
 ### Disponibilité :
 Il est important de faire attention aux spams car ceux-ci peuvent rendre compliqué aux clients la consultation de leurs mail.
-**Menace** : Spams.
+<br>**Menace** : Spams.
 
 ## Employés de Woodytoys
 ### Confidentialité :
