@@ -3,9 +3,6 @@ Auteurs : Maxime, Bastien, Guillaume
 
 # 1. Identification des biens à protéger
 
-# TODO : 
-1) Meilleure description du schéma 
-
 ## 1.1 Schéma réseau 
 ![image](https://github.com/user-attachments/assets/0f1d2857-571d-4ec8-b8bb-d2c0b3a225f4)
 
