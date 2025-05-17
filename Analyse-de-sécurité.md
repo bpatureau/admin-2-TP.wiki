@@ -166,8 +166,8 @@ L’indisponibilité des services ou un manque de réactivité nuit à l’image
 
 | Menace                                 | Probabilité | Impact                                                  | Estimation du risque | Contre-mesure                                                                 |
 |----------------------------------------|-------------|----------------------------------------------------------|----------------------|--------------------------------------------------------------------------------|
-| Brute force sur les mots de passe      | Moyenne     | Fort                                                     | Élevé                | Authentification par clé SSH, mots de passe forts, limitation des tentatives, limitation du nombre de ports ouverts |
-| Accès non autorisé au VPS              | Fort si pas sécurisé | Fort                                            | Élevé                | Sécurisation de l'accès SSH                           |
+| Brute force sur les mots de passe      | Moyenne     | Fort                                                     | Élevé                | Authentification par paires de clés, mots de passe forts, limitation des tentatives |
+| Accès non autorisé au VPS              | Fort si pas sécurisé | Fort                                            | Élevé                | Sécurisation de l'accès SSH, limitation du nombre de ports ouverts                        |
 | Malwares                               | Faible      | Fort                                                     | Moyen                | Formation des employés, antivirus, vérification des sources des images Docker |
 | Déni de service                        | Myoen       | Faible (si services non critiques)                       | Faible               | Fail2ban, pare-feu                                       |
 | Scans de ports                         | Moyenne     | Faible (si configuration correcte)                       | Faible               | Fail2ban, modification du port d'écoute SSH, parefeu  |
