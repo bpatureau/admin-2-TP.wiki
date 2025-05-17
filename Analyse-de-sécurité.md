@@ -189,12 +189,14 @@ L’indisponibilité des services ou un manque de réactivité nuit à l’image
 
 # 4. Choisir et mettre en oeuvre des contre-mesures pour contrer les risques
 ## 4.1 Liste de contre mesures urgentes à mettre en place
-- Authentification par clé SSH, mots de passe forts
-- Fail2ban
-- Politique du moindre privilège, audits de droits
+- Authentification par clé SSH
+- Limitation des tentatives (Fail2ban)
+- Users et politique du moindre privilège
 - Parefeu
 - Redondance, docker swarm, dns secondaire
-- Chiffrement
+- Chiffrement (web, mail)
+- Hardening des serveurs (pour le web)
+- Authentification des services (DNS, Mail)
 - Systèmes de sécurités physiques
 
 
