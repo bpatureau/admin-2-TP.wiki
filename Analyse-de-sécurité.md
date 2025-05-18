@@ -242,7 +242,7 @@ bantime.maxtime = 24h
 sudo fail2ban-client status sshd
 ```
 <br> ![image](https://github.com/user-attachments/assets/b498815f-b085-4981-ad67-a8e3a830c58e)
-Nous suivons également les bannissements via le fichier `/var/log/auth.log`. Tous les services exposés sur les VPS sont protégés par Fail2ban. Par exemple, le service web est protégé sur le VPS `srv-www`.
+<br>Nous suivons également les bannissements via le fichier `/var/log/auth.log`. Tous les services exposés sur les VPS sont protégés par Fail2ban. Par exemple, le service web est protégé sur le VPS `srv-www`.
 
 
 ### Parefeu
