@@ -8,7 +8,7 @@ Date de réalisation : 17/05/2025
 
 ## Découverte du service Web 
 
-- Expliquez sur votre Wiki pourquoi l'utilisation de la directive `build`ne convient pas dans le contexte Docker Swarm. 
+- La directive build permet a Docker de construire une image localement à partir d'un Dockerfile. Dans docker swarm, les noeuds du cluster ne partagenet pas automatiquement le contexte de build. Ils ont besoin d'images deja construites et poussées sur un registres comme docker hub. Il faut donc construire l'image localement puis la push sur docker hub pour ensuite l'utiliser dans docker-compose.yml via l'image et non le build.
 - Documentez sur votre Wiki les flux de données présents, en vous basant sur un schéma commenté.  
 
 <img src="../img/woody_base.png" width="700" />
