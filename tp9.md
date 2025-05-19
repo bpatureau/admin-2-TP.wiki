@@ -42,6 +42,20 @@ Date de réalisation : 17/05/2025
 # 4. Database
 
 Citer et expliquer sur votre Wiki une solution pour améliorer les performances au niveau d'une DB? (une brève description et la présentation de l'un ou l'autre avantage, inconvenient, particularité, ... sont suffisants)
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+Solution | Avantages | Inconvénients
+-- | -- | --
+Réplication (master-slave) | Lecture possible sur plusieurs serveurs | Complexité +
+Pas efficace pour les écritures |   |  
+Sharding | Meilleure scalabilité horizontale | Très complexe
+Indexation | Accélère les requêtes ciblées | Peut ralentir les écritures
+Caching (Redis) | Très rapide pour lecture fréquente | Pas permanent
+
+</body></html><!--EndFragment-->
+</body>
+</html>
 
 
 Par exemple celle ci:
